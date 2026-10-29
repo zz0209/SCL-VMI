@@ -1,0 +1,5 @@
+dictionary,encoder,stable,activity_bar,nodule_only,both,far_only,rare,development_agreement,confirmed_nodule_only,confirmed_both,confirmed_far_only,confirmed_rare
+fmcib_layer2,trained,1442,0.0019626,262,88,218,874,0.696255,39,18,0,4
+fmcib_layer2,random,698,0.00195417,261,14,203,220,0.859599,32,11,14,5
+vista_stage2,trained,207,0.0208897,40,25,33,109,0.927536,8,10,0,7
+vista_stage2,random,54,0.0208036,6,23,13,12,0.925926,0,2,0,0

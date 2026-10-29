@@ -29,6 +29,7 @@
 !/configs/flexict_luna25.json
 !/configs/flexict_sae.json
 !/configs/flexict_text.json
+!/configs/sae_label_location.json
 !/configs/environments/
 /configs/environments/*
 !/configs/environments/pipeline.json
@@ -163,6 +164,7 @@
 !/src/sclvmi/flexict_luna25.py
 !/src/sclvmi/flexict_sae.py
 !/src/sclvmi/flexict_text.py
+!/src/sclvmi/sae_label_location.py
 !/scripts/pipeline/check_sae_campaign_defined_diagnostics.py
 
 !/tests/
@@ -392,6 +394,29 @@
 !/results/20261023_flexict_text/scan_tests_specific.svg
 !/results/20261023_flexict_text/token_tests_specific.png
 !/results/20261023_flexict_text/token_tests_specific.svg
+!/results/20261029_sae_label_location/
+/results/20261029_sae_label_location/*
+!/results/20261029_sae_label_location/README.md
+!/results/20261029_sae_label_location/provenance.json
+!/results/20261029_sae_label_location/label_summary.csv
+!/results/20261029_sae_label_location/label_ranking.csv
+!/results/20261029_sae_label_location/logistic.csv
+!/results/20261029_sae_label_location/logistic_coefficients.csv
+!/results/20261029_sae_label_location/separability.csv
+!/results/20261029_sae_label_location/location_categories.csv
+!/results/20261029_sae_label_location/location_sensitivity.csv
+!/results/20261029_sae_label_location/combined.csv
+!/results/20261029_sae_label_location/representatives.csv
+!/results/20261029_sae_label_location/representative_related.csv
+!/results/20261029_sae_label_location/representative_cross_encoder.csv
+!/results/20261029_sae_label_location/label_location.png
+!/results/20261029_sae_label_location/label_location.svg
+!/results/20261029_sae_label_location/location_categories.png
+!/results/20261029_sae_label_location/location_categories.svg
+!/results/20261029_sae_label_location/models.png
+!/results/20261029_sae_label_location/models.svg
+!/results/20261029_sae_label_location/tsne.png
+!/results/20261029_sae_label_location/tsne.svg
 
 !/local_tools/
 /local_tools/*
