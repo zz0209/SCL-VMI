@@ -42,18 +42,31 @@ def patient_indices(offsets, count, generator):
     return offsets[patients] + within
 
 
+def draw_batch(train, train_offsets, pools, uniform, shares, generator):
+    # Nodule-pool training draws a fixed share of each batch evenly from the distance bands.
+    return torch.cat([train[patient_indices(train_offsets, uniform, generator)]] + [values[patient_indices(offsets, share, generator)] for (values, offsets), share in zip(pools, shares)])
+
+
+def batch_cutoff(sae, batch):
+    values = F.relu((batch - sae.b_dec) @ sae.W_enc)
+    selected = torch.topk(values.flatten(), sae.cfg["top_k"] * len(batch), sorted=False).values
+    positive = selected[selected > 0]
+    assert len(positive) > 0, "Calibration has no positive activations"
+    return positive.min()
+
+
 @torch.inference_mode()
 def calibrate_patient_balanced(sae, train, offsets, tokens, batch_size):
     generator = torch.Generator(device="cuda").manual_seed(41017)
-    cutoffs = []
-    for start in range(0, tokens, batch_size):
-        batch = train[patient_indices(offsets, min(batch_size, tokens - start), generator)]
-        values = F.relu((batch - sae.b_dec) @ sae.W_enc)
-        selected = torch.topk(values.flatten(), sae.cfg["top_k"] * len(batch), sorted=False).values
-        positive = selected[selected > 0]
-        assert len(positive) > 0, "Calibration has no positive activations"
-        cutoffs.append(positive.min())
+    cutoffs = [batch_cutoff(sae, train[patient_indices(offsets, min(batch_size, tokens - start), generator)]) for start in range(0, tokens, batch_size)]
     return float(torch.stack(cutoffs).mean())
+
+
+@torch.inference_mode()
+def calibrate_training_batches(sae, sample, tokens, batch_size):
+    assert tokens % batch_size == 0, (tokens, batch_size)
+    generator = torch.Generator(device="cuda").manual_seed(41017)
+    return float(torch.stack([batch_cutoff(sae, sample(generator)) for _ in range(tokens // batch_size)]).mean())
 
 
 @torch.inference_mode()
@@ -196,6 +209,9 @@ def fit_job(root, job, worker, stop_after=None):
     batch_size = min(training["batch_size"], len(train))
     pooled = round(batch_size * pool_spec["fraction"]) if pool_spec else 0
     shares = [pooled // len(pools) + int(index < pooled % len(pools)) for index in range(len(pools))]
+    sample = lambda generator: draw_batch(train, train_offsets, pools, batch_size - pooled, shares, generator)
+    calibration = {"uniform_train": lambda: calibrate_patient_balanced(sae, train, train_offsets, request["inference"]["calibration_train_tokens"], batch_size),
+                   "training_batches": lambda: calibrate_training_batches(sae, sample, request["inference"]["calibration_train_tokens"], batch_size)}[request["inference"].get("calibration_sampling", "uniform_train")]
     stopped = False
     for step in range(start_step + 1, total + 1):
         warmup = min(training["warmup_steps"], max(1, total // 10))
@@ -205,8 +221,7 @@ def fit_job(root, job, worker, stop_after=None):
             factor *= 0.1 + 0.9 * (total - step) / max(1, total - decay_start)
         for group in optimizer.param_groups:
             group["lr"] = training["learning_rate"] * factor
-        # Nodule-pool training draws a fixed share of each batch evenly from the distance bands.
-        batch = torch.cat([train[patient_indices(train_offsets, batch_size - pooled, generator)]] + [values[patient_indices(offsets, share, generator)] for (values, offsets), share in zip(pools, shares)])
+        batch = sample(generator)
         output = sae(batch)
         loss = output["loss"]
         assert torch.isfinite(loss), f"Non-finite loss at step {step}"
@@ -220,7 +235,7 @@ def fit_job(root, job, worker, stop_after=None):
             stopped = pause_requested(root, worker) or step == stop_after
             last_control = now
         if step == 1 or step % training["validate_every"] == 0 or step == total:
-            threshold = 0.0 if training.get("sae_type") == "topk" else calibrate_patient_balanced(sae, train, train_offsets, request["inference"]["calibration_train_tokens"], batch_size)
+            threshold = 0.0 if training.get("sae_type") == "topk" else calibration()
             metrics, _ = evaluate_weighted(sae, development, dev_offsets, threshold, mean, scale, batch_size)
             metrics.update({"step": step, "updated_at": timestamp()})
             history.append(metrics)

@@ -1,0 +1,56 @@
+{
+  "run_id": "20261029_sae_nodule_only",
+  "question": "whether SAE dictionaries whose training tokens all come from within 10 mm of training nodules yield more features that reappear across seeds, activate only at the nodule region, relate to malignancy and can be read, than the nodule-interpretation dictionaries whose batches are three quarters (FMCIB layer2) or half (VISTA3D stage2) nodule-region tokens",
+  "trigger": "capstone meeting 2026-10-23: the features of the nodule-interpretation dictionaries are not single in meaning; push nodule-region training to its extreme",
+  "written_before_results": "2026-10-29T18:05-04:00; every rule below was fixed before any nodule-only dictionary was trained",
+  "source_config": "configs/sae_interpretation.json",
+  "source_campaign": "20261014_sae_interpretation",
+  "storage": "dictionaries are new training variants of the source campaign (runs/ and stability/ of its runs directory), so matrices, nodule pools, case files and member tables are shared unchanged; analysis outputs go to the runs directory of this run ID",
+  "sites": {
+    "fmcib:layer2": {"expansion": 4, "k": 8, "variant": "nodule100", "formal_variant": "nodule75", "formal_fraction": 0.75},
+    "vista:stage2": {"expansion": 4, "k": 16, "variant": "nodule100_16x", "formal_variant": "nodule16x", "formal_fraction": 0.5}
+  },
+  "variants": {
+    "nodule100": {"steps": 48000, "nodule_pool": {"fraction": 1.0, "bands": ["inside", "margin_0_4mm", "near_4_10mm"]}},
+    "nodule100_16x": {"steps": 192000, "nodule_pool": {"fraction": 1.0, "bands": ["inside", "margin_0_4mm", "near_4_10mm"]}}
+  },
+  "encoders": ["trained", "random"],
+  "seeds": [2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032],
+  "unchanged_from_formal": "architecture (BatchTopK), k, expansion, training steps, batch size 2,048, optimizer and schedule, auxiliary loss, final-step checkpoint, seeds 2025-2032, the three distance bands with equal batch shares and patient-balanced draws within each band, normalization of the trained or random-weight matrix",
+  "inference": {
+    "calibration_sampling": "training_batches",
+    "reason": "the BatchTopK inference threshold is the mean minimum positive activation over batches of the training distribution; with no uniform share in training, the threshold is calibrated on batches drawn exactly as training batches (equal band shares, patient-balanced within band, 65,536 tokens, fixed generator); the formal dictionaries calibrate on the uniform training matrix. Mean active features per token in every region are reported for both dictionary sets"
+  },
+  "classifier_check": {
+    "primary": "local replacement: only deployed-map positions whose signed distance to the target nodule surface is below 10 mm (inside, 0-4 mm and 4-10 mm, the positions the training pools cover) take the dictionary reconstruction; all other positions keep the original values",
+    "reference": "full replacement of the deployed map, as for the formal dictionaries",
+    "near_mm": 10.0,
+    "records": "all 1,285 development records",
+    "limits": {"max_probability_mae": 0.025, "max_auroc_decrease": 0.01, "max_ap_decrease": 0.02},
+    "gate": "a site's nodule-only set is usable for the comparison when all 8 trained seeds pass the local replacement limits",
+    "formal_comparison": "the formal nodule-interpretation dictionaries (8 trained seeds per site) are evaluated with the same local replacement"
+  },
+  "memorization": {
+    "question": "whether the dictionaries reconstruct their own training tokens much better than unseen tokens of the same kind; FMCIB layer2 has 8,158 inside tokens, each drawn about 4,000 times in 48,000 nodule-only steps",
+    "training_tokens": "all tokens of each band of the training pool (training patients)",
+    "unseen_tokens": "all positions of the same band in one record per development patient (422 profile members)",
+    "measure": "fraction of variance unexplained per band with each token set centred on its own mean; gap = development FVU minus training FVU",
+    "judgement": "memorization is judged present at a band when the nodule-only gap exceeds the formal gap at the same site for all 8 seed pairs (paired by seed) and the nodule-only development FVU at that band is not lower than the formal development FVU for the majority of seeds; the random-weight sets are reported alongside"
+  },
+  "evaluation": {
+    "stability": "source config stability: decoder cosine >= 0.7 in at least 6 of the 7 other seeds, live on development tokens",
+    "coverage": "source config nodule_coverage regions, enrichment thresholds and bootstrap; reference seed 2025; one record per development patient",
+    "region_sparsity": "mean active features per token in inside, 0-4 mm, 4-10 mm and beyond 10 mm (development profile members)",
+    "profiles": "source module sae_interp_profiles for all 8 seeds of both encoders",
+    "candidates": "source config candidates rule (training-patient discovery against the random-weight reference seed's 95th percentile, development confirmation with Benjamini-Hochberg q < 0.05, five-measurement morphology check, family correlation 0.7, incremental AUROC over log volume with 2,000 bootstraps); whole-CT columns are not computed because the new dictionaries have no whole-CT maps",
+    "comparison": "for each site, nodule-only against formal and each against its random-weight control: stable features, stable features with nodule enrichment >= 3, stable explained variance by region, confirmed malignancy candidates, their families and incremental AUROC, and the location categories of the label-and-location analysis module when it is available"
+  },
+  "smoke": {"variant_suffix": "_smoke", "steps": 1000, "stop_after": 400, "seeds": [2025, 2026], "patients_per_split": 24, "classifier_records_per_label": 12, "stable_minimum_reappearance": 1},
+  "compute": {
+    "training": "Mayo workstation, directory nodule-only-20261029 under the project directory, links to the matrices and nodule pools of interpretation-20261014 (hash-checked against the local copies), four workers per idle GPU; a worker does not claim a new job while a process of another project holds more than 4 GiB on its GPU",
+    "order": "trained reference seeds first, then VISTA3D stage2 (longer runs) before FMCIB layer2, trained before random",
+    "stability": "Mayo, after all 8 seeds of a group finish",
+    "analysis": "local RTX 5070 Ti under the resource-manager gpu-0 lease"
+  },
+  "test_used": false
+}

@@ -1,0 +1,9 @@
+dictionary,encoder,stable,unadjusted_threshold,size_adjusted_threshold,selected,confirmed,confirmed_malignant,confirmed_benign,adjusted_selected,adjusted_confirmed
+fmcib_layer2,trained,1442,0.199081,0.106075,62,61,61,0,62,36
+fmcib_layer2,random,698,0.199081,0.106075,64,62,62,0,45,8
+vista_stage2,trained,207,0.318735,0.112393,25,25,25,0,33,22
+vista_stage2,random,54,0.318735,0.112393,2,2,2,0,3,0
+fmcib_layer2_nodule_only,trained,1322,0.194755,0.106146,82,81,81,0,71,42
+fmcib_layer2_nodule_only,random,706,0.194755,0.106146,49,46,46,0,38,12
+vista_stage2_nodule_only,trained,66,0.305855,0.122621,15,15,15,0,13,8
+vista_stage2_nodule_only,random,20,0.305855,0.122621,2,2,2,0,0,0

@@ -30,6 +30,8 @@
 !/configs/flexict_sae.json
 !/configs/flexict_text.json
 !/configs/sae_label_location.json
+!/configs/sae_nodule_only.json
+!/configs/sae_label_location_nodule_only.json
 !/configs/environments/
 /configs/environments/*
 !/configs/environments/pipeline.json
@@ -78,6 +80,7 @@
 !/scripts/pipeline/export_sae_radiomics.py
 !/scripts/pipeline/export_sae_lidc.py
 !/scripts/pipeline/export_sae_lidc_followup.py
+!/scripts/pipeline/export_sae_nodule_only.py
 !/scripts/pipeline/compare_encoders.py
 !/scripts/pipeline/compare_flexict_luna25.py
 !/scripts/pipeline/export_flexict_sae.py
@@ -165,6 +168,7 @@
 !/src/sclvmi/flexict_sae.py
 !/src/sclvmi/flexict_text.py
 !/src/sclvmi/sae_label_location.py
+!/src/sclvmi/sae_nodule_only.py
 !/scripts/pipeline/check_sae_campaign_defined_diagnostics.py
 
 !/tests/
@@ -417,6 +421,41 @@
 !/results/20261029_sae_label_location/models.svg
 !/results/20261029_sae_label_location/tsne.png
 !/results/20261029_sae_label_location/tsne.svg
+!/results/20261029_sae_nodule_only/
+/results/20261029_sae_nodule_only/*
+!/results/20261029_sae_nodule_only/README.md
+!/results/20261029_sae_nodule_only/provenance.json
+!/results/20261029_sae_nodule_only/summary.json
+!/results/20261029_sae_nodule_only/comparison.csv
+!/results/20261029_sae_nodule_only/classifier.csv
+!/results/20261029_sae_nodule_only/regions.csv
+!/results/20261029_sae_nodule_only/memorization.csv
+!/results/20261029_sae_nodule_only/confirmed_features.csv
+!/results/20261029_sae_nodule_only/candidate_overlap.csv
+!/results/20261029_sae_nodule_only/overview.png
+!/results/20261029_sae_nodule_only/overview.svg
+!/results/20261029_sae_nodule_only/reconstruction.png
+!/results/20261029_sae_nodule_only/reconstruction.svg
+!/results/20261029_sae_nodule_only/label_location/
+/results/20261029_sae_nodule_only/label_location/*
+!/results/20261029_sae_nodule_only/label_location/provenance.json
+!/results/20261029_sae_nodule_only/label_location/label_summary.csv
+!/results/20261029_sae_nodule_only/label_location/label_ranking.csv
+!/results/20261029_sae_nodule_only/label_location/logistic.csv
+!/results/20261029_sae_nodule_only/label_location/logistic_coefficients.csv
+!/results/20261029_sae_nodule_only/label_location/separability.csv
+!/results/20261029_sae_nodule_only/label_location/location_categories.csv
+!/results/20261029_sae_nodule_only/label_location/location_sensitivity.csv
+!/results/20261029_sae_nodule_only/label_location/combined.csv
+!/results/20261029_sae_nodule_only/label_location/representatives.csv
+!/results/20261029_sae_nodule_only/label_location/representative_related.csv
+!/results/20261029_sae_nodule_only/label_location/representative_cross_encoder.csv
+!/results/20261029_sae_nodule_only/label_location/label_location.png
+!/results/20261029_sae_nodule_only/label_location/label_location.svg
+!/results/20261029_sae_nodule_only/label_location/location_categories.png
+!/results/20261029_sae_nodule_only/label_location/location_categories.svg
+!/results/20261029_sae_nodule_only/label_location/models.png
+!/results/20261029_sae_nodule_only/label_location/models.svg
 
 !/local_tools/
 /local_tools/*

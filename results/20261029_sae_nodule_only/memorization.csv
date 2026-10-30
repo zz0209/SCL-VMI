@@ -1,0 +1,13 @@
+site,encoder,band,seeds,formal_training_fvu_median,formal_development_fvu_median,formal_gap_median,nodule_only_training_fvu_median,nodule_only_development_fvu_median,nodule_only_gap_median,gap_larger_all_seeds,development_not_lower_seeds,memorization
+fmcib:layer2,trained,inside,8,0.188129,0.33861,0.150887,0.181784,0.349394,0.167609,True,8,True
+fmcib:layer2,trained,margin_0_4mm,8,0.113367,0.365761,0.252357,0.110471,0.37565,0.265347,True,8,True
+fmcib:layer2,trained,near_4_10mm,8,0.193087,0.387246,0.194148,0.193373,0.404741,0.211575,True,8,True
+fmcib:layer2,random,inside,8,0.049033,0.058077,0.009642,0.03853,0.051854,0.013247,True,0,False
+fmcib:layer2,random,margin_0_4mm,8,0.022005,0.056039,0.03417,0.017325,0.049744,0.032438,False,0,False
+fmcib:layer2,random,near_4_10mm,8,0.037575,0.055515,0.017935,0.03108,0.049641,0.018579,False,0,False
+vista:stage2,trained,inside,8,0.243662,0.281792,0.038102,0.240654,0.29672,0.056334,True,8,True
+vista:stage2,trained,margin_0_4mm,8,0.293446,0.319401,0.0262,0.286538,0.324255,0.037611,True,8,True
+vista:stage2,trained,near_4_10mm,8,0.320998,0.337198,0.016258,0.327981,0.349715,0.021768,True,8,True
+vista:stage2,random,inside,8,0.390609,0.443569,0.053045,0.476697,0.558753,0.082294,True,8,True
+vista:stage2,random,margin_0_4mm,8,0.414979,0.441121,0.026171,0.507372,0.555036,0.048085,True,8,True
+vista:stage2,random,near_4_10mm,8,0.443516,0.455552,0.012174,0.54623,0.56418,0.017663,True,8,True

@@ -1,0 +1,9 @@
+dictionary,encoder,stable,activity_bar,nodule_only,both,far_only,rare,development_agreement,confirmed_nodule_only,confirmed_both,confirmed_far_only,confirmed_rare
+fmcib_layer2,trained,1442,0.0019626,262,88,218,874,0.696255,39,18,0,4
+fmcib_layer2,random,698,0.00195417,261,14,203,220,0.859599,32,11,14,5
+vista_stage2,trained,207,0.0208897,40,25,33,109,0.927536,8,10,0,7
+vista_stage2,random,54,0.0208036,6,23,13,12,0.925926,0,2,0,0
+fmcib_layer2_nodule_only,trained,1322,0.00298928,107,82,175,958,0.760968,31,26,16,8
+fmcib_layer2_nodule_only,random,706,0.00269031,187,9,112,398,0.822946,20,5,14,7
+vista_stage2_nodule_only,trained,66,0.0259994,12,23,6,25,0.863636,5,6,2,2
+vista_stage2_nodule_only,random,20,0.0173985,0,18,2,0,0.9,0,2,0,0

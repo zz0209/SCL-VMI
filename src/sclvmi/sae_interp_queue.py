@@ -130,8 +130,9 @@ def foreign_processes(gpu):
     for row in csv.reader(io.StringIO(processes.stdout)):
         if not row or row[0].strip() != uuid:
             continue
-        owner = subprocess.run(["ps", "-o", "user=", "-p", row[1].strip()], capture_output=True, text=True).stdout.strip()
-        if owner != user:
+        owner, _, arguments = subprocess.run(["ps", "-o", "user=,args=", "-p", row[1].strip()], capture_output=True, text=True).stdout.strip().partition(" ")
+        # Other projects run under the same account, so a process of this project is recognized by its command line.
+        if owner != user or "sclvmi" not in arguments:
             foreign.append({"pid": int(row[1]), "user": owner, "memory_mib": int(row[2])})
     return foreign, {"utilization": float(utilization), "memory_used_mib": int(memory)}
 

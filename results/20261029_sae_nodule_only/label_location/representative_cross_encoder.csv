@@ -1,0 +1,7 @@
+dictionary,feature,other_dictionary,other_stable_related,other_top_features
+fmcib_layer2,3015,vista_stage2,13,743 0.77; 202 0.71; 85 0.61; 191 0.59; 525 0.56
+fmcib_layer2,3015,fmcib_layer2_nodule_only,6,3015 0.98; 551 0.62; 1639 0.60; 83 0.58; 436 0.57
+fmcib_layer2,3015,vista_stage2_nodule_only,6,743 0.79; 5 0.58; 143 0.55; 314 0.51; 682 0.51
+vista_stage2,202,fmcib_layer2,10,3015 0.71; 482 0.65; 1639 0.64; 398 0.60; 1959 0.59
+vista_stage2,202,fmcib_layer2_nodule_only,13,436 0.67; 3015 0.65; 482 0.60; 1639 0.59; 1019 0.59
+vista_stage2,202,vista_stage2_nodule_only,19,5 0.77; 743 0.74; 682 0.70; 592 0.67; 221 0.67

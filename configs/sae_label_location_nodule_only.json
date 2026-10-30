@@ -1,0 +1,212 @@
+{
+  "run_id": "20261029_sae_label_location_nodule_only",
+  "question": "The label-and-location analysis of run 20261029_sae_label_location, applied with unchanged rules to the nodule-only dictionaries of run 20261029_sae_nodule_only and, in the same run, to the nodule-interpretation dictionaries they are compared with: do training tokens taken only from within 10 mm of training nodules yield more stable features that relate to the malignancy label and activate only on the nodule?",
+  "written_before_results": "2026-10-29; the rules block is a verbatim copy of configs/sae_label_location.json, fixed before any value of this run was computed",
+  "inputs": {
+    "campaign": "20261014_sae_interpretation",
+    "previous_suite": "20261008_spatial_sae",
+    "members": "profile_members(campaign): one record per patient, 1,264 training and 422 development patients",
+    "references": "campaign nodule_references.csv"
+  },
+  "dictionary_sets": [
+    {
+      "name": "fmcib_layer2",
+      "model": "fmcib",
+      "site": "layer2",
+      "description": "FMCIB layer2 nodule-interpretation dictionary, expansion 4, k8, three quarters of each training batch from the nodule pool (nodule75), reference seed 2025",
+      "trained": {
+        "dictionary": "20261014_sae_interpretation/runs/20261014_sae_interpretation_trained_fmcib_layer2_e4_k8_s2025_nodule75/dictionary.pt",
+        "dictionary_sha256": "eab6e15c7ad595e1580259f77c1045de935cbea72618e57dd861ac4bc56cb1fe",
+        "stability": "20261014_sae_interpretation/stability/trained_fmcib_layer2_e4_k8_nodule75/features.npz",
+        "seed": 2025
+      },
+      "random": {
+        "dictionary": "20261014_sae_interpretation/runs/20261014_sae_interpretation_random_fmcib_layer2_e4_k8_s2025_nodule75/dictionary.pt",
+        "dictionary_sha256": "dfefc75dbbbb588de20de6bc16daa41b2e09aa33594389d91d569a37ff217bfc",
+        "stability": "20261014_sae_interpretation/stability/random_fmcib_layer2_e4_k8_nodule75/features.npz",
+        "seed": 2025
+      },
+      "stored_case_values": "20261015_feature_candidates_nodule/fmcib_layer2",
+      "stored_profiles": "20261014_sae_interpretation/profiles/fmcib_layer2/profiles.npz",
+      "evidence_site": "fmcib:layer2",
+      "representatives": [3015]
+    },
+    {
+      "name": "vista_stage2",
+      "model": "vista",
+      "site": "stage2",
+      "description": "VISTA3D stage2 nodule-interpretation dictionary, expansion 4, k16, half of each training batch from the nodule pool, 192,000 steps (nodule16x), reference seed 2025",
+      "trained": {
+        "dictionary": "20261014_sae_interpretation/runs/20261014_sae_interpretation_trained_vista_stage2_e4_k16_s2025_nodule16x/dictionary.pt",
+        "dictionary_sha256": "18f9f5cb2c1823ec2d4f57a90dd6cbda4b7266fcf96e199b06199d4f22d3431f",
+        "stability": "20261014_sae_interpretation/stability/trained_vista_stage2_e4_k16_nodule16x/features.npz",
+        "seed": 2025
+      },
+      "random": {
+        "dictionary": "20261014_sae_interpretation/runs/20261014_sae_interpretation_random_vista_stage2_e4_k16_s2025_nodule16x/dictionary.pt",
+        "dictionary_sha256": "e8ef041ec69619e375fb10f229f94b95eb5a2e6ff1075b78e8582ade561199f3",
+        "stability": "20261014_sae_interpretation/stability/random_vista_stage2_e4_k16_nodule16x/features.npz",
+        "seed": 2025
+      },
+      "stored_case_values": "20261015_feature_candidates_nodule/vista_stage2",
+      "stored_profiles": "20261014_sae_interpretation/profiles/vista_stage2/profiles.npz",
+      "evidence_site": "vista:stage2",
+      "representatives": [202]
+    },
+    {
+      "name": "fmcib_layer2_nodule_only",
+      "model": "fmcib",
+      "site": "layer2",
+      "description": "FMCIB layer2 nodule-only dictionary, expansion 4, k8, every training token from the nodule pool, 48,000 steps (nodule100), reference seed 2025",
+      "trained": {
+        "dictionary": "20261014_sae_interpretation/runs/20261014_sae_interpretation_trained_fmcib_layer2_e4_k8_s2025_nodule100/dictionary.pt",
+        "dictionary_sha256": "3486dc07f32aad9cc257fcb797d6fa63e87e7044ad4e727f105964f34e156ac7",
+        "stability": "20261014_sae_interpretation/stability/trained_fmcib_layer2_e4_k8_nodule100/features.npz",
+        "seed": 2025
+      },
+      "random": {
+        "dictionary": "20261014_sae_interpretation/runs/20261014_sae_interpretation_random_fmcib_layer2_e4_k8_s2025_nodule100/dictionary.pt",
+        "dictionary_sha256": "ded1a7434916b62e4d2cb2eadf2e3257f7e2ce7d9dd595e8dd4094f0e2bcc64d",
+        "stability": "20261014_sae_interpretation/stability/random_fmcib_layer2_e4_k8_nodule100/features.npz",
+        "seed": 2025
+      },
+      "stored_case_values": "20261029_sae_nodule_only/candidates/nodule_only/fmcib_layer2",
+      "stored_profiles": "20261029_sae_nodule_only/profiles/fmcib_layer2/profiles.npz"
+    },
+    {
+      "name": "vista_stage2_nodule_only",
+      "model": "vista",
+      "site": "stage2",
+      "description": "VISTA3D stage2 nodule-only dictionary, expansion 4, k16, every training token from the nodule pool, 192,000 steps (nodule100_16x), reference seed 2025",
+      "trained": {
+        "dictionary": "20261014_sae_interpretation/runs/20261014_sae_interpretation_trained_vista_stage2_e4_k16_s2025_nodule100_16x/dictionary.pt",
+        "dictionary_sha256": "b0db14ec21e15fc5b29469c9ae0b206ddd205f3ef6f444faaf1403bdca51280c",
+        "stability": "20261014_sae_interpretation/stability/trained_vista_stage2_e4_k16_nodule100_16x/features.npz",
+        "seed": 2025
+      },
+      "random": {
+        "dictionary": "20261014_sae_interpretation/runs/20261014_sae_interpretation_random_vista_stage2_e4_k16_s2025_nodule100_16x/dictionary.pt",
+        "dictionary_sha256": "8a7bb7ae99e1cbc7c205bb8408cd702fa85d3a5337740c44a05974faef9f1fa8",
+        "stability": "20261014_sae_interpretation/stability/random_vista_stage2_e4_k16_nodule100_16x/features.npz",
+        "seed": 2025
+      },
+      "stored_case_values": "20261029_sae_nodule_only/candidates/nodule_only/vista_stage2",
+      "stored_profiles": "20261029_sae_nodule_only/profiles/vista_stage2/profiles.npz"
+    }
+  ],
+  "dictionary_set_schema": "Paths are relative to the configured runs storage. 'trained' encodes the trained-encoder tokens and 'random' the random-weight-encoder tokens of the same site, both read through sae_interp_profiles.load_case. 'stability' is a features.npz written by sae_interp_stability (seeds, reappearance, development_live). Optional: stored_case_values and stored_profiles (consistency checks against earlier runs of the same dictionary), evidence_site (attach the published evidence only when the dictionary is the one that evidence used), representatives (features examined in part C). A new dictionary is analysed with a copy of this file that keeps 'rules' and changes run_id and dictionary_sets.",
+  "rules": {
+    "stable": {
+      "decoder_cosine": 0.7,
+      "minimum_reappearance": 6,
+      "definition": "live on development tokens and reappearing (decoder cosine >= 0.7) in at least 6 of the 7 other seeds; the same rule as sae_interpretation stability"
+    },
+    "case_value": {
+      "near_mm": 4.0,
+      "definition": "maximum activation over valid positions with signed distance to the target nodule surface <= 4 mm (inside the nodule or within 4 mm outside it); identical to the profile and candidate rule, which gives 0 to a patient without such a position",
+      "raw_definition": "raw-channel case value: maximum of each encoder channel over the same positions; a patient without such a position takes the maximum over the valid positions nearest to the nodule surface (the count of these patients is reported)"
+    },
+    "splits": {
+      "selection": "train",
+      "confirmation": "development",
+      "test_used": false
+    },
+    "label_association": {
+      "statistics": "Spearman rank correlation between the case value and the malignancy label (average ranks), and the single-variable AUROC of the case value, each on training and on development patients. AUROC above 0.5 marks a malignant-direction feature, below 0.5 a benign-direction feature.",
+      "selection": "stable features whose absolute training Spearman correlation is at least the 95th percentile of the absolute training Spearman correlations of the paired random-weight dictionary (all its features with non-constant training values)",
+      "random_percentile": 95,
+      "confirmation": "same sign on development patients and Benjamini-Hochberg q < 0.05 within the selected features of the dictionary; p from the t approximation with n - 2 degrees of freedom; a feature constant on development patients counts as p = 1",
+      "false_discovery_rate": 0.05,
+      "size_adjusted": "the existing size-adjusted rule (sae_interp_candidates: Spearman partial correlation controlling log nodule volume, same random-percentile selection and confirmation), recomputed here and checked against the stored profile values",
+      "ranking_export": 25
+    },
+    "logistic": {
+      "transform": "log1p of SAE case values; raw-channel case values unchanged; columns standardized with training mean and standard deviation; columns constant on training patients are dropped",
+      "model": "L1-penalized logistic regression (liblinear), C chosen by 5-fold stratified cross-validation on training patients (mean fold AUROC), refitted on all training patients",
+      "c_grid": [0.001, 0.0017782794, 0.0031622777, 0.0056234133, 0.01, 0.0177827941, 0.0316227766, 0.0562341325, 0.1, 0.1778279410, 0.3162277660, 0.5623413252, 1.0],
+      "folds": 5,
+      "fold_seed": 20261029,
+      "feature_sets": {
+        "sae_all": "all features of the trained dictionary",
+        "sae_stable": "stable features of the trained dictionary",
+        "random_all": "all features of the random-weight dictionary",
+        "random_stable": "stable features of the random-weight dictionary",
+        "raw_trained": "trained-encoder channels, maximum over the case-value positions",
+        "raw_random": "random-weight-encoder channels, maximum over the case-value positions",
+        "sae_all_measurements": "sae_all plus log volume and the eight nodule measurements"
+      },
+      "references": {
+        "log_volume": "log nodule volume; standardized; logistic regression with the scikit-learn default L2 penalty (C = 1), as in sae_interp_candidates (development AUROC 0.808)",
+        "volume_measurements": "log volume plus sphericity, HU mean, HU standard deviation, HU 10th and 90th percentiles, solid fraction, 0-5 mm and 5-10 mm ring HU means; same model, as in sae_interp_followup (development AUROC 0.852)"
+      },
+      "measurements": ["sphericity", "hu_mean", "hu_std", "hu_p10", "hu_p90", "solid_fraction", "ring_0_5mm_hu_mean", "ring_5_10mm_hu_mean"],
+      "bootstrap": 2000,
+      "bootstrap_seed": 20261015,
+      "intervals": "patient bootstrap of development AUROC and of the paired difference against each reference",
+      "coefficients_export": 25
+    },
+    "separability": {
+      "spaces": ["sae_all", "sae_stable", "random_all", "random_stable", "raw_trained", "raw_random", "log_volume", "volume_measurements"],
+      "transform": "per-column quantile transform to a normal distribution fitted on training patients (1,000 quantiles); columns constant on training patients dropped; PCA to min(50, columns) fitted on training patients",
+      "pca_components": 50,
+      "knn": "Euclidean k-nearest neighbours in the PCA space; score = fraction of malignant patients among the k nearest training patients; k chosen from the grid by 5-fold stratified cross-validation on training patients (mean fold AUROC); development AUROC with the patient bootstrap of the logistic section",
+      "k_grid": [5, 10, 20, 50, 100],
+      "tsne": {
+        "spaces": ["sae_all", "random_all", "raw_trained"],
+        "input": "PCA coordinates of all training and development patients (transform fitted on training patients)",
+        "perplexity": 30,
+        "init": "pca",
+        "random_state": 20261029,
+        "colouring": ["malignancy label", "log nodule volume"]
+      }
+    },
+    "location": {
+      "regions": {
+        "nodule": "valid positions with signed distance < 4 mm (inside the nodule and 0-4 mm outside its surface; the profile bins inside + margin_0_4mm)",
+        "far": "valid positions with signed distance >= 10 mm (the profile bin far_over_10mm)",
+        "nodule_below_mm": 4.0,
+        "far_from_mm": 10.0
+      },
+      "frequency": "per patient, the fraction of the region's positions where the feature activation is > 0; per feature, the mean over patients that have at least one position in the region (each patient weighs equally)",
+      "classification_split": "train",
+      "agreement_split": "development",
+      "bar": "activity bar of a dictionary = mean per-position activation frequency over all its features = (mean number of active features per valid position, patient-weighted over training patients) / number of features; computed separately for each dictionary",
+      "bar_multiplier": 1.0,
+      "ratio": 5.0,
+      "categories": {
+        "rare": "nodule frequency < bar and far frequency < bar",
+        "nodule_only": "nodule frequency >= bar and (far frequency < bar or nodule frequency >= ratio x far frequency)",
+        "far_only": "far frequency >= bar and (nodule frequency < bar or far frequency >= ratio x nodule frequency)",
+        "both": "both frequencies >= bar and their ratio between 1/ratio and ratio"
+      },
+      "sensitivity": {
+        "bar_multiplier": [0.5, 1.0, 2.0],
+        "ratio": [3.0, 5.0, 10.0]
+      },
+      "populations": "stable features of the trained and of the random-weight dictionary (primary); all live features (secondary)"
+    },
+    "combined": {
+      "primary_list": "stable trained features in the nodule_only category that are confirmed by the unadjusted label rule",
+      "also_reported": "the confirmed features of every category with their size-adjusted status, for trained and random-weight dictionaries",
+      "evidence": {
+        "size_adjusted_candidates": "results/20261015_feature_candidates_nodule/confirmed_trained.csv",
+        "lidc": "results/20261019_sae_lidc/associations.csv (trained encoder; confirmed ratings and clear flag)",
+        "reader": "docs/research/sae_lidc_reader_review_20261020.csv",
+        "radiomics_and_classifier": "results/20261017_sae_radiomics/trained_features.csv (radiomics category, development R2, classifier effect rank, mean logit change on removal)"
+      },
+      "representative_check": {
+        "related_correlation": 0.5,
+        "family_correlation": 0.7,
+        "correlation": "Spearman correlation of case values on training patients",
+        "questions": [
+          "rank of the representative among stable features in unadjusted and size-adjusted label association, in absolute L1 coefficient and in classifier effect",
+          "number of stable features of the same dictionary with correlation >= 0.5 (and >= 0.7) to the representative, their location categories and label status",
+          "correlation with the stable features of the other dictionary set (cross-encoder)",
+          "development AUROC of the sae_all L1 model refitted with the chosen C after removing the representative, and after removing every feature of the dictionary with correlation >= 0.5 to it"
+        ]
+      }
+    }
+  },
+  "smoke": "--smoke N uses the first N patients of each split and writes to <run_id>_smokeN",
+  "test_used": false
+}
