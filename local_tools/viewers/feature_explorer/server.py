@@ -11,6 +11,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 import interpretation_api
 from heatmap_api import router as heatmap_router
+from review_api import router as review_router
 from whole_api import router as whole_router
 
 
@@ -20,6 +21,7 @@ torch.set_num_threads(2)
 app = FastAPI(docs_url=None, redoc_url=None)
 app.include_router(whole_router)
 app.include_router(heatmap_router)
+app.include_router(review_router)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1', 'localhost', 'testserver'])
 app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=1)
 app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')

@@ -1,0 +1,97 @@
+{
+  "run_id": "20261105_sae_added_value",
+  "question": "Which stable SAE features add discrimination of malignancy beyond the obvious properties of a nodule (size, shape, density, surrounding density, contact with the chest wall, mediastinum or vessels), measured on patients the model was not fitted on, and how large is that addition compared with features of random-weight dictionaries? The ranking orders features for the clinician review: a higher value means the feature carries more malignancy information that the obvious properties do not already carry.",
+  "written_before_results": "2026-11-05; every rule below was fixed before any value of this run was computed",
+  "inputs": {
+    "campaign": "20261014_sae_interpretation",
+    "previous_suite": "20261008_spatial_sae",
+    "radiomics_run": "20261017_sae_radiomics",
+    "radiomics_table": "radiomics_features.csv",
+    "members": "profile_members(campaign): one nodule record per patient, 1,264 training and 422 development patients; the independent test set is unused",
+    "references": "campaign nodule_references.csv"
+  },
+  "dictionaries": {
+    "sites": ["fmcib:layer1_context", "fmcib:layer2", "vista:stage2", "vista:stage3"],
+    "seed": 2025,
+    "lookup": "the trained and random-weight dictionaries of each site and seed in the campaign viewer/index.json (layer1_context and stage3: tokens4x; layer2: nodule75; stage2: nodule16x); the SHA-256 of each dictionary file must equal the index",
+    "stored_case_values": {
+      "fmcib:layer1_context": "20261015_feature_candidates/fmcib_layer1_context",
+      "fmcib:layer2": "20261015_feature_candidates_nodule/fmcib_layer2",
+      "vista:stage2": "20261015_feature_candidates_nodule/vista_stage2",
+      "vista:stage3": "20261015_feature_candidates/vista_stage3"
+    }
+  },
+  "stable": {
+    "decoder_cosine": 0.7,
+    "minimum_reappearance": 6,
+    "definition": "live on development tokens and reappearing (decoder cosine >= 0.7) in at least 6 of the 7 other seeds; the campaign stability rule"
+  },
+  "case_values": {
+    "nodule_mm": 4.0,
+    "nodule": "maximum activation over valid positions with signed distance to the nodule surface <= 4 mm (inside the nodule or within 4 mm of its surface); 0 for a patient without such a position; equal to the stored candidate case values",
+    "surroundings": "maximum activation over valid positions with signed distance > 4 mm, i.e. everything else in the deployed input window around the nodule",
+    "transform": "log1p of both values",
+    "location_regions": {"nodule": [null, 4.0], "ring": [4.0, 10.0], "far": [10.0, null]},
+    "location_statistic": "per patient and region, the mean activation over the region's valid positions (lower bound exclusive, upper bound inclusive); per feature, the average over training patients with at least one position in the region"
+  },
+  "baseline": {
+    "volume": "log nodule volume (volume_mm3) expanded with a cubic B-spline: scikit-learn SplineTransformer, degree 3, 4 knots at quantiles of the fitting patients, include_bias false",
+    "measurements": ["sphericity", "hu_mean", "hu_std", "hu_p10", "hu_p90", "solid_fraction", "ring_0_5mm_hu_mean", "ring_5_10mm_hu_mean"],
+    "position": [
+      "contact__lung_boundary_distance_mm",
+      "contact__lung_boundary_contact_fraction",
+      "contact__soft_structure_distance_mm",
+      "contact__soft_structure_contact_fraction",
+      "contact__margin_0_4mm_soft_fraction",
+      "contact__margin_0_4mm_air_fraction",
+      "contact__margin_0_4mm_outside_lung_fraction",
+      "contact__near_4_10mm_soft_fraction",
+      "contact__near_4_10mm_air_fraction",
+      "contact__near_4_10mm_outside_lung_fraction"
+    ],
+    "log_columns": ["contact__lung_boundary_distance_mm", "contact__soft_structure_distance_mm"],
+    "meaning": "size (flexible), shape, density and solid part, density of the 0-5 and 5-10 mm surroundings, distance to and contact with tissue outside the lung (chest wall, mediastinum, diaphragm) and with attached soft structures (vessels), and the soft-tissue, air and outside-lung fractions of the 0-4 and 4-10 mm rings; the position measurements follow the radiomics run contact rule"
+  },
+  "model": {
+    "type": "logistic regression, L2 penalty, C = 1.0, lbfgs, max_iter 5000",
+    "standardize": "every column standardized with the mean and standard deviation of the fitting patients",
+    "feature_columns": "the two transformed case values of one feature (nodule and surroundings) appended to the baseline columns"
+  },
+  "ranking": {
+    "split": "train",
+    "folds": 5,
+    "repeats": 5,
+    "fold_seed": 20261105,
+    "metric": "cv_added_auroc: for each repeat, 5-fold stratified cross-validation on training patients gives out-of-fold scores of the baseline model and of the baseline-plus-feature model; the AUROC difference of the pooled out-of-fold scores is averaged over the 5 repeats. Folds are shared by all features and by the baseline."
+  },
+  "null": {
+    "population": "stable features of the four random-weight dictionaries, same case values and procedure",
+    "percentile": 99,
+    "rule": "bar = 99th percentile of cv_added_auroc over the pooled random-weight stable features; a trained feature above the bar adds more than 99% of random-weight features. Per-site 95th and 99th percentiles are reported beside it."
+  },
+  "confirmation": {
+    "split": "development",
+    "fit": "baseline and baseline-plus-feature models fitted on all training patients, scored on development patients",
+    "bootstrap": 2000,
+    "bootstrap_seed": 20261105,
+    "features": "trained stable features with cv_added_auroc >= bar, all sites together",
+    "p": "one-sided: (1 + number of bootstrap differences <= 0) / (1 + number of bootstrap samples with both labels)",
+    "false_discovery_rate": 0.05,
+    "rule": "confirmed = development added AUROC > 0 and Benjamini-Hochberg q < 0.05 within the features above the bar; the development added AUROC of every stable feature is reported, intervals only for the features above the bar"
+  },
+  "families": {
+    "correlation": 0.7,
+    "rule": "within a site, among the trained features above the bar: the contribution of a feature is its fitted coefficients times its standardized columns in the all-training-patient model; two features are linked when the Spearman correlation of their contributions over training patients is >= 0.7; families are connected components; the representative of a family is its member with the highest cv_added_auroc"
+  },
+  "review": {
+    "shortlist_per_site": 8,
+    "shortlist": "per site, family representatives above the bar in order of cv_added_auroc, at most 8; plus the features named in the 2026-10-30 meeting whatever their rank (they are reported with their own values)",
+    "named": ["fmcib:layer1_context:44", "vista:stage2:304", "vista:stage2:202", "fmcib:layer2:3015"],
+    "cases": "the 256 viewer patients (128 training, 128 development); per feature, the patients ordered by their maximum activation over the whole input window (stored profile viewer_maximum)",
+    "review_cases": 6,
+    "clinician_cases": 3,
+    "final": "about 10 features chosen by looking at the strongest cases: the response must be visible on the CT and describable in coarse terms (inside the nodule, at its edge, next to it, away from it; smaller or larger than the nodule; the visible structure it follows). Each kept feature gets one sentence on what it responds to, one on why it is shown, and one question for the clinician."
+  },
+  "smoke": "--smoke N uses the first N patients of each split and writes to <run_id>_smokeN",
+  "test_used": false
+}

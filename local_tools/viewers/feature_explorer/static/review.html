@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nodule Feature Review</title>
+  <link rel="stylesheet" href="/static/review.css">
+  <script src="/static/whole-renderer.js" defer></script>
+  <script src="/static/review.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1 id="page-title">Nodule feature review</h1>
+    <label class="reviewer">Your name <input id="reviewer" autocomplete="name" placeholder="needed to save answers"></label>
+  </header>
+  <div id="error" class="error" role="alert" hidden></div>
+  <section class="intro" id="intro"></section>
+  <div class="layout">
+    <nav class="features" aria-label="Features">
+      <ol id="feature-list"></ol>
+    </nav>
+    <main id="main" hidden>
+      <div class="feature-head">
+        <p class="eyebrow" id="feature-number"></p>
+        <h2 id="feature-name"></h2>
+        <dl class="feature-text">
+          <dt>What it responds to</dt><dd id="responds-to"></dd>
+          <dt>Why we show it</dt><dd id="why-shown"></dd>
+        </dl>
+      </div>
+      <div class="cases" id="cases" role="tablist" aria-label="Cases"></div>
+      <div class="controls">
+        <div class="segmented" role="group" aria-label="Window">
+          <button data-window="lung" class="active">Lung</button><button data-window="tissue">Soft tissue</button><button data-window="bone">Bone</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="overlay" checked> Highlight <span class="hint">(hold Space to hide)</span></label>
+        <button id="to-peak">Go to strongest response</button>
+        <button id="to-nodule">Go to nodule</button>
+        <span class="legend"><span>low</span><i></i><span>high</span></span>
+      </div>
+      <div class="viewer" id="viewer">
+        <div class="loading" id="loading">Loading images…</div>
+        <figure><canvas id="canvas-2" tabindex="0" aria-label="Axial view"></canvas><figcaption>Axial <span id="position-2"></span></figcaption></figure>
+        <figure><canvas id="canvas-1" tabindex="0" aria-label="Coronal view"></canvas><figcaption>Coronal <span id="position-1"></span></figcaption></figure>
+        <figure><canvas id="canvas-0" tabindex="0" aria-label="Sagittal view"></canvas><figcaption>Sagittal <span id="position-0"></span></figcaption></figure>
+      </div>
+      <p class="usage">Click to move the crosshair; scroll over a view to page through slices. Green outline: the nodule.</p>
+      <form class="questions" id="questions">
+        <fieldset>
+          <legend>1. Does the highlighted region match the description above?</legend>
+          <label><input type="radio" name="matches" value="yes"> Yes</label>
+          <label><input type="radio" name="matches" value="partly"> Partly</label>
+          <label><input type="radio" name="matches" value="no"> No</label>
+          <label><input type="radio" name="matches" value="unsure"> Can't tell</label>
+        </fieldset>
+        <fieldset>
+          <legend id="question-two"></legend>
+          <label><input type="radio" name="relevant" value="yes"> Yes</label>
+          <label><input type="radio" name="relevant" value="maybe"> Maybe</label>
+          <label><input type="radio" name="relevant" value="no"> No</label>
+          <label><input type="radio" name="relevant" value="unsure"> Can't tell</label>
+        </fieldset>
+        <label class="note">3. What do you see? <span class="hint">(optional)</span><textarea id="note" rows="3"></textarea></label>
+        <div class="actions"><button type="submit" id="save">Save answer</button><span id="saved" aria-live="polite"></span><button type="button" id="next">Next feature →</button></div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

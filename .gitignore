@@ -32,6 +32,7 @@
 !/configs/sae_label_location.json
 !/configs/sae_nodule_only.json
 !/configs/sae_label_location_nodule_only.json
+!/configs/sae_added_value.json
 !/configs/environments/
 /configs/environments/*
 !/configs/environments/pipeline.json
@@ -169,6 +170,7 @@
 !/src/sclvmi/flexict_text.py
 !/src/sclvmi/sae_label_location.py
 !/src/sclvmi/sae_nodule_only.py
+!/src/sclvmi/sae_added_value.py
 !/scripts/pipeline/check_sae_campaign_defined_diagnostics.py
 
 !/tests/
@@ -456,6 +458,17 @@
 !/results/20261029_sae_nodule_only/label_location/location_categories.svg
 !/results/20261029_sae_nodule_only/label_location/models.png
 !/results/20261029_sae_nodule_only/label_location/models.svg
+!/results/20261105_sae_added_value/
+/results/20261105_sae_added_value/*
+!/results/20261105_sae_added_value/README.md
+!/results/20261105_sae_added_value/provenance.json
+!/results/20261105_sae_added_value/site_summary.csv
+!/results/20261105_sae_added_value/reference_models.csv
+!/results/20261105_sae_added_value/features_above_bar.csv
+!/results/20261105_sae_added_value/added_value_distribution.png
+!/results/20261105_sae_added_value/added_value_distribution.svg
+!/results/20261105_sae_added_value/added_value_features.png
+!/results/20261105_sae_added_value/added_value_features.svg
 
 !/local_tools/
 /local_tools/*
@@ -501,6 +514,9 @@
 !/local_tools/viewers/feature_explorer/content_language.py
 !/local_tools/viewers/feature_explorer/start.ps1
 !/local_tools/viewers/feature_explorer/requirements.txt
+!/local_tools/viewers/feature_explorer/review_api.py
+!/local_tools/viewers/feature_explorer/render_review_sheets.py
+!/local_tools/viewers/feature_explorer/REVIEW.md
 !/local_tools/viewers/feature_explorer/static/
 /local_tools/viewers/feature_explorer/static/*
 !/local_tools/viewers/feature_explorer/static/index.html
@@ -512,6 +528,9 @@
 !/local_tools/viewers/feature_explorer/static/whole.css
 !/local_tools/viewers/feature_explorer/static/whole-i18n.js
 !/local_tools/viewers/feature_explorer/static/whole-renderer.js
+!/local_tools/viewers/feature_explorer/static/review.html
+!/local_tools/viewers/feature_explorer/static/review.js
+!/local_tools/viewers/feature_explorer/static/review.css
 
 # Generated files remain excluded even under reviewed source directories.
 __pycache__/

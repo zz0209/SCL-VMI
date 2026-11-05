@@ -1,0 +1,11 @@
+{
+  "run_id": "20261105_sae_added_value",
+  "bar": 0.0038409959489413177,
+  "baseline_cv_auroc_mean": 0.8687514331575328,
+  "code_sha256": "a87d41ebcff7fdd3cce3d3cfda4c9641717d65cab19110460ce7886c9b8c5e03",
+  "config_sha256": "79ceb6151e955e7282b27cb48d83b6f912668b88b25afc7c8ca4723384b05157",
+  "training_patients": 1264,
+  "development_patients": 422,
+  "bootstrap_samples": 2000,
+  "test_used": false
+}

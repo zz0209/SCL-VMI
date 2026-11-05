@@ -1,0 +1,117 @@
+'use strict';
+const el=id=>document.getElementById(id);
+const node=(tag,value,className)=>{const item=document.createElement(tag);if(value!=null)item.textContent=value;if(className)item.className=className;return item;};
+const WINDOWS={lung:[-1000,400],tissue:[-160,240],bone:[-500,1500]};
+const state={content:null,index:0,caseIndex:0,window:'lung',point:null,meta:null,mask:null,nodule:null,answers:{},space:false,request:0,rects:{}};
+let renderer=null,frame=0;
+
+function report(error){if(error?.name==='AbortError')return;el('error').textContent=error.message||String(error);el('error').hidden=false;}
+function run(action){Promise.resolve().then(action).catch(report);}
+async function json(url,options){const response=await fetch(url,options);const data=await response.json();if(!response.ok)throw new Error(data.detail||`HTTP ${response.status}`);return data;}
+async function binary(url){const response=await fetch(url);if(!response.ok)throw new Error(`Image request failed (HTTP ${response.status})`);return new Float32Array(await response.arrayBuffer());}
+const current=()=>state.content.features[state.index];
+const caseOf=()=>current().cases[state.caseIndex];
+
+function featureList(){
+  el('feature-list').replaceChildren(...state.content.features.map((item,index)=>{
+    const button=node('button');button.setAttribute('aria-current',String(index===state.index));
+    button.append(node('span',String(index+1),'number'),node('span',item.name),node('span',state.answers[item.key]?'✓ saved':'','done'));
+    button.onclick=()=>selectFeature(index);const entry=node('li');entry.append(button);return entry;
+  }));
+}
+function caseTabs(){
+  el('cases').replaceChildren(...current().cases.map((item,index)=>{
+    const button=node('button',`Case ${index+1} · ${item.diagnosis} · ${item.diameter_mm} mm`);button.setAttribute('role','tab');button.setAttribute('aria-selected',String(index===state.caseIndex));
+    button.onclick=()=>{if(index!==state.caseIndex){state.caseIndex=index;caseTabs();run(loadCase);}};return button;
+  }));
+}
+function fillForm(){
+  const saved=state.answers[current().key];
+  for(const name of ['matches','relevant'])for(const input of document.querySelectorAll(`input[name="${name}"]`))input.checked=saved?.[name]===input.value;
+  el('note').value=saved?.note||'';el('saved').textContent=saved?`Saved ${new Date(saved.saved_at).toLocaleString()}`:'';
+}
+function selectFeature(index){
+  state.index=index;state.caseIndex=0;const item=current();
+  el('feature-number').textContent=`Feature ${index+1} of ${state.content.features.length}`;el('feature-name').textContent=item.name;
+  el('responds-to').textContent=item.responds_to;el('why-shown').textContent=item.why_shown;el('question-two').textContent=`2. ${item.question}`;
+  state.window=item.window||'lung';document.querySelectorAll('[data-window]').forEach(button=>button.classList.toggle('active',button.dataset.window===state.window));
+  history.replaceState(null,'',`/review?feature=${index+1}`);featureList();caseTabs();fillForm();run(loadCase);
+}
+
+async function loadCase(){
+  const id=++state.request,item=current(),entry=caseOf();
+  el('loading').hidden=false;el('error').hidden=true;
+  const query=new URLSearchParams({run:item.run_id,scope:'nodule',case:entry.case,feature:item.feature,mode:'spatial'});
+  const [meta,ct,activity,mask]=await Promise.all([json(`/api/heatmaps/map?${query}`),binary(`/api/heatmaps/ct/nodule/${item.source}/${entry.case}`),binary(`/api/heatmaps/activity?${query}`),binary(`/api/heatmaps/mask/nodule/${item.source}/${entry.case}`)]);
+  if(id!==state.request)return;
+  if(!renderer){try{renderer=new WholeVolumeRenderer();}catch(error){throw new Error('This browser cannot display the 3D images (WebGL2 is unavailable). Please use a current Chrome, Edge or Firefox with graphics acceleration enabled.');}}
+  renderer.upload(meta,ct,activity,'spatial');state.meta=meta;state.mask=mask;state.nodule=centre(mask,meta.shape);state.point=[...meta.peak];
+  el('loading').hidden=true;paint();
+}
+function centre(mask,shape){
+  const sum=[0,0,0];let count=0;
+  for(let i=0;i<shape[0];i++)for(let j=0;j<shape[1];j++)for(let k=0;k<shape[2];k++){if(mask[(i*shape[1]+j)*shape[2]+k]>.5){sum[0]+=i;sum[1]+=j;sum[2]+=k;count++;}}
+  return count?sum.map(value=>Math.round(value/count)):shape.map(size=>Math.floor(size/2));
+}
+function draw(axis){
+  const meta=state.meta,canvas=el(`canvas-${axis}`),box=canvas.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!box.width||!box.height)return;
+  const widthPx=Math.round(box.width*dpr),heightPx=Math.round(box.height*dpr);if(canvas.width!==widthPx||canvas.height!==heightPx){canvas.width=widthPx;canvas.height=heightPx;}
+  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0b151a';ctx.fillRect(0,0,box.width,box.height);
+  const [u,v]=[0,1,2].filter(value=>value!==axis),nx=meta.shape[u],ny=meta.shape[v],physical=[nx*meta.spacing[u],ny*meta.spacing[v]],unit=Math.min((box.width-24)/physical[0],(box.height-24)/physical[1]);
+  const width=physical[0]*unit,height=physical[1]*unit,left=(box.width-width)/2,top=(box.height-height)/2;state.rects[axis]={left,top,width,height,nx,ny,u,v};
+  const overlay=el('overlay').checked&&!state.space;
+  // Radiological display: every view is mirrored so patient right and anterior appear on the left.
+  ctx.save();ctx.translate(2*left+width,0);ctx.scale(-1,1);
+  const image=renderer.render(axis,state.point[axis],{window:WINDOWS[state.window],scale:Math.max(.001,meta.scale),opacity:overlay?.65:0,threshold:0});ctx.imageSmoothingEnabled=false;ctx.drawImage(image,left,top,width,height);
+  const shape=meta.shape,cw=width/nx,ch=height/ny,position=state.point[axis];
+  const value=(i,j)=>{if(i<0||j<0||i>=nx||j>=ny)return 0;const p=[0,0,0];p[axis]=position;p[u]=i;p[v]=j;return state.mask[(p[0]*shape[1]+p[1])*shape[2]+p[2]];};
+  ctx.beginPath();
+  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
+    if(value(i,j)<.5)continue;const x0=left+i*cw,y0=top+(ny-1-j)*ch;
+    if(value(i-1,j)<.5){ctx.moveTo(x0,y0);ctx.lineTo(x0,y0+ch);}if(value(i+1,j)<.5){ctx.moveTo(x0+cw,y0);ctx.lineTo(x0+cw,y0+ch);}
+    if(value(i,j-1)<.5){ctx.moveTo(x0,y0+ch);ctx.lineTo(x0+cw,y0+ch);}if(value(i,j+1)<.5){ctx.moveTo(x0,y0);ctx.lineTo(x0+cw,y0);}
+  }
+  ctx.strokeStyle='rgba(116,240,140,.95)';ctx.lineWidth=1.5;ctx.stroke();
+  const x=left+(state.point[u]+.5)/nx*width,y=top+(ny-state.point[v]-.5)/ny*height;ctx.strokeStyle='rgba(120,223,205,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+height);ctx.moveTo(left,y);ctx.lineTo(left+width,y);ctx.stroke();
+  ctx.restore();
+  const directions=axis===2?['R','L','A','P']:axis===1?['R','L','S','I']:['A','P','S','I'];
+  ctx.fillStyle='#dce8e8';ctx.font='12px "Segoe UI",sans-serif';ctx.textAlign='center';ctx.fillText(directions[0],10,box.height/2);ctx.fillText(directions[1],box.width-10,box.height/2);ctx.fillText(directions[2],box.width/2,14);ctx.fillText(directions[3],box.width/2,box.height-6);
+  el(`position-${axis}`).textContent=`${state.point[axis]+1} / ${meta.shape[axis]}`;
+}
+function paint(){if(state.meta)[0,1,2].forEach(draw);}
+function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;run(paint);});}
+function move(point){if(state.meta){state.point=point;schedule();}}
+function step(axis,delta){if(!state.meta)return;const point=[...state.point];point[axis]=Math.max(0,Math.min(state.meta.shape[axis]-1,point[axis]+delta));move(point);}
+
+for(const axis of [0,1,2]){
+  const canvas=el(`canvas-${axis}`);
+  canvas.addEventListener('wheel',event=>{event.preventDefault();step(axis,event.deltaY>0?-1:1);},{passive:false});
+  canvas.addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();step(axis,event.key==='ArrowUp'?1:-1);}});
+  canvas.addEventListener('pointerdown',event=>{const r=state.rects[axis];if(!r||!state.meta)return;const box=canvas.getBoundingClientRect(),point=[...state.point];point[r.u]=Math.max(0,Math.min(r.nx-1,Math.floor((r.width-(event.clientX-box.left-r.left))/r.width*r.nx)));point[r.v]=Math.max(0,Math.min(r.ny-1,r.ny-1-Math.floor((event.clientY-box.top-r.top)/r.height*r.ny)));move(point);});
+}
+for(const button of document.querySelectorAll('[data-window]'))button.onclick=()=>{state.window=button.dataset.window;document.querySelectorAll('[data-window]').forEach(item=>item.classList.toggle('active',item===button));schedule();};
+el('overlay').onchange=schedule;el('to-peak').onclick=()=>{if(state.meta)move([...state.meta.peak]);};el('to-nodule').onclick=()=>{if(state.nodule)move([...state.nodule]);};
+document.addEventListener('keydown',event=>{if(event.code==='Space'&&!['INPUT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName)){event.preventDefault();state.space=true;schedule();}});
+document.addEventListener('keyup',event=>{if(event.code==='Space'){state.space=false;schedule();}});
+new ResizeObserver(schedule).observe(el('viewer'));
+
+el('questions').onsubmit=event=>{event.preventDefault();run(async()=>{
+  const reviewer=el('reviewer').value.trim();if(!reviewer){el('reviewer').focus();throw new Error('Please enter your name at the top before saving.');}
+  const form=new FormData(el('questions'));
+  const answer={reviewer,feature:current().key,matches:form.get('matches'),relevant:form.get('relevant'),note:el('note').value};
+  const saved=await json('/api/review/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(answer)});
+  state.answers[current().key]={...answer,saved_at:saved.saved_at};el('error').hidden=true;fillForm();featureList();
+});};
+el('next').onclick=()=>selectFeature((state.index+1)%state.content.features.length);
+el('reviewer').onchange=()=>run(async()=>{const reviewer=el('reviewer').value.trim();try{localStorage.setItem('nodule-review-name',reviewer);}catch(error){}state.answers=reviewer?(await json(`/api/review/answers?${new URLSearchParams({reviewer})}`)).answers:{};featureList();fillForm();});
+
+run(async()=>{
+  state.content=await json('/api/review/content');
+  el('page-title').textContent=state.content.title;document.title=state.content.title;
+  el('intro').replaceChildren(...state.content.introduction.map(paragraph=>node('p',paragraph)));
+  let saved='';try{saved=localStorage.getItem('nodule-review-name')||'';}catch(error){}
+  if(saved){el('reviewer').value=saved;state.answers=(await json(`/api/review/answers?${new URLSearchParams({reviewer:saved})}`)).answers;}
+  el('main').hidden=false;
+  const requested=Number(new URLSearchParams(location.search).get('feature'));
+  selectFeature(Number.isInteger(requested)&&requested>=1&&requested<=state.content.features.length?requested-1:0);
+});
