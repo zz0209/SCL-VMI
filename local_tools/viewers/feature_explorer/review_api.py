@@ -11,7 +11,7 @@ from sclvmi.context import ROOT as PROJECT_ROOT, context, read_json, timestamp
 
 
 router = APIRouter()
-SETTINGS = read_json(PROJECT_ROOT / "configs/sae_added_value.json")
+SETTINGS = read_json(PROJECT_ROOT / "configs/sae_clinician_review.json")
 REVIEW = Path(context()[0]["runs"]) / SETTINGS["run_id"] / "review"
 WRITE_LOCK = Lock()
 

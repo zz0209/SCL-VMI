@@ -16,9 +16,7 @@
   <div id="error" class="error" role="alert" hidden></div>
   <section class="intro" id="intro"></section>
   <div class="layout">
-    <nav class="features" aria-label="Features">
-      <ol id="feature-list"></ol>
-    </nav>
+    <nav class="features" aria-label="Features" id="feature-list"></nav>
     <main id="main" hidden>
       <div class="feature-head">
         <p class="eyebrow" id="feature-number"></p>
@@ -26,9 +24,13 @@
         <dl class="feature-text">
           <dt>What it responds to</dt><dd id="responds-to"></dd>
           <dt>Why we show it</dt><dd id="why-shown"></dd>
+          <dt id="note-label" hidden>Reading note</dt><dd id="reading-note" hidden></dd>
         </dl>
       </div>
-      <div class="cases" id="cases" role="tablist" aria-label="Cases"></div>
+      <div class="case-rows" role="tablist" aria-label="Cases">
+        <div class="case-row"><span class="case-row-label">Strong response</span><div class="cases" id="cases-high"></div></div>
+        <div class="case-row"><span class="case-row-label">Weak response,<br>same nodule size</span><div class="cases" id="cases-low"></div></div>
+      </div>
       <div class="controls">
         <div class="segmented" role="group" aria-label="Window">
           <button data-window="lung" class="active">Lung</button><button data-window="tissue">Soft tissue</button><button data-window="bone">Bone</button>
@@ -47,7 +49,7 @@
       <p class="usage">Click to move the crosshair; scroll over a view to page through slices. Green outline: the nodule.</p>
       <form class="questions" id="questions">
         <fieldset>
-          <legend>1. Does the highlighted region match the description above?</legend>
+          <legend>1. Does the description fit the strong-response cases, and not the weak-response cases?</legend>
           <label><input type="radio" name="matches" value="yes"> Yes</label>
           <label><input type="radio" name="matches" value="partly"> Partly</label>
           <label><input type="radio" name="matches" value="no"> No</label>

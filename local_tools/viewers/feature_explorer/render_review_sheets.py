@@ -55,7 +55,8 @@ def case_row(axes, spec, item, case, scale):
     centre = np.rint(np.argwhere(mask > 0.5).mean(0)).astype(int) if (mask > 0.5).any() else np.asarray(mask.shape) // 2
     panel(axes[5], ct, values, mask, spacing, 2, centre[2], scale, WINDOWS["lung"], True)
     label = "malignant" if case["malignant"] else "benign"
-    axes[0].set_ylabel(f"{case['label']} {label}\n{case['diameter_mm']} mm\npeak {distance[peak]:.0f} mm from nodule\nwithin 4 mm: {near_share:.0%}", fontsize=7, rotation=0, ha="right", va="center", labelpad=4)
+    group = {"high": "STRONG\n", "low": f"WEAK (pair of {case.get('partner_of')})\n"}.get(case.get("group"), "")
+    axes[0].set_ylabel(f"{group}{case['label']} {label}\n{case['diameter_mm']} mm\npeak {distance[peak]:.0f} mm from nodule\nwithin 4 mm: {near_share:.0%}", fontsize=7, rotation=0, ha="right", va="center", labelpad=4)
     return {"case": case["label"], "peak_distance_mm": float(distance[peak]), "share_within_4mm": float(near_share), "maximum": float(values.max())}
 
 

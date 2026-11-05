@@ -13,17 +13,27 @@ const current=()=>state.content.features[state.index];
 const caseOf=()=>current().cases[state.caseIndex];
 
 function featureList(){
-  el('feature-list').replaceChildren(...state.content.features.map((item,index)=>{
-    const button=node('button');button.setAttribute('aria-current',String(index===state.index));
-    button.append(node('span',String(index+1),'number'),node('span',item.name),node('span',state.answers[item.key]?'✓ saved':'','done'));
-    button.onclick=()=>selectFeature(index);const entry=node('li');entry.append(button);return entry;
-  }));
+  const sections=Object.entries(state.content.groups).map(([group,title])=>{
+    const section=node('section',null,'feature-group'),list=node('ol');section.append(node('h3',title),list);
+    state.content.features.forEach((item,index)=>{
+      if(item.group!==group)return;
+      const button=node('button');button.setAttribute('aria-current',String(index===state.index));
+      button.append(node('span',String(index+1),'number'),node('span',item.name),node('span',state.answers[item.key]?'✓ saved':'','done'));
+      button.onclick=()=>selectFeature(index);const entry=node('li');entry.append(button);list.append(entry);
+    });
+    return section;
+  });
+  el('feature-list').replaceChildren(...sections);
 }
 function caseTabs(){
-  el('cases').replaceChildren(...current().cases.map((item,index)=>{
-    const button=node('button',`Case ${index+1} · ${item.diagnosis} · ${item.diameter_mm} mm`);button.setAttribute('role','tab');button.setAttribute('aria-selected',String(index===state.caseIndex));
-    button.onclick=()=>{if(index!==state.caseIndex){state.caseIndex=index;caseTabs();run(loadCase);}};return button;
-  }));
+  const rows={high:[],low:[]};
+  current().cases.forEach((item,index)=>{
+    const number=rows[item.group].length+1,prefix=item.group==='high'?'Case':'Weak';
+    const button=node('button',`${prefix} ${number} · ${item.diagnosis} · ${item.diameter_mm} mm`);button.setAttribute('role','tab');button.setAttribute('aria-selected',String(index===state.caseIndex));
+    if(item.group==='low')button.classList.add('weak');
+    button.onclick=()=>{if(index!==state.caseIndex){state.caseIndex=index;caseTabs();run(loadCase);}};rows[item.group].push(button);
+  });
+  el('cases-high').replaceChildren(...rows.high);el('cases-low').replaceChildren(...rows.low);
 }
 function fillForm(){
   const saved=state.answers[current().key];
@@ -34,6 +44,7 @@ function selectFeature(index){
   state.index=index;state.caseIndex=0;const item=current();
   el('feature-number').textContent=`Feature ${index+1} of ${state.content.features.length}`;el('feature-name').textContent=item.name;
   el('responds-to').textContent=item.responds_to;el('why-shown').textContent=item.why_shown;el('question-two').textContent=`2. ${item.question}`;
+  el('reading-note').textContent=item.note||'';el('reading-note').hidden=!item.note;el('note-label').hidden=!item.note;
   state.window=item.window||'lung';document.querySelectorAll('[data-window]').forEach(button=>button.classList.toggle('active',button.dataset.window===state.window));
   history.replaceState(null,'',`/review?feature=${index+1}`);featureList();caseTabs();fillForm();run(loadCase);
 }
@@ -45,7 +56,8 @@ async function loadCase(){
   const [meta,ct,activity,mask]=await Promise.all([json(`/api/heatmaps/map?${query}`),binary(`/api/heatmaps/ct/nodule/${item.source}/${entry.case}`),binary(`/api/heatmaps/activity?${query}`),binary(`/api/heatmaps/mask/nodule/${item.source}/${entry.case}`)]);
   if(id!==state.request)return;
   if(!renderer){try{renderer=new WholeVolumeRenderer();}catch(error){throw new Error('This browser cannot display the 3D images (WebGL2 is unavailable). Please use a current Chrome, Edge or Firefox with graphics acceleration enabled.');}}
-  renderer.upload(meta,ct,activity,'spatial');state.meta=meta;state.mask=mask;state.nodule=centre(mask,meta.shape);state.point=[...meta.peak];
+  // Weak-response cases open at the nodule: their response peak can be anywhere or absent.
+  renderer.upload(meta,ct,activity,'spatial');state.meta=meta;state.mask=mask;state.nodule=centre(mask,meta.shape);state.point=entry.group==='low'?[...state.nodule]:[...meta.peak];
   el('loading').hidden=true;paint();
 }
 function centre(mask,shape){
@@ -62,7 +74,7 @@ function draw(axis){
   const overlay=el('overlay').checked&&!state.space;
   // Radiological display: every view is mirrored so patient right and anterior appear on the left.
   ctx.save();ctx.translate(2*left+width,0);ctx.scale(-1,1);
-  const image=renderer.render(axis,state.point[axis],{window:WINDOWS[state.window],scale:Math.max(.001,meta.scale),opacity:overlay?.65:0,threshold:0});ctx.imageSmoothingEnabled=false;ctx.drawImage(image,left,top,width,height);
+  const image=renderer.render(axis,state.point[axis],{window:WINDOWS[state.window],scale:Math.max(.001,meta.scale),opacity:overlay?.65:0,threshold:current().threshold||0});ctx.imageSmoothingEnabled=false;ctx.drawImage(image,left,top,width,height);
   const shape=meta.shape,cw=width/nx,ch=height/ny,position=state.point[axis];
   const value=(i,j)=>{if(i<0||j<0||i>=nx||j>=ny)return 0;const p=[0,0,0];p[axis]=position;p[u]=i;p[v]=j;return state.mask[(p[0]*shape[1]+p[1])*shape[2]+p[2]];};
   ctx.beginPath();

@@ -33,6 +33,7 @@
 !/configs/sae_nodule_only.json
 !/configs/sae_label_location_nodule_only.json
 !/configs/sae_added_value.json
+!/configs/sae_clinician_review.json
 !/configs/environments/
 /configs/environments/*
 !/configs/environments/pipeline.json
@@ -171,6 +172,7 @@
 !/src/sclvmi/sae_label_location.py
 !/src/sclvmi/sae_nodule_only.py
 !/src/sclvmi/sae_added_value.py
+!/src/sclvmi/sae_clinician_review.py
 !/scripts/pipeline/check_sae_campaign_defined_diagnostics.py
 
 !/tests/

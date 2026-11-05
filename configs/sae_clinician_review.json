@@ -1,0 +1,51 @@
+{
+  "run_id": "20261105_sae_clinician_review",
+  "question": "Can a radiologist name what each selected stable feature responds to, consistently across its strongest cases and absent from nodules of the same size with a weak response, and is that pattern relevant to malignancy assessment? The added discrimination of each feature is answered separately by run 20261105_sae_added_value and is not asked of the clinician.",
+  "written_before_results": "2026-11-05, after the 20261105_sae_added_value review and at the user's request to widen the clinician material; the feature list, case rules and page layout below were fixed before any case list of this run was computed",
+  "revision_reason": "The material of run 20261105_sae_added_value drew its candidates from features above the added-value bar, but that metric does not separate trained from random-weight features, and the clinician question is whether a pattern can be named. This run therefore selects features by earlier evidence that a pattern can be named (LIDC radiologist ratings and the reader pass of run 20261020_sae_lidc_followup, automatic interpretation of runs 20261015_autointerp_pilot and 20261016_autointerp_matched, the visual review of run 20261105_sae_added_value, and the features named in the 2026-10-30 meeting), and adds weak-response cases of the same nodule size.",
+  "inputs": {
+    "campaign": "20261014_sae_interpretation",
+    "values_run": "20261105_sae_added_value",
+    "values": "per-patient near-nodule and window maxima and region means of every feature (values/<site>.npz of the values run; members in profile_members order)",
+    "pool": "the 256 viewer patients of the campaign (viewer_members.csv), the only patients with viewer inputs",
+    "volume": "volume_mm3 of the campaign nodule_references.csv"
+  },
+  "features": [
+    {"key": "vista:stage2:202", "group": "nodule", "target": "region", "evidence": "LIDC reader pass kept: solid nodule lying free in aerated lung; earlier presentation"},
+    {"key": "fmcib:layer2:3015", "group": "nodule", "target": "region", "evidence": "LIDC reader pass kept: small solid well-circumscribed nodule fully surrounded by lung, the clearest contrast; named in the meeting"},
+    {"key": "vista:stage2:182", "group": "nodule", "target": "region", "evidence": "LIDC reader pass kept: irregular, heterogeneous nodules (part-solid, lobulated or spiculated); five confirmed ratings agree"},
+    {"key": "vista:stage2:743", "group": "nodule", "target": "region", "evidence": "LIDC reader pass kept: small, very dense, sharply defined nodules, often calcified"},
+    {"key": "fmcib:layer2:507", "group": "around", "target": "region", "evidence": "LIDC reader pass kept: faint, ground-glass or ill-defined small nodules, response filling the surrounding lung"},
+    {"key": "vista:stage2:304", "group": "around", "target": "region", "evidence": "named in the meeting; response on one fixed side of the nodule (visual review of run 20261105_sae_added_value)"},
+    {"key": "vista:stage2:498", "group": "away", "target": "window", "evidence": "automatic interpretation in both runs: lung base beside the diaphragm; earlier presentation"},
+    {"key": "fmcib:layer1_context:1855", "group": "away", "target": "window", "evidence": "visual review of run 20261105_sae_added_value: lung on the diaphragm dome, the same behaviour as 498 in the other encoder"},
+    {"key": "fmcib:layer1_context:44", "group": "away", "target": "window", "evidence": "named in the meeting; chest-wall bone (visual review of run 20261105_sae_added_value)"},
+    {"key": "vista:stage2:21", "group": "away", "target": "window", "evidence": "LIDC review: response along the chest wall and pleura, high nodules near or on the wall", "pleura_candidate": true},
+    {"key": "vista:stage2:147", "group": "away", "target": "window", "evidence": "LIDC review: response along the pleura and chest-wall interface, high nodules juxtapleural", "pleura_candidate": true}
+  ],
+  "pleura_choice": "exactly one of the two pleura candidates enters the page, chosen by viewing both review sheets for the more consistent pleural pattern; the choice and its reason are recorded, and the other stays in the case lists",
+  "groups": {
+    "nodule": "On the nodule",
+    "around": "At the edge of or around the nodule",
+    "away": "Away from the nodule"
+  },
+  "cases": {
+    "target": {
+      "region": "mean activation over the valid positions of the region, within 4 mm of the nodule surface or 4-10 mm from it, whichever has the larger mean over training patients in the values run (the target rule of run 20261019_sae_lidc)",
+      "window": "maximum activation over the whole input window"
+    },
+    "high": 6,
+    "high_rule": "the 6 pool patients with the largest target",
+    "low": 3,
+    "low_rule": "for each of the 3 largest-target high patients in order: among pool patients not yet used for this feature, the 10 nearest in log nodule volume; the one with the lowest target, ties broken by nearest log volume (the pairing rule of run 20261020_sae_lidc_followup)",
+    "replacement": "a case may be replaced by the next one in its order only for an image-quality reason seen on the review sheet; every replacement is recorded with its reason"
+  },
+  "page": {
+    "per_feature": "what it responds to, why it is shown, an optional reading note, one yes/no question; 6 strong-response and 3 weak-response cases in two labelled rows",
+    "questions": [
+      "Does the description fit the strong-response cases, and not the weak-response cases?",
+      "the feature's own yes/no question"
+    ]
+  },
+  "test_used": false
+}
