@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id);
 const node=(tag,value,className)=>{const item=document.createElement(tag);if(value!=null)item.textContent=value;if(className)item.className=className;return item;};
 const WINDOWS={lung:[-1000,400],tissue:[-160,240],bone:[-500,1500]};
-const state={content:null,index:0,caseIndex:0,window:'lung',point:null,meta:null,mask:null,nodule:null,answers:{},space:false,request:0,rects:{}};
+const state={content:null,index:0,caseIndex:0,window:'lung',point:null,meta:null,mask:null,nodule:null,answers:{},space:false,request:0,rects:{},pan:{},drag:null,scaleFeature:null};
 let renderer=null,frame=0;
 
 function report(error){if(error?.name==='AbortError')return;el('error').textContent=error.message||String(error);el('error').hidden=false;}
@@ -46,6 +46,7 @@ function selectFeature(index){
   el('responds-to').textContent=item.responds_to;el('why-shown').textContent=item.why_shown;el('question-two').textContent=`2. ${item.question}`;
   el('reading-note').textContent=item.note||'';el('reading-note').hidden=!item.note;el('note-label').hidden=!item.note;
   state.window=item.window||'lung';document.querySelectorAll('[data-window]').forEach(button=>button.classList.toggle('active',button.dataset.window===state.window));
+  el('threshold').value=Math.round((item.threshold||0)*100);el('threshold-value').textContent=`${el('threshold').value}%`;
   history.replaceState(null,'',`/review?feature=${index+1}`);featureList();caseTabs();fillForm();run(loadCase);
 }
 
@@ -57,7 +58,11 @@ async function loadCase(){
   if(id!==state.request)return;
   if(!renderer){try{renderer=new WholeVolumeRenderer();}catch(error){throw new Error('This browser cannot display the 3D images (WebGL2 is unavailable). Please use a current Chrome, Edge or Firefox with graphics acceleration enabled.');}}
   // Weak-response cases open at the nodule: their response peak can be anywhere or absent.
-  renderer.upload(meta,ct,activity,'spatial');state.meta=meta;state.mask=mask;state.nodule=centre(mask,meta.shape);state.point=entry.group==='low'?[...state.nodule]:[...meta.peak];
+  renderer.upload(meta,ct,activity,'spatial');state.meta=meta;state.mask=mask;state.nodule=centre(mask,meta.shape);state.point=entry.group==='low'?[...state.nodule]:[...meta.peak];state.pan={};
+  if(state.scaleFeature!==item.key){el('scale').value=Number(meta.scale.toPrecision(4));state.scaleFeature=item.key;}
+  for(const axis of [0,1,2])el(`slice-${axis}`).max=meta.shape[axis]-1;
+  const number=item.cases.slice(0,state.caseIndex+1).filter(value=>value.group===entry.group).length;
+  el('case-label').textContent=`${entry.group==='high'?'Strong-response case':'Weak-response case'} ${number} · ${entry.diagnosis} · ${entry.diameter_mm} mm`;
   el('loading').hidden=true;paint();
 }
 function centre(mask,shape){
@@ -69,13 +74,14 @@ function draw(axis){
   const meta=state.meta,canvas=el(`canvas-${axis}`),box=canvas.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!box.width||!box.height)return;
   const widthPx=Math.round(box.width*dpr),heightPx=Math.round(box.height*dpr);if(canvas.width!==widthPx||canvas.height!==heightPx){canvas.width=widthPx;canvas.height=heightPx;}
   const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0b151a';ctx.fillRect(0,0,box.width,box.height);
-  const [u,v]=[0,1,2].filter(value=>value!==axis),nx=meta.shape[u],ny=meta.shape[v],physical=[nx*meta.spacing[u],ny*meta.spacing[v]],unit=Math.min((box.width-24)/physical[0],(box.height-24)/physical[1]);
-  const width=physical[0]*unit,height=physical[1]*unit,left=(box.width-width)/2,top=(box.height-height)/2;state.rects[axis]={left,top,width,height,nx,ny,u,v};
-  const overlay=el('overlay').checked&&!state.space;
+  const [u,v]=[0,1,2].filter(value=>value!==axis),nx=meta.shape[u],ny=meta.shape[v],physical=[nx*meta.spacing[u],ny*meta.spacing[v]],unit=Math.min((box.width-24)/physical[0],(box.height-24)/physical[1])*Number(el('zoom').value);
+  const pan=state.pan[axis]||[0,0],width=physical[0]*unit,height=physical[1]*unit,left=(box.width-width)/2+pan[0],top=(box.height-height)/2+pan[1];state.rects[axis]={left,top,width,height,nx,ny,u,v};
+  const overlay=el('overlay').checked&&!state.space,scale=Math.max(.001,Number(el('scale').value)||meta.scale);
   // Radiological display: every view is mirrored so patient right and anterior appear on the left.
   ctx.save();ctx.translate(2*left+width,0);ctx.scale(-1,1);
-  const image=renderer.render(axis,state.point[axis],{window:WINDOWS[state.window],scale:Math.max(.001,meta.scale),opacity:overlay?.65:0,threshold:current().threshold||0});ctx.imageSmoothingEnabled=false;ctx.drawImage(image,left,top,width,height);
+  const image=renderer.render(axis,state.point[axis],{window:WINDOWS[state.window],scale,opacity:overlay?Number(el('opacity').value)/100:0,threshold:Number(el('threshold').value)/100});ctx.imageSmoothingEnabled=false;ctx.drawImage(image,left,top,width,height);
   const shape=meta.shape,cw=width/nx,ch=height/ny,position=state.point[axis];
+  if(el('outline').checked&&!state.space){
   const value=(i,j)=>{if(i<0||j<0||i>=nx||j>=ny)return 0;const p=[0,0,0];p[axis]=position;p[u]=i;p[v]=j;return state.mask[(p[0]*shape[1]+p[1])*shape[2]+p[2]];};
   ctx.beginPath();
   for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
@@ -84,25 +90,47 @@ function draw(axis){
     if(value(i,j-1)<.5){ctx.moveTo(x0,y0+ch);ctx.lineTo(x0+cw,y0+ch);}if(value(i,j+1)<.5){ctx.moveTo(x0,y0);ctx.lineTo(x0+cw,y0);}
   }
   ctx.strokeStyle='rgba(116,240,140,.95)';ctx.lineWidth=1.5;ctx.stroke();
+  }
   const x=left+(state.point[u]+.5)/nx*width,y=top+(ny-state.point[v]-.5)/ny*height;ctx.strokeStyle='rgba(120,223,205,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+height);ctx.moveTo(left,y);ctx.lineTo(left+width,y);ctx.stroke();
   ctx.restore();
   const directions=axis===2?['R','L','A','P']:axis===1?['R','L','S','I']:['A','P','S','I'];
   ctx.fillStyle='#dce8e8';ctx.font='12px "Segoe UI",sans-serif';ctx.textAlign='center';ctx.fillText(directions[0],10,box.height/2);ctx.fillText(directions[1],box.width-10,box.height/2);ctx.fillText(directions[2],box.width/2,14);ctx.fillText(directions[3],box.width/2,box.height-6);
-  el(`position-${axis}`).textContent=`${state.point[axis]+1} / ${meta.shape[axis]}`;
+  el(`position-${axis}`).textContent=`${state.point[axis]+1} / ${meta.shape[axis]}`;el(`slice-${axis}`).value=state.point[axis];
 }
-function paint(){if(state.meta)[0,1,2].forEach(draw);}
+function paint(){
+  if(!state.meta)return;[0,1,2].forEach(draw);
+  const [hu,response]=renderer.point(state.point);el('point-value').textContent=`At crosshair: ${Math.round(hu)} HU · response ${response.toFixed(2)}`;
+  el('legend-high').textContent=Number(el('scale').value).toPrecision(3);
+}
 function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;run(paint);});}
 function move(point){if(state.meta){state.point=point;schedule();}}
 function step(axis,delta){if(!state.meta)return;const point=[...state.point];point[axis]=Math.max(0,Math.min(state.meta.shape[axis]-1,point[axis]+delta));move(point);}
 
 for(const axis of [0,1,2]){
   const canvas=el(`canvas-${axis}`);
-  canvas.addEventListener('wheel',event=>{event.preventDefault();step(axis,event.deltaY>0?-1:1);},{passive:false});
-  canvas.addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();step(axis,event.key==='ArrowUp'?1:-1);}});
-  canvas.addEventListener('pointerdown',event=>{const r=state.rects[axis];if(!r||!state.meta)return;const box=canvas.getBoundingClientRect(),point=[...state.point];point[r.u]=Math.max(0,Math.min(r.nx-1,Math.floor((r.width-(event.clientX-box.left-r.left))/r.width*r.nx)));point[r.v]=Math.max(0,Math.min(r.ny-1,r.ny-1-Math.floor((event.clientY-box.top-r.top)/r.height*r.ny)));move(point);});
+  el(`slice-${axis}`).addEventListener('input',event=>{if(state.meta){const point=[...state.point];point[axis]=Number(event.target.value);move(point);}});
+  canvas.addEventListener('wheel',event=>{event.preventDefault();step(axis,event.deltaY>0?1:-1);},{passive:false});
+  canvas.addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();step(axis,['ArrowUp','ArrowRight'].includes(event.key)?1:-1);}});
+  canvas.addEventListener('pointerdown',event=>{
+    const r=state.rects[axis];if(!r||!state.meta||!event.isPrimary)return;canvas.focus({preventScroll:true});
+    if(event.shiftKey){state.drag={axis,pointer:event.pointerId,x:event.clientX,y:event.clientY,pan:state.pan[axis]||[0,0]};canvas.setPointerCapture(event.pointerId);return;}
+    const box=canvas.getBoundingClientRect(),point=[...state.point];point[r.u]=Math.max(0,Math.min(r.nx-1,Math.floor((r.width-(event.clientX-box.left-r.left))/r.width*r.nx)));point[r.v]=Math.max(0,Math.min(r.ny-1,r.ny-1-Math.floor((event.clientY-box.top-r.top)/r.height*r.ny)));move(point);
+  });
+  canvas.addEventListener('pointermove',event=>{const drag=state.drag;if(drag?.axis!==axis||drag.pointer!==event.pointerId)return;state.pan[axis]=[drag.pan[0]+event.clientX-drag.x,drag.pan[1]+event.clientY-drag.y];schedule();});
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,()=>{state.drag=null;});
+  canvas.addEventListener('dblclick',()=>{state.pan={};el('zoom').value='1';schedule();});
 }
 for(const button of document.querySelectorAll('[data-window]'))button.onclick=()=>{state.window=button.dataset.window;document.querySelectorAll('[data-window]').forEach(item=>item.classList.toggle('active',item===button));schedule();};
-el('overlay').onchange=schedule;el('to-peak').onclick=()=>{if(state.meta)move([...state.meta.peak]);};el('to-nodule').onclick=()=>{if(state.nodule)move([...state.nodule]);};
+for(const id of ['overlay','outline','zoom'])el(id).onchange=schedule;
+for(const id of ['opacity','threshold'])el(id).oninput=()=>{el(`${id}-value`).textContent=`${el(id).value}%`;schedule();};
+el('scale').onchange=()=>{if(!(Number(el('scale').value)>0)&&state.meta)el('scale').value=Number(state.meta.scale.toPrecision(4));schedule();};
+el('reset-scale').onclick=()=>{if(state.meta){el('scale').value=Number(state.meta.scale.toPrecision(4));schedule();}};
+document.querySelectorAll('.expand').forEach(button=>button.onclick=()=>{
+  const viewer=el('viewer'),view=button.closest('.viewport'),expanded=!viewer.classList.contains('expanded')||!view.classList.contains('selected-view');
+  viewer.classList.toggle('expanded',expanded);document.querySelectorAll('.viewport').forEach(item=>item.classList.toggle('selected-view',expanded&&item===view));
+  document.querySelectorAll('.expand').forEach(item=>item.textContent=expanded&&item===button?'Restore':'Enlarge');schedule();
+});
+el('to-peak').onclick=()=>{if(state.meta)move([...state.meta.peak]);};el('to-nodule').onclick=()=>{if(state.nodule)move([...state.nodule]);};
 document.addEventListener('keydown',event=>{if(event.code==='Space'&&!['INPUT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName)){event.preventDefault();state.space=true;schedule();}});
 document.addEventListener('keyup',event=>{if(event.code==='Space'){state.space=false;schedule();}});
 new ResizeObserver(schedule).observe(el('viewer'));

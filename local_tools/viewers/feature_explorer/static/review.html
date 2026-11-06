@@ -35,18 +35,26 @@
         <div class="segmented" role="group" aria-label="Window">
           <button data-window="lung" class="active">Lung</button><button data-window="tissue">Soft tissue</button><button data-window="bone">Bone</button>
         </div>
-        <label class="toggle"><input type="checkbox" id="overlay" checked> Highlight <span class="hint">(hold Space to hide)</span></label>
+        <label>Image size <select id="zoom"><option value="1">Fit</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select></label>
         <button id="to-peak">Go to strongest response</button>
         <button id="to-nodule">Go to nodule</button>
-        <span class="legend"><span>low</span><i></i><span>high</span></span>
       </div>
+      <div class="controls">
+        <label class="toggle"><input type="checkbox" id="overlay" checked> Highlight</label>
+        <label class="toggle"><input type="checkbox" id="outline" checked> Nodule outline</label>
+        <label>Opacity <input id="opacity" type="range" min="0" max="100" value="65"><output id="opacity-value">65%</output></label>
+        <label>Threshold <input id="threshold" type="range" min="0" max="95" value="0"><output id="threshold-value">0%</output></label>
+        <label>Colour max <input id="scale" type="number" min="0.001" step="0.1" value="1"></label><button id="reset-scale" type="button">Reset</button>
+      </div>
+      <div class="status"><strong id="case-label"></strong><span id="point-value"></span></div>
       <div class="viewer" id="viewer">
         <div class="loading" id="loading">Loading images…</div>
-        <figure><canvas id="canvas-2" tabindex="0" aria-label="Axial view"></canvas><figcaption>Axial <span id="position-2"></span></figcaption></figure>
-        <figure><canvas id="canvas-1" tabindex="0" aria-label="Coronal view"></canvas><figcaption>Coronal <span id="position-1"></span></figcaption></figure>
-        <figure><canvas id="canvas-0" tabindex="0" aria-label="Sagittal view"></canvas><figcaption>Sagittal <span id="position-0"></span></figcaption></figure>
+        <section class="viewport" data-axis="2"><header><span>Axial</span><button class="expand" data-axis="2">Enlarge</button></header><div class="canvas-wrap"><canvas id="canvas-2" tabindex="0" aria-label="Axial view"></canvas></div><footer><input id="slice-2" type="range" min="0" max="1" value="0" aria-label="Axial slice"><output id="position-2"></output></footer></section>
+        <section class="viewport" data-axis="1"><header><span>Coronal</span><button class="expand" data-axis="1">Enlarge</button></header><div class="canvas-wrap"><canvas id="canvas-1" tabindex="0" aria-label="Coronal view"></canvas></div><footer><input id="slice-1" type="range" min="0" max="1" value="0" aria-label="Coronal slice"><output id="position-1"></output></footer></section>
+        <section class="viewport" data-axis="0"><header><span>Sagittal</span><button class="expand" data-axis="0">Enlarge</button></header><div class="canvas-wrap"><canvas id="canvas-0" tabindex="0" aria-label="Sagittal view"></canvas></div><footer><input id="slice-0" type="range" min="0" max="1" value="0" aria-label="Sagittal slice"><output id="position-0"></output></footer></section>
       </div>
-      <p class="usage">Click to move the crosshair; scroll over a view to page through slices. Green outline: the nodule.</p>
+      <div class="legend-row"><span>Response 0</span><i></i><span id="legend-high">1</span></div>
+      <p class="usage">Click a view to move the crosshair; the mouse wheel, arrow keys or slider below each view change the slice. Shift-drag pans, double-click resets size and position, and holding Space hides the colour. Green outline: the nodule.</p>
       <form class="questions" id="questions">
         <fieldset>
           <legend>1. Does the description fit the strong-response cases, and not the weak-response cases?</legend>
