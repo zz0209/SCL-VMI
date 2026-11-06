@@ -1,5 +1,6 @@
 :root{--ink:#16201f;--muted:#5a6563;--line:#d9dfdd;--surface:#f7f8f7;--panel:#ffffff;--accent:#1e6f6a;--accent-soft:#e3f0ee;--viewer:#0b151a;--done:#2f7d4f}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--surface);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
 button,input,textarea{font:inherit}
 button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
@@ -26,6 +27,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,canvas:focus-vis
 .feature-text dt{color:var(--muted)}
 .feature-text dd{margin:0}
 #reading-note{color:#7a4b00}
+.blind-hint{margin:0 0 14px;max-width:900px;color:var(--muted)}
+.locator{margin:0 0 10px;display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.locator img{height:220px;width:auto;max-width:100%;border-radius:6px;background:var(--viewer)}
+.locator figcaption{font-size:13px;color:var(--muted);max-width:260px}
 .case-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .case-row{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center}
 .case-row-label{font-size:13px;color:var(--muted);line-height:1.3}

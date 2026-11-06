@@ -21,7 +21,8 @@
       <div class="feature-head">
         <p class="eyebrow" id="feature-number"></p>
         <h2 id="feature-name"></h2>
-        <dl class="feature-text">
+        <p class="blind-hint" id="blind-hint">Look at the strong- and weak-response cases first. Our description and the diagnoses appear after you note what you see (question 1 below the images).</p>
+        <dl class="feature-text" id="description" hidden>
           <dt>What it responds to</dt><dd id="responds-to"></dd>
           <dt>Why we show it</dt><dd id="why-shown"></dd>
           <dt id="note-label" hidden>Reading note</dt><dd id="reading-note" hidden></dd>
@@ -46,6 +47,7 @@
         <label>Threshold <input id="threshold" type="range" min="0" max="95" value="0"><output id="threshold-value">0%</output></label>
         <label>Colour max <input id="scale" type="number" min="0.001" step="0.1" value="1"></label><button id="reset-scale" type="button">Reset</button>
       </div>
+      <figure class="locator"><img id="locator" alt="Whole scan through the nodule, axial and coronal"><figcaption>Whole scan through the nodule (axial, coronal). Yellow box: the window shown below. Green circle: the nodule.</figcaption></figure>
       <div class="status"><strong id="case-label"></strong><span id="point-value"></span></div>
       <div class="viewer" id="viewer">
         <div class="loading" id="loading">Loading images…</div>
@@ -56,8 +58,11 @@
       <div class="legend-row"><span>Response 0</span><i></i><span id="legend-high">1</span></div>
       <p class="usage">Click a view to move the crosshair; the mouse wheel, arrow keys or slider below each view change the slice. Shift-drag pans, double-click resets size and position, and holding Space hides the colour. Green outline: the nodule.</p>
       <form class="questions" id="questions">
+        <label class="note">1. What do the strong-response cases share that the weak-response cases lack? A few words are enough.<textarea id="blind" rows="2"></textarea></label>
+        <div class="actions" id="blind-actions"><button type="button" id="reveal">Save and show our description</button></div>
+        <div id="after-reveal" hidden>
         <fieldset>
-          <legend>1. Does the description fit the strong-response cases, and not the weak-response cases?</legend>
+          <legend>2. Does our description fit the strong-response cases, and not the weak-response cases?</legend>
           <label><input type="radio" name="matches" value="yes"> Yes</label>
           <label><input type="radio" name="matches" value="partly"> Partly</label>
           <label><input type="radio" name="matches" value="no"> No</label>
@@ -70,8 +75,10 @@
           <label><input type="radio" name="relevant" value="no"> No</label>
           <label><input type="radio" name="relevant" value="unsure"> Can't tell</label>
         </fieldset>
-        <label class="note">3. What do you see? <span class="hint">(optional)</span><textarea id="note" rows="3"></textarea></label>
-        <div class="actions"><button type="submit" id="save">Save answer</button><span id="saved" aria-live="polite"></span><button type="button" id="next">Next feature →</button></div>
+        <label class="note">4. Anything else? <span class="hint">(optional)</span><textarea id="note" rows="2"></textarea></label>
+        <div class="actions"><button type="submit" id="save">Save answer</button></div>
+        </div>
+        <div class="actions"><span id="saved" aria-live="polite"></span><button type="button" id="next">Next feature →</button></div>
       </form>
     </main>
   </div>

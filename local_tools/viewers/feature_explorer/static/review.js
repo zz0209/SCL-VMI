@@ -11,6 +11,9 @@ async function json(url,options){const response=await fetch(url,options);const d
 async function binary(url){const response=await fetch(url);if(!response.ok)throw new Error(`Image request failed (HTTP ${response.status})`);return new Float32Array(await response.arrayBuffer());}
 const current=()=>state.content.features[state.index];
 const caseOf=()=>current().cases[state.caseIndex];
+// A feature stays blind (no name, description or diagnoses) until the reviewer has saved what they see.
+const revealed=item=>Boolean(state.answers[item.key]?.blind);
+const caseText=(item,entry,number)=>`${entry.group==='high'?'Case':'Weak'} ${number}${revealed(item)?` · ${entry.diagnosis}`:''} · ${entry.diameter_mm} mm`;
 
 function featureList(){
   const sections=Object.entries(state.content.groups).map(([group,title])=>{
@@ -18,7 +21,8 @@ function featureList(){
     state.content.features.forEach((item,index)=>{
       if(item.group!==group)return;
       const button=node('button');button.setAttribute('aria-current',String(index===state.index));
-      button.append(node('span',String(index+1),'number'),node('span',item.name),node('span',state.answers[item.key]?'✓ saved':'','done'));
+      const saved=state.answers[item.key],status=saved?.matches||saved?.relevant?'✓ saved':saved?.blind?'step 1 saved':'';
+      button.append(node('span',String(index+1),'number'),node('span',revealed(item)?item.name:`Feature ${index+1}`),node('span',status,'done'));
       button.onclick=()=>selectFeature(index);const entry=node('li');entry.append(button);list.append(entry);
     });
     return section;
@@ -28,21 +32,29 @@ function featureList(){
 function caseTabs(){
   const rows={high:[],low:[]};
   current().cases.forEach((item,index)=>{
-    const number=rows[item.group].length+1,prefix=item.group==='high'?'Case':'Weak';
-    const button=node('button',`${prefix} ${number} · ${item.diagnosis} · ${item.diameter_mm} mm`);button.setAttribute('role','tab');button.setAttribute('aria-selected',String(index===state.caseIndex));
+    const number=rows[item.group].length+1;
+    const button=node('button',caseText(current(),item,number));button.setAttribute('role','tab');button.setAttribute('aria-selected',String(index===state.caseIndex));
     if(item.group==='low')button.classList.add('weak');
     button.onclick=()=>{if(index!==state.caseIndex){state.caseIndex=index;caseTabs();run(loadCase);}};rows[item.group].push(button);
   });
   el('cases-high').replaceChildren(...rows.high);el('cases-low').replaceChildren(...rows.low);
 }
 function fillForm(){
-  const saved=state.answers[current().key];
+  const item=current(),saved=state.answers[item.key],open=revealed(item);
   for(const name of ['matches','relevant'])for(const input of document.querySelectorAll(`input[name="${name}"]`))input.checked=saved?.[name]===input.value;
+  el('blind').value=saved?.blind||'';el('blind').readOnly=open;el('blind-actions').hidden=open;el('after-reveal').hidden=!open;
   el('note').value=saved?.note||'';el('saved').textContent=saved?`Saved ${new Date(saved.saved_at).toLocaleString()}`:'';
+  el('feature-name').textContent=open?item.name:`Feature ${state.index+1}`;el('description').hidden=!open;el('blind-hint').hidden=open;
+}
+async function saveAnswer(answer){
+  const reviewer=el('reviewer').value.trim();if(!reviewer){el('reviewer').focus();throw new Error('Please enter your name at the top before saving.');}
+  const record={reviewer,feature:current().key,...answer};
+  const saved=await json('/api/review/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(record)});
+  state.answers[current().key]={...record,saved_at:saved.saved_at};el('error').hidden=true;
 }
 function selectFeature(index){
   state.index=index;state.caseIndex=0;const item=current();
-  el('feature-number').textContent=`Feature ${index+1} of ${state.content.features.length}`;el('feature-name').textContent=item.name;
+  el('feature-number').textContent=`Feature ${index+1} of ${state.content.features.length}`;
   el('responds-to').textContent=item.responds_to;el('why-shown').textContent=item.why_shown;el('question-two').textContent=`2. ${item.question}`;
   el('reading-note').textContent=item.note||'';el('reading-note').hidden=!item.note;el('note-label').hidden=!item.note;
   state.window=item.window||'lung';document.querySelectorAll('[data-window]').forEach(button=>button.classList.toggle('active',button.dataset.window===state.window));
@@ -61,9 +73,12 @@ async function loadCase(){
   renderer.upload(meta,ct,activity,'spatial');state.meta=meta;state.mask=mask;state.nodule=centre(mask,meta.shape);state.point=entry.group==='low'?[...state.nodule]:[...meta.peak];state.pan={};
   if(state.scaleFeature!==item.key){el('scale').value=Number(meta.scale.toPrecision(4));state.scaleFeature=item.key;}
   for(const axis of [0,1,2])el(`slice-${axis}`).max=meta.shape[axis]-1;
-  const number=item.cases.slice(0,state.caseIndex+1).filter(value=>value.group===entry.group).length;
-  el('case-label').textContent=`${entry.group==='high'?'Strong-response case':'Weak-response case'} ${number} · ${entry.diagnosis} · ${entry.diameter_mm} mm`;
+  showCaseLabel();el('locator').src=`/api/review/locator/${item.source}/${entry.case}`;
   el('loading').hidden=true;paint();
+}
+function showCaseLabel(){
+  const item=current(),entry=caseOf(),number=item.cases.slice(0,state.caseIndex+1).filter(value=>value.group===entry.group).length;
+  el('case-label').textContent=`${entry.group==='high'?'Strong-response':'Weak-response'} ${caseText(item,entry,number).toLowerCase()}`;
 }
 function centre(mask,shape){
   const sum=[0,0,0];let count=0;
@@ -135,15 +150,16 @@ document.addEventListener('keydown',event=>{if(event.code==='Space'&&!['INPUT','
 document.addEventListener('keyup',event=>{if(event.code==='Space'){state.space=false;schedule();}});
 new ResizeObserver(schedule).observe(el('viewer'));
 
+el('reveal').onclick=()=>run(async()=>{
+  const blind=el('blind').value.trim();if(!blind){el('blind').focus();throw new Error('Please write a few words (or "nothing in common") before seeing our description.');}
+  await saveAnswer({blind});fillForm();featureList();caseTabs();showCaseLabel();
+});
 el('questions').onsubmit=event=>{event.preventDefault();run(async()=>{
-  const reviewer=el('reviewer').value.trim();if(!reviewer){el('reviewer').focus();throw new Error('Please enter your name at the top before saving.');}
   const form=new FormData(el('questions'));
-  const answer={reviewer,feature:current().key,matches:form.get('matches'),relevant:form.get('relevant'),note:el('note').value};
-  const saved=await json('/api/review/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(answer)});
-  state.answers[current().key]={...answer,saved_at:saved.saved_at};el('error').hidden=true;fillForm();featureList();
+  await saveAnswer({blind:state.answers[current().key].blind,matches:form.get('matches'),relevant:form.get('relevant'),note:el('note').value});fillForm();featureList();
 });};
 el('next').onclick=()=>selectFeature((state.index+1)%state.content.features.length);
-el('reviewer').onchange=()=>run(async()=>{const reviewer=el('reviewer').value.trim();try{localStorage.setItem('nodule-review-name',reviewer);}catch(error){}state.answers=reviewer?(await json(`/api/review/answers?${new URLSearchParams({reviewer})}`)).answers:{};featureList();fillForm();});
+el('reviewer').onchange=()=>run(async()=>{const reviewer=el('reviewer').value.trim();try{localStorage.setItem('nodule-review-name',reviewer);}catch(error){}state.answers=reviewer?(await json(`/api/review/answers?${new URLSearchParams({reviewer})}`)).answers:{};featureList();fillForm();caseTabs();if(state.meta)showCaseLabel();});
 
 run(async()=>{
   state.content=await json('/api/review/content');
