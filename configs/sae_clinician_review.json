@@ -47,5 +47,13 @@
       "the feature's own yes/no question"
     ]
   },
+  "whole_scan_maps": {
+    "added": "2026-11-06, after the page review showed that features away from the nodule are hard to read inside the model window; written before any whole-scan map was computed",
+    "features": ["vista:stage2:498", "fmcib:layer1_context:1855", "vista:stage2:147", "fmcib:layer1_context:44"],
+    "cases": "every case listed for these features on the clinician page",
+    "scan": "the official LUNA25 MHA scan of the case, converted to a RAS voxel grid without resampling",
+    "method": "the whole-CT tiling of configs/sae_interpretation.json whole_ct.sites (training-sized window, central native positions tiled at step_mm, FMCIB layer1 context positions kept only when the 35-voxel receptive field lies inside the scan) with the trained reference-seed dictionary; only the listed features are stored",
+    "display": "an alternative response layer on the page for these features; the model-window response stays the default because it is what the classifier sees"
+  },
   "test_used": false
 }

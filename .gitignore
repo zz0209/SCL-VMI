@@ -518,6 +518,7 @@
 !/local_tools/viewers/feature_explorer/requirements.txt
 !/local_tools/viewers/feature_explorer/review_api.py
 !/local_tools/viewers/feature_explorer/render_review_sheets.py
+!/local_tools/viewers/feature_explorer/review_whole_maps.py
 !/local_tools/viewers/feature_explorer/REVIEW.md
 !/local_tools/viewers/feature_explorer/static/
 /local_tools/viewers/feature_explorer/static/*

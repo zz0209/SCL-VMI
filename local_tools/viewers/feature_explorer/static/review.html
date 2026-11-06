@@ -36,13 +36,15 @@
         <div class="segmented" role="group" aria-label="Window">
           <button data-window="lung" class="active">Lung</button><button data-window="tissue">Soft tissue</button><button data-window="bone">Bone</button>
         </div>
-        <label>Image size <select id="zoom"><option value="1">Fit</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select></label>
+        <label>Image size <select id="zoom"><option value="1">Whole cube (240 mm)</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option><option value="4">400%</option><option value="6">600%</option></select></label>
+        <label id="layer-control" hidden>Response shown <select id="layer"><option value="window">Model window around the nodule</option><option value="scan">Tiled across the whole scan</option></select></label>
         <button id="to-peak">Go to strongest response</button>
         <button id="to-nodule">Go to nodule</button>
       </div>
       <div class="controls">
         <label class="toggle"><input type="checkbox" id="overlay" checked> Highlight</label>
         <label class="toggle"><input type="checkbox" id="outline" checked> Nodule outline</label>
+        <label class="toggle"><input type="checkbox" id="computed" checked> Computed region</label>
         <label>Opacity <input id="opacity" type="range" min="0" max="100" value="65"><output id="opacity-value">65%</output></label>
         <label>Threshold <input id="threshold" type="range" min="0" max="95" value="0"><output id="threshold-value">0%</output></label>
         <label>Colour max <input id="scale" type="number" min="0.001" step="0.1" value="1"></label><button id="reset-scale" type="button">Reset</button>
@@ -56,7 +58,7 @@
         <section class="viewport" data-axis="0"><header><span>Sagittal</span><button class="expand" data-axis="0">Enlarge</button></header><div class="canvas-wrap"><canvas id="canvas-0" tabindex="0" aria-label="Sagittal view"></canvas></div><footer><input id="slice-0" type="range" min="0" max="1" value="0" aria-label="Sagittal slice"><output id="position-0"></output></footer></section>
       </div>
       <div class="legend-row"><span>Response 0</span><i></i><span id="legend-high">1</span></div>
-      <p class="usage">Click a view to move the crosshair; the mouse wheel, arrow keys or slider below each view change the slice. Shift-drag pans, double-click resets size and position, and holding Space hides the colour. Green outline: the nodule.</p>
+      <p class="usage">The views show a 240 mm cube of the whole scan centred on the nodule. The AI model only looks at the region inside the dashed box, so colour can appear only there. Click a view to move the crosshair; the mouse wheel, arrow keys or slider below each view change the slice. Shift-drag pans, double-click resets size and position, and holding Space hides the colour. Green outline: the nodule.</p>
       <form class="questions" id="questions">
         <label class="note">1. What do the strong-response cases share that the weak-response cases lack? A few words are enough.<textarea id="blind" rows="2"></textarea></label>
         <div class="actions" id="blind-actions"><button type="button" id="reveal">Save and show our description</button></div>

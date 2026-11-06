@@ -8,7 +8,8 @@ let renderer=null,frame=0;
 function report(error){if(error?.name==='AbortError')return;el('error').textContent=error.message||String(error);el('error').hidden=false;}
 function run(action){Promise.resolve().then(action).catch(report);}
 async function json(url,options){const response=await fetch(url,options);const data=await response.json();if(!response.ok)throw new Error(data.detail||`HTTP ${response.status}`);return data;}
-async function binary(url){const response=await fetch(url);if(!response.ok)throw new Error(`Image request failed (HTTP ${response.status})`);return new Float32Array(await response.arrayBuffer());}
+async function buffer(url){const response=await fetch(url);if(!response.ok)throw new Error(`Image request failed (HTTP ${response.status})`);return response.arrayBuffer();}
+async function binary(url){return new Float32Array(await buffer(url));}
 const current=()=>state.content.features[state.index];
 const caseOf=()=>current().cases[state.caseIndex];
 // A feature stays blind (no name, description or diagnoses) until the reviewer has saved what they see.
@@ -59,15 +60,22 @@ function selectFeature(index){
   el('reading-note').textContent=item.note||'';el('reading-note').hidden=!item.note;el('note-label').hidden=!item.note;
   state.window=item.window||'lung';document.querySelectorAll('[data-window]').forEach(button=>button.classList.toggle('active',button.dataset.window===state.window));
   el('threshold').value=Math.round((item.threshold||0)*100);el('threshold-value').textContent=`${el('threshold').value}%`;
+  el('zoom').value=String(item.zoom||1);state.pan={};
+  el('layer-control').hidden=!state.content.whole_scan_features.includes(item.key);el('layer').value='window';
   history.replaceState(null,'',`/review?feature=${index+1}`);featureList();caseTabs();fillForm();run(loadCase);
 }
 
 async function loadCase(){
   const id=++state.request,item=current(),entry=caseOf();
   el('loading').hidden=false;el('error').hidden=true;
-  const query=new URLSearchParams({run:item.run_id,scope:'nodule',case:entry.case,feature:item.feature,mode:'spatial'});
-  const [meta,ct,activity,mask]=await Promise.all([json(`/api/heatmaps/map?${query}`),binary(`/api/heatmaps/ct/nodule/${item.source}/${entry.case}`),binary(`/api/heatmaps/activity?${query}`),binary(`/api/heatmaps/mask/nodule/${item.source}/${entry.case}`)]);
+  // A nodule-centred 240 mm cube of the whole scan; the response exists only inside the computed box.
+  const query=new URLSearchParams({run:item.run_id,case:entry.case,feature:item.feature});
+  // The whole-scan layer replaces the window response with the dictionary tiled across the scan, on its own grid.
+  const scan=el('layer').value==='scan';
+  const [windowMeta,ctRaw,activity,maskRaw,scanMeta]=await Promise.all([json(`/api/review/context/meta?${query}`),buffer(`/api/review/context/ct/${item.source}/${entry.case}`),binary(scan?`/api/review/context/scanmap?${query}`:`/api/review/context/activity?${query}`),buffer(`/api/review/context/mask/${item.source}/${entry.case}`),scan?json(`/api/review/context/scanmap/meta?${query}`):null]);
   if(id!==state.request)return;
+  const meta=scan?{...windowMeta,map_shape:scanMeta.map_shape,map_origin:scanMeta.map_origin,map_spacing_mm:scanMeta.map_spacing_mm,whole:true}:windowMeta;
+  const ct=Float32Array.from(new Int16Array(ctRaw)),mask=new Uint8Array(maskRaw);
   if(!renderer){try{renderer=new WholeVolumeRenderer();}catch(error){throw new Error('This browser cannot display the 3D images (WebGL2 is unavailable). Please use a current Chrome, Edge or Firefox with graphics acceleration enabled.');}}
   // Weak-response cases open at the nodule: their response peak can be anywhere or absent.
   renderer.upload(meta,ct,activity,'spatial');state.meta=meta;state.mask=mask;state.nodule=centre(mask,meta.shape);state.point=entry.group==='low'?[...state.nodule]:[...meta.peak];state.pan={};
@@ -106,6 +114,11 @@ function draw(axis){
   }
   ctx.strokeStyle='rgba(116,240,140,.95)';ctx.lineWidth=1.5;ctx.stroke();
   }
+  const [low,high]=meta.computed_box;
+  if(el('computed').checked&&!meta.whole&&position>=low[axis]&&position<=high[axis]){
+    const x0=left+(low[u]+.5)*cw,x1=left+(high[u]+.5)*cw,y0=top+(ny-high[v]-.5)*ch,y1=top+(ny-low[v]-.5)*ch;
+    ctx.setLineDash([6,4]);ctx.strokeStyle='rgba(120,223,205,.85)';ctx.lineWidth=1.2;ctx.strokeRect(x0,y0,x1-x0,y1-y0);ctx.setLineDash([]);
+  }
   const x=left+(state.point[u]+.5)/nx*width,y=top+(ny-state.point[v]-.5)/ny*height;ctx.strokeStyle='rgba(120,223,205,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+height);ctx.moveTo(left,y);ctx.lineTo(left+width,y);ctx.stroke();
   ctx.restore();
   const directions=axis===2?['R','L','A','P']:axis===1?['R','L','S','I']:['A','P','S','I'];
@@ -133,10 +146,11 @@ for(const axis of [0,1,2]){
   });
   canvas.addEventListener('pointermove',event=>{const drag=state.drag;if(drag?.axis!==axis||drag.pointer!==event.pointerId)return;state.pan[axis]=[drag.pan[0]+event.clientX-drag.x,drag.pan[1]+event.clientY-drag.y];schedule();});
   for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,()=>{state.drag=null;});
-  canvas.addEventListener('dblclick',()=>{state.pan={};el('zoom').value='1';schedule();});
+  canvas.addEventListener('dblclick',()=>{state.pan={};el('zoom').value=String(current().zoom||1);schedule();});
 }
 for(const button of document.querySelectorAll('[data-window]'))button.onclick=()=>{state.window=button.dataset.window;document.querySelectorAll('[data-window]').forEach(item=>item.classList.toggle('active',item===button));schedule();};
-for(const id of ['overlay','outline','zoom'])el(id).onchange=schedule;
+for(const id of ['overlay','outline','computed','zoom'])el(id).onchange=schedule;
+el('layer').onchange=()=>{const point=state.point;run(async()=>{await loadCase();if(point)move(point);});};
 for(const id of ['opacity','threshold'])el(id).oninput=()=>{el(`${id}-value`).textContent=`${el(id).value}%`;schedule();};
 el('scale').onchange=()=>{if(!(Number(el('scale').value)>0)&&state.meta)el('scale').value=Number(state.meta.scale.toPrecision(4));schedule();};
 el('reset-scale').onclick=()=>{if(state.meta){el('scale').value=Number(state.meta.scale.toPrecision(4));schedule();}};

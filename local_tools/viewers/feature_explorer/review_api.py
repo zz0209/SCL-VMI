@@ -11,6 +11,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse, Response
 from PIL import Image, ImageDraw
 from pydantic import BaseModel, Field
+from scipy.ndimage import map_coordinates
 
 import interpretation_api
 from sclvmi.context import ROOT as PROJECT_ROOT, context, read_json, timestamp
@@ -23,6 +24,105 @@ SCANS = Path(context()[0]["luna25_root"]) / "images" / "luna25_images"
 WRITE_LOCK = Lock()
 RAS_TO_LPS = np.diag([-1.0, -1.0, 1.0, 1.0])
 PANEL_HEIGHT = 300
+CONTEXT_STEP = 1.25
+CONTEXT_SIZE = 192
+OUTSIDE_SCAN_HU = -3000
+
+
+@lru_cache(maxsize=8)
+def context_volume(source, case):
+    # A nodule-centred cube of the official scan on a RAS grid (index axes towards +x, +y, +z in RAS).
+    _, mask, affine = interpretation_api.volume(source, case)
+    assert np.allclose(affine[:3, :3], np.diag(np.diag(affine[:3, :3]))) and (np.diag(affine)[:3] > 0).all(), source
+    inside = np.argwhere(mask > 0.5)
+    centre = (affine @ np.append(inside.mean(0) if len(inside) else (np.asarray(mask.shape) - 1) / 2, 1.0))[:3]
+    origin = centre - (CONTEXT_SIZE - 1) / 2 * CONTEXT_STEP
+    series = interpretation_api.members().SeriesInstanceUID.iloc[case]
+    scan = sitk.ReadImage(str(SCANS / f"{series}.mha"))
+    reference = sitk.Image([CONTEXT_SIZE] * 3, sitk.sitkInt16)
+    reference.SetSpacing([CONTEXT_STEP] * 3)
+    reference.SetDirection([-1, 0, 0, 0, -1, 0, 0, 0, 1])
+    reference.SetOrigin((RAS_TO_LPS[:3, :3] @ origin).tolist())
+    resampled = sitk.Resample(scan, reference, sitk.Transform(), sitk.sitkLinear, float(OUTSIDE_SCAN_HU), sitk.sitkInt16)
+    ct = sitk.GetArrayFromImage(resampled).transpose(2, 1, 0).copy()
+    grid = np.indices(ct.shape, dtype=np.float32).reshape(3, -1)
+    context_affine = np.diag([CONTEXT_STEP] * 3 + [1.0])
+    context_affine[:3, 3] = origin
+    to_crop = np.linalg.inv(affine) @ context_affine
+    crop_index = to_crop[:3, :3] @ grid + to_crop[:3, 3:4]
+    nodule = map_coordinates(mask.astype(np.float32), crop_index, order=0, mode="constant", cval=0.0).reshape(ct.shape)
+    return ct, (nodule > 0.5).astype(np.uint8), origin, affine
+
+
+def box_in_context(index_affine, low, high, origin):
+    corners = np.asarray([[a, b, c, 1.0] for a in (low[0], high[0]) for b in (low[1], high[1]) for c in (low[2], high[2])]) @ index_affine.T
+    context_index = (corners[:, :3] - origin) / CONTEXT_STEP
+    return [context_index.min(0).tolist(), context_index.max(0).tolist()]
+
+
+@router.get("/api/review/context/meta")
+def context_meta(run: str, case: int, feature: int):
+    spec = interpretation_api.entry(run)
+    source = interpretation_api.SOURCES[(spec["model"], spec["site"])]
+    _, _, origin, affine = context_volume(source, case)
+    values, _ = interpretation_api.activity(run, case, feature, "spatial")
+    _, valid, native_affine = interpretation_api.feature_native(run, case, feature)
+    spacing = np.diag(affine)[:3]
+    peak = (affine @ np.append(np.unravel_index(values.argmax(), values.shape), 1.0))[:3]
+    positions = np.argwhere(valid)
+    table, _, _, _ = interpretation_api.feature_table(run)
+    return {
+        "shape": [CONTEXT_SIZE] * 3, "spacing": [CONTEXT_STEP] * 3, "origin": origin.tolist(),
+        "map_shape": [size + 2 for size in values.shape], "map_origin": (affine[:3, 3] - spacing).tolist(), "map_spacing_mm": spacing.tolist(),
+        "peak": np.clip(np.rint((peak - origin) / CONTEXT_STEP), 0, CONTEXT_SIZE - 1).astype(int).tolist(),
+        "computed_box": box_in_context(native_affine, positions.min(0) - 0.5, positions.max(0) + 0.5, origin),
+        "scale": max(float(table["maximum"][feature]), 1e-3), "maximum": float(values.max()),
+    }
+
+
+@router.get("/api/review/context/activity")
+def context_activity(run: str, case: int, feature: int):
+    values, _ = interpretation_api.activity(run, case, feature, "spatial")
+    # A zero border: the viewer clamps lookups to the map edge, so the response is zero outside the computed window.
+    return Response(np.pad(values, 1).astype("<f4").tobytes(), media_type="application/octet-stream")
+
+
+@lru_cache(maxsize=16)
+def scan_map(run, case, feature):
+    spec = interpretation_api.entry(run)
+    path = REVIEW.parent / "whole_maps" / f"{spec['model']}_{spec['site']}" / f"case_{case:03d}.npz"
+    if not path.exists():
+        raise HTTPException(404, "No whole-scan map for this feature and case")
+    with np.load(path) as saved:
+        features = saved["features"].tolist()
+        if feature not in features:
+            raise HTTPException(404, "No whole-scan map for this feature")
+        return np.pad(saved["values"][features.index(feature)].astype(np.float32), 1), saved["origin"], float(saved["spacing"])
+
+
+@router.get("/api/review/context/scanmap/meta")
+def scan_map_meta(run: str, case: int, feature: int):
+    values, origin, spacing = scan_map(run, case, feature)
+    return {"map_shape": list(values.shape), "map_origin": (origin - spacing).tolist(), "map_spacing_mm": [spacing] * 3, "maximum": float(values.max())}
+
+
+@router.get("/api/review/context/scanmap")
+def scan_map_values(run: str, case: int, feature: int):
+    return Response(scan_map(run, case, feature)[0].astype("<f4").tobytes(), media_type="application/octet-stream")
+
+
+@router.get("/api/review/context/ct/{source}/{case}")
+def context_ct(source: str, case: int):
+    if source not in set(interpretation_api.SOURCES.values()):
+        raise HTTPException(404, "Unknown image source")
+    return Response(context_volume(source, case)[0].astype("<i2").tobytes(), media_type="application/octet-stream")
+
+
+@router.get("/api/review/context/mask/{source}/{case}")
+def context_mask(source: str, case: int):
+    if source not in set(interpretation_api.SOURCES.values()):
+        raise HTTPException(404, "Unknown image source")
+    return Response(context_volume(source, case)[1].tobytes(), media_type="application/octet-stream")
 
 
 def content():
@@ -98,7 +198,7 @@ def review_page():
 
 @router.get("/api/review/content")
 def review_content():
-    return content()
+    return {**content(), "whole_scan_features": SETTINGS["whole_scan_maps"]["features"]}
 
 
 @router.post("/api/review/answers")
