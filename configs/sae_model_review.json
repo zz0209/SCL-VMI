@@ -1,0 +1,105 @@
+{
+  "run_id": "20261112_sae_model_review",
+  "question": "When several vision-language models are given the clinician review task of run 20261105_sae_clinician_review on the same cases, do their descriptions of what each feature's strong-response cases share agree with one another and with the October GPT labels, more than for randomly regrouped cases, and does each description pick out its own feature rather than the other nine on cases it was not written from?",
+  "trigger": "2026-11-06 mentor meeting: no lung-imaging clinician has been found yet; Shashank suggested giving the same images to several AI models (Gemini, MedGemma and others) and checking whether their descriptions agree.",
+  "written_before_results": "2026-11-12, before any model call of this run; the case lists of all three case kinds were computed by the rules below before any image was shown to a model",
+  "inputs": {
+    "page_run": "20261105_sae_clinician_review",
+    "page_content": "review/clinician_features.json of the page run: the 10 features, their texts, questions, display settings and the 9 cases of each exactly as the page shows them (including the recorded replacement of one strong case of fmcib:layer1_context:44)",
+    "case_rules": "configs/sae_clinician_review.json cases (targets, 6 strong, 3 weak partners)",
+    "pool": "the 256 viewer patients of campaign 20261014_sae_interpretation (128 training, 128 development); the LUNA25 test partition is not used",
+    "october_labels": "direct-route labels and descriptions of runs 20261015_autointerp_pilot and 20261016_autointerp_matched for the five page features they contain (vista:stage2:202, 304, 498, 743 and fmcib:layer2:3015); only labels without no_clear_pattern are used"
+  },
+  "case_kinds": {
+    "page": "the 9 cases of each feature on the review page",
+    "shuffled": {
+      "seed": 20261112,
+      "rule": "for each of the 10 page features, the feature's target values over the 256 pool patients are permuted (generator seeded with [seed, feature position on the page]); the page case rule (6 largest targets, then 3 weak partners: lowest target among the 10 unused patients nearest in log volume) is applied to the permuted values. The resulting 9 cases form a pseudo-feature with the same structure and no feature behind its grouping."
+    },
+    "held_out": "for each feature, the next 6 pool patients in descending target order after excluding every case of the feature's page list and of its original case list in the page run's cases.json, then 3 weak partners by the page rule (lowest target among the 10 nearest in log volume) among pool patients not used for this feature on the page or here. No description is written from these cases."
+  },
+  "images": {
+    "geometry": "the page's context cube: 192^3 voxels of 1.25 mm (240 mm) of the official LUNA25 scan on a RAS grid centred on the nodule centroid (review_api.context_volume); radiological orientation as on the page (axial and coronal: patient right on the left; sagittal: anterior on the left; superior and anterior at the top)",
+    "panel_pixels": 256,
+    "windows_hu": {"lung": [-1000, 400], "tissue": [-160, 240]},
+    "plain": "3 rows x 3 columns (axial, coronal, sagittal) through the nodule centroid: row 1 an 80 mm field in the lung window, row 2 the same field in the soft-tissue window, row 3 the whole 240 mm cube in the lung window with a green circle of 12 mm radius around the nodule. Yellow letters R, A, S; white scale bars of 10 mm (rows 1-2) and 50 mm (row 3). Identical for every feature. When a nodule of a few millimetres has no mask voxel on the 1.25 mm grid, the cube centre (the nodule centroid by construction) is used.",
+    "overlay": "2 rows x 3 columns in the lung window with the feature's response coloured as on the page (heat colour stops of the page renderer, opacity 0.65, colour maximum = the page's per-feature maximum over the 256 viewer patients, per-feature display threshold of the page content), the nodule outline in green and the computed region as an orange outline: row 1 the whole 240 mm cube through the response peak (the page's opening point for strong cases; the nodule centroid when the case has no response), row 2 the 80 mm field through the nodule centroid."
+  },
+  "review_task": {
+    "conversation": "one conversation of two turns per (model, feature or pseudo-feature), with the 9 page (or pseudo-feature) cases in page order labelled S1-S6 (strong response) and W1-W3 (weak response, same nodule size)",
+    "turn_1": "blind step: the 9 plain images only; no response overlay, no feature name or description, no diagnoses. Question 1 of the page: what do the strong-response cases share that the weak-response cases lack. The model also writes a short label and a one-to-three-sentence description that can be checked on plain images, and states no_clear_pattern; it gives a best-guess description in every case.",
+    "turn_2": "reveal step: the 9 overlay images, the page's name, 'what it responds to', 'why it is shown' and reading note, and the diagnosis of each case as on the page. Question 2 of the page (does our description fit the strong cases and not the weak ones: yes / partly / no / can't tell), the feature's own question (yes / maybe / no / can't tell) and an optional note, each with a one-sentence reason. For a pseudo-feature the real feature's overlay, texts and question are shown on the pseudo-feature's cases with their own diagnoses.",
+    "page_difference": "on the page the response overlay is visible during the blind step; the models' blind step shows plain CT only, so that their first description rests on image content and not on where the colour lies"
+  },
+  "matching": {
+    "rule": "one call per (judge, description set, feature): the 9 held-out cases of the feature as plain images (S1-S6 strong, W1-W3 weak) and the set's descriptions labelled D1..Dn in an order fixed by a hash of (set, feature); the judge ranks all descriptions from the one that best describes what the strong cases share and the weak cases lack to the worst.",
+    "sets": "page (the page's name and 'what it responds to' of the 10 features), each review model's real turn-1 descriptions (10), and october (the five features' labels of run 20261016_autointerp_matched; only these five features are matched for this set).",
+    "judges": "every review model that was run"
+  },
+  "text_agreement": {
+    "rule": "one text-only call per (judge, feature): pairs of descriptions labelled P1..Pn in an order fixed by a hash of the feature; for each pair the judge rates 0-10 how far the two describe the same visible pattern (10 the same pattern, 0 unrelated or contradictory).",
+    "pairs": "for feature f: every pair of review models' real descriptions of f; each review model's real description of f with the page text of f and with each October label of f; every pair of review models' pseudo-feature descriptions at f's position (shuffled control); every pair of review models with the description of f from one and of the next feature on the page (cyclic) from the other (cross-feature control).",
+    "judges": "every review model that was run"
+  },
+  "analysis": {
+    "specificity": "for each (judge, set, feature): the rank of the feature's own description among the set (1 = chosen first). Reported as the number of features whose own description is ranked first, against 1 in n expected by chance (n = 10; 5 for the October set), with the exact binomial probability of at least that many.",
+    "agreement": "median rated similarity per pair kind (same-feature model pairs, model with page, model with October, shuffled model pairs, cross-feature model pairs), per judge and over judges. Same-feature pairs agreeing more than shuffled and cross-feature pairs means the models converge on feature-specific content; equal values mean their agreement comes from generic nodule descriptions.",
+    "review_answers": "counts of no_clear_pattern and of answers to questions 2 and 3 per model, for real features and for the shuffled control; a model that answers 'yes' to question 2 as often for the shuffled control as for real features gives no evidence through that answer.",
+    "smoke": "before any full call of a model: 1 conversation, 1 matching call and 1 text-agreement call, checked by reading the saved input, output, usage and cost"
+  },
+  "models": {
+    "medgemma": {
+      "provider": "local",
+      "name": "google/medgemma-1.5-4b-it",
+      "choice": "the newest MedGemma on Hugging Face (version 1.5.0, 2026-01-13), 4B parameters, run in bfloat16 on the local RTX 5070 Ti under the gpu-0 lease; no cost",
+      "license": "Health AI Developer Foundations terms of use, to be accepted by the user on the Hugging Face model page",
+      "decoding": "greedy",
+      "max_new_tokens": {"review": 1500, "match": 300, "agree": 600},
+      "output_format": "answers as a JSON object validated against the same schema as the API models. An answer that does not validate is saved with status invalid and counted, not repaired."
+    },
+    "gpt": {
+      "provider": "openai",
+      "name": "gpt-6.1-sol",
+      "choice": "the model of runs 20261015_autointerp_pilot and 20261016_autointerp_matched",
+      "price_per_million_usd": {"input": 2.0, "cached_input": 0.1, "output": 10.0},
+      "pricing_source": "https://developers.openai.com/api/docs/pricing, standard tier, read 2026-11-12",
+      "api_key_environment": "OPENAI_API_KEY",
+      "detail": "high",
+      "reasoning": {"review": "medium", "match": "low", "agree": "low"},
+      "max_output_tokens": {"review": 12000, "match": 4000, "agree": 4000},
+      "reserve_input_tokens": {"review": 25000, "match": 12000, "agree": 4000},
+      "concurrency": 8,
+      "max_retries": 6,
+      "timeout_seconds": 600,
+      "budget_usd": 8.0
+    },
+    "gemini": {
+      "provider": "google",
+      "name": "gemini-4-carbon",
+      "choice": "the most capable Gemini model listed on the Gemini API models page on 2026-11-12; paid tier, whose content is not used to improve Google products",
+      "price_per_million_usd": {"input": 2.0, "cached_input": 2.0, "output": 10.0},
+      "pricing_source": "https://aistudio.google.com/docs/pricing (redirected from ai.google.dev), paid tier price through 2026-11-30, read 2026-11-12; cached input charged at the full input price because the page gives no cached price for this model",
+      "api_key_environment": "GEMINI_API_KEY",
+      "media_resolution": "high",
+      "thinking_level": {"review": "medium", "match": "low", "agree": "low"},
+      "max_output_tokens": {"review": 12000, "match": 4000, "agree": 4000},
+      "reserve_input_tokens": {"review": 25000, "match": 12000, "agree": 4000},
+      "concurrency": 8,
+      "max_retries": 6,
+      "timeout_seconds": 600,
+      "budget_usd": 10.0
+    }
+  },
+  "prompts": {
+    "introduction": "We study two pretrained CT image models, VISTA3D and FMCIB, each used with a classifier that separates malignant from benign lung nodules. A sparse autoencoder splits each model's internal image representation into features, each of which lights up on one kind of image content. You will review one such feature, as a radiologist would.",
+    "plain_layout": "Each image shows one chest CT examination centred on a target lung nodule, which lies at the centre of every panel. Columns: axial, coronal and sagittal planes through the nodule centre in radiological orientation (yellow letters mark patient right R, anterior A and superior S). Row 1: an 80 mm field in the lung window (-1000 to 400 HU). Row 2: the same field in the soft-tissue window (-160 to 240 HU). Row 3: a 240 mm field in the lung window; the green circle marks the nodule. White bars are 10 mm in rows 1-2 and 50 mm in row 3. Black areas at the edge of row 3 can lie outside the scanned volume.",
+    "overlay_layout": "Each image now shows the same case in the lung window with the feature's response coloured (dark red to bright yellow, brighter is stronger; no colour means no response). The green outline is the nodule and the orange outline marks the region in which the model computed the response. Row 1: a 240 mm field through the point of strongest response (through the nodule when there is none). Row 2: an 80 mm field through the nodule centre. Columns and letters as before.",
+    "turn_1": "{introduction}\nFor this feature you see nine cases. S1 to S6 are the cases where the feature responds most strongly; W1 to W3 are nodules of the same size where it responds weakly. The feature's response is not shown yet. {plain_layout}\nQuestion 1: What do the strong-response cases share that the weak-response cases lack? Write the answer a radiologist would give in a few words in 'answer'. Then write 'label' (a short name) and 'description' (one to three sentences in visible image terms that someone could check on images of this layout). List 'supporting_cases' (strong cases that show it) and 'contradicting_cases' (strong cases that lack it and weak cases that show it). Set 'no_clear_pattern' to true if the strong cases share nothing that the weak cases lack, and still give your best guess in 'label' and 'description'. Put what cannot be judged from these images in 'uncertainties'. Do not give a diagnosis.",
+    "turn_2": "Here are the same nine cases with the feature's response shown. {overlay_layout}\nOur description of this feature:\nName: {name}\nWhat it responds to: {responds_to}\nWhy it is shown: {why_shown}{note}\nDiagnoses: {diagnoses}\nQuestion 2: Does our description fit the strong-response cases, and not the weak-response cases? Answer 'matches' with yes, partly, no or unsure (can't tell).\nQuestion 3: {question} Answer 'relevant' with yes, maybe, no or unsure (can't tell).\nGive a one-sentence reason for each in 'matches_reason' and 'relevant_reason', and anything else in 'note' (may be empty).",
+    "case_label": "Case {case_id} ({group}):",
+    "match": "You are helping a research study that examines image features learned by an AI model that reads chest CT. You see nine cases of one feature: S1 to S6 are cases where the feature responds most strongly; W1 to W3 are nodules of the same size where it responds weakly. {plain_layout}\nBelow are {count} descriptions, D1 to D{count}, each written for a different feature. Rank all of them in 'ranking', from the description that best states what the strong cases share and the weak cases lack to the one that fits worst, and give a one-sentence reason for your first choice in 'reason'.\n{descriptions}",
+    "agree": "You are helping a research study. Each item below is a pair of short descriptions of CT image patterns around lung nodules, written by different readers. For each pair, rate from 0 to 10 how far the two describe the same visible pattern: 10 means the same pattern, 0 means unrelated or contradictory patterns. Judge the visual content only, not the wording. Return one entry per pair in 'ratings' with its id and integer score.\n{pairs}",
+    "local_format": "Answer with one JSON object and nothing else, with these keys: {keys}."
+  },
+  "test_used": false
+}
