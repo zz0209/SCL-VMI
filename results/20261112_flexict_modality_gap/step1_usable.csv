@@ -1,0 +1,45 @@
+concept,group,scan_primary,token_primary,scan_centred,token_centred,scan_shuffled
+medical_material,ct_rate,usable,not usable,usable,usable,not usable
+arterial_wall_calcification,ct_rate,untested,untested,untested,untested,untested
+cardiomegaly,ct_rate,untested,untested,untested,untested,untested
+pericardial_effusion,ct_rate,untested,untested,untested,untested,untested
+coronary_artery_wall_calcification,ct_rate,untested,untested,untested,untested,untested
+hiatal_hernia,ct_rate,untested,untested,untested,untested,untested
+lymphadenopathy,ct_rate,untested,untested,untested,untested,untested
+emphysema,ct_rate,usable,not usable,usable,not usable,not usable
+atelectasis,ct_rate,untested,untested,untested,untested,untested
+lung_nodule,ct_rate,not usable,not usable,not usable,not usable,not usable
+lung_opacity,ct_rate,not usable,not usable,not usable,not usable,not usable
+pulmonary_fibrotic_sequela,ct_rate,not usable,usable,not usable,not usable,not usable
+pleural_effusion,ct_rate,untested,untested,untested,untested,untested
+mosaic_attenuation_pattern,ct_rate,untested,untested,untested,untested,untested
+peribronchial_thickening,ct_rate,untested,untested,untested,untested,untested
+consolidation,ct_rate,not usable,not usable,not usable,not usable,not usable
+bronchiectasis,ct_rate,untested,untested,untested,untested,untested
+interlobular_septal_thickening,ct_rate,not usable,not usable,not usable,not usable,not usable
+large_nodule,nodule,usable,not usable,usable,not usable,not usable
+multiple_nodules,nodule,not usable,not usable,not usable,not usable,not usable
+solid_nodule,nodule,not usable,not usable,not usable,not usable,not usable
+part_solid_nodule,nodule,usable,not usable,usable,not usable,not usable
+ground_glass_nodule,nodule,usable,not usable,usable,not usable,not usable
+calcified_nodule,nodule,not usable,not usable,not usable,not usable,not usable
+spiculated_nodule,nodule,not usable,not usable,not usable,not usable,not usable
+lobulated_nodule,nodule,usable,not usable,usable,not usable,not usable
+pleural_nodule,nodule,not usable,not usable,not usable,not usable,not usable
+well_circumscribed_nodule,nodule,not usable,not usable,not usable,not usable,not usable
+malignant_nodule,nodule,not usable,not usable,not usable,not usable,not usable
+upper_lobe,anatomy,untested,not usable,untested,not usable,untested
+lower_lobe,anatomy,untested,not usable,untested,not usable,untested
+lung_apex,anatomy,untested,not usable,untested,not usable,untested
+lung_base,anatomy,untested,not usable,untested,not usable,untested
+mediastinum,anatomy,untested,not usable,untested,not usable,untested
+chest_wall,anatomy,untested,not usable,untested,not usable,untested
+pleura,anatomy,untested,not usable,untested,not usable,untested
+ankle_fracture,control,untested,untested,untested,untested,untested
+cataract,control,untested,untested,untested,untested,untested
+dental_caries,control,untested,untested,untested,untested,untested
+carpal_tunnel_syndrome,control,untested,untested,untested,untested,untested
+plantar_fasciitis,control,untested,untested,untested,untested,untested
+otitis_media,control,untested,untested,untested,untested,untested
+tennis_elbow,control,untested,untested,untested,untested,untested
+ingrown_toenail,control,untested,untested,untested,untested,untested

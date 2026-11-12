@@ -1,0 +1,87 @@
+{
+  "run_id": "20261112_flexict_modality_gap",
+  "question": "do the FlexiCT-3D-VLM image embeddings (official normalise(W [CLS, mean patch])) and text embeddings form separate groups far apart in the shared 1,024-dimensional space, does an input without chest-CT content (pure noise, voxel-shuffled windows, real CT outside the chest) land in the same image group at the same distance from the text, and does the modality-level distribution change the present-minus-absent concept scores and the step-1 verdicts of run 20261023_flexict_text",
+  "trigger": "2026-11-06 mentor meeting (transcript 16:09-19:50): image patches and text of pathology VLMs form separate clusters despite a claimed shared space; suggested a UMAP of both modalities and random images as a negative control",
+  "written_before_results": "2026-11-12, before any embedding of a control image was computed and before any statistic of this run; the image and text embeddings of run 20261023_flexict_text already existed, and its step-1 verdicts are known",
+  "text_run": "20261023_flexict_text",
+  "text_config": "configs/flexict_text.json",
+  "inputs_suite": "20261019_flexict_luna25",
+  "vocabulary": {"file": "runs/20261023_flexict_text/vocabulary.npz", "sha256": "23ae4d82c84ad9f16658d688efaaae6184ff9130aa42708ccbf4ee660b6b8682", "note": "44 concepts x 3 phrasings, 'X .' (present) and 'No X.' (absent), L2-normalised Flexi_CT_VLM.encode_text outputs; 36 tested chest concepts and 8 controls outside every chest CT"},
+  "model": {"checkpoint": "ct_3d_vlm.pth (published flexict manifest)", "embedding": "normalise(vlm_vision_projection.weight @ [CLS, mean over 8,000 patch tokens]) after block 16 with the final norm, as Flexi_CT_VLM.encode_image", "precision": "float32, TF32 disabled"},
+  "image_groups": {
+    "luna25_chest": {"source": "stored embeddings of run 20261023_flexict_text", "windows": "official w20 window of every LUNA25 train and development scan (one per scan)", "test_partition": "unused"},
+    "lidc_chest": {"source": "stored embeddings of run 20261023_flexict_text", "windows": "official w20 window of each of the 582 LIDC-IDRI member scans"},
+    "petwb_chest": {"source": "new encoding", "role": "matched reference for the two non-chest groups: real chest CT from the same PET/CT scans, protocol and voxel size (4.07 x 4.07 x 5 mm)"},
+    "petwb_abdomen": {"source": "new encoding", "role": "negative control 3 (real CT outside the chest)"},
+    "petwb_pelvis": {"source": "new encoding", "role": "negative control 3 (real CT outside the chest)"},
+    "shuffled": {"source": "new encoding", "role": "negative control 2 (intensity histogram kept, structure removed)"},
+    "noise": {"source": "new encoding", "role": "negative control 1 (no chest-CT content of any kind)"}
+  },
+  "negative_controls": {
+    "noise": {
+      "definition": "independent standard normal values at every voxel of a 160^3 model input, i.e. noise placed directly in the input space that follows the official z-scoring; volume i uses numpy default_rng(20261112 + i)",
+      "count": 200,
+      "excludes": "that the position of the image group and its distance from the text are produced by chest-CT content. If noise inputs land in the image group at the same cosine to the text as real chest CT, the image group's position is a property of the image encoder and projection alone"
+    },
+    "shuffled": {
+      "definition": "the official window of every step-1 member (1,686 LUNA25 train and development patients, 582 LIDC patients) with all 160^3 voxel positions randomly permuted (the j-th member in step-1 patient-table order uses numpy default_rng([20261112, j])), applied to the stored clamped int16 window and z-scored with the scan's stored mean and SD exactly as the original window; the input histogram is identical to the original window's, spatial structure is removed",
+      "excludes": "that what places a window in the image space, and what the scan-level step-1 tests detect, is the intensity histogram alone (amount of air, soft tissue, bone, metal) rather than image structure. The scan-level step-1 tests are rerun on the shuffled embeddings with unchanged rules; a test that passes there is readable from the histogram"
+    },
+    "non_chest": {
+      "definition": "PETWB-REP whole-body CT (FLARE-AutoMSC Dataset061_PETWB_Lung, channel 0000, CC BY 4.0): an abdomen window 0-320 mm below the lowest slice of the provider's TotalSegmentator lung mask and a pelvis window ending at the scan's last slice (petwb.placement), with the same scans' chest window as reference",
+      "excludes": "that the image group position and the concept scores are specific to chest anatomy. Concept scores that are as high on abdomen and pelvis windows as on chest windows of the same scans do not depend on chest content; the petwb_chest reference separates body region from scanner, protocol and voxel size"
+    }
+  },
+  "petwb": {
+    "dataset": "Dataset061_PETWB_Lung (FLARE-AutoMSC snapshot ce5ea76cde8870805c37614d7ea9b08319b3575e)",
+    "cases": "200 of the 490 cases, drawn without replacement with numpy default_rng(20261112).choice over the sorted case identifiers, then sorted",
+    "image": "imagesTr/{case}_0000.nii.gz (CT)",
+    "lung_mask": "labelsTr/{case}.nii.gz (label 1, TotalSegmentator lungs)",
+    "preprocessing": "flexict_luna25.official_volume at 2.0 mm (SimpleITK linear resampling to isotropic spacing with the scan origin, direction and pixel type, HU clamped to [-1000, 1000], mean and SD over the whole resampled volume for the z-score) and flexict_luna25.cut_window with the volume minimum outside the volume, the same steps as the official windows",
+    "placement": {
+      "superior_inferior": "lung extent from the provider lung mask resampled to the 2.0 mm grid (nearest neighbour); chest window centred on the midpoint between the lowest and highest lung slice; abdomen window with its superior edge at the lowest lung slice (0-320 mm below the lung base); pelvis window with its inferior edge at the last slice of the scan, kept only when its superior edge lies at least 100 mm (50 slices) below the lowest lung slice",
+      "in_plane": "centred on the centroid of voxels above -500 HU in the window's 160 slices of the resampled volume",
+      "keep": "the chest window is clipped to the scan; the abdomen window is kept when at least 75% of its 160 slices lie inside the scan; a case without lung voxels contributes no window; abdomen and pelvis windows contain no lung voxel of the provider mask (checked)",
+      "revision": "2026-11-12, after the 3-case smoke of the window placement and before any control embedding: the pelvis window was first placed 320-640 mm below the lung base, but the smoke scans end 440-510 mm below it, so that window lay mostly outside every scan; it now ends at the scan's last slice and overlaps the abdomen window by the amount recorded per window; the 100 mm condition (first set at 160 mm in the same smoke, which kept 1 of 3 pelvis windows) keeps the window below the abdomen's upper part while retaining scans whose lungs end lower"
+    }
+  },
+  "encoding": {
+    "members": "the official window of every step-1 member is encoded again (stored input windows of suite 20261019_flexict_luna25 and of run 20261023_flexict_text), once as stored and once shuffled; the unshuffled pass reproduces the stored embedding (maximum absolute difference below 1e-4) and the stored token scores of the 44 original directions (within float16 storage resolution), and stores the token scores of the 44 centred directions (centred variant below)",
+    "check": "on the first two windows of each new group the embedding equals Flexi_CT_VLM.encode_image within 1e-4",
+    "stored": "per window: CLS token, mean patch token, embedding, scan scores of the original and the centred directions; for unshuffled member windows also the 8,000 x 44 token scores of the centred directions (float16)"
+  },
+  "geometry": {
+    "text_groups": {"present": "the 108 present phrasings of the 36 tested concepts", "absent": "the 108 absent phrasings of the 36 tested concepts", "irrelevant": "the 24 present and 24 absent phrasings of the 8 control concepts"},
+    "maps": {
+      "points": "every image embedding of every image group and every text embedding (264), unit vectors",
+      "umap": {"package": "umap-learn 0.5.9.post2", "n_neighbors": 30, "min_dist": 0.3, "metric": "cosine", "n_components": 2, "random_state": 20261112},
+      "pca": "first two principal components of the same matrix after subtracting its mean (no weighting of groups)",
+      "use": "maps are descriptive; every statement about distance rests on the cosine and centroid metrics below"
+    },
+    "metrics": {
+      "centroid": "for every image group and every text group: mean of the unit vectors (mu), its norm (1 when all members are identical), cosine between group means, and the distance between group means ||mu_image - mu_text|| (the modality gap of Liang et al. 2022)",
+      "cosine_distributions": "quantiles 0.01/0.05/0.25/0.5/0.75/0.95/0.99 and mean of all pairwise cosines within luna25_chest, within the text, between luna25_chest and the text, and between every other image group and the text",
+      "separation": "gap direction g = normalise(mu_luna25_chest - mu_text_all); for every group the range of projections on g, and the fraction of image-text pairs in which the image projection exceeds the text projection",
+      "text_to_groups": "for every phrase, its mean cosine to each image group; the difference to luna25_chest per group (median and range over phrases)",
+      "concept_scores": "for every concept and image group: mean and SD of the scan score <e, d_c>; standardised difference (group mean - luna25_chest mean) / luna25_chest SD; ratio of group SD to luna25_chest SD; AUROC of the score separating luna25_chest from the group",
+      "anatomy_expectation": "a text readout that reads chest anatomy gives higher scores on chest windows (luna25_chest, lidc_chest, petwb_chest) than on petwb_abdomen, petwb_pelvis, shuffled and noise for upper_lobe, lower_lobe, lung_apex, lung_base, mediastinum, chest_wall, pleura and lung_nodule; reported per concept as the AUROC of petwb_chest against petwb_abdomen and against petwb_pelvis (same scans), and of luna25_chest against shuffled and noise",
+      "shared_component": "within each image group: share of the variance of the 44 scan scores carried by their first principal component, Spearman over windows between the mean control score and the mean tested-concept score; for shuffled windows, Spearman per concept between the shuffled and the original score of the same window",
+      "negation_direction": "n = mean of the 8 control directions (the reference of the specific variant of run 20261023_flexict_text); cosine of every concept direction with n; cosine of n with g; Spearman over luna25_chest windows between <e, g> and <e, n>"
+    }
+  },
+  "scoring_effect": {
+    "analytic": "Score s_c(x) = <e(x), d_c> with d_c = mean over phrasings of (t_present - t_absent). Centring the text (t -> t - mu_T) leaves every d_c unchanged because mu_T cancels in each difference. Centring the images (e -> e - mu_I) subtracts the constant <mu_I, d_c> from every patient's score; Spearman and the partial Spearman of step 1 use ranks (and ranks residualised on ranks), which a constant does not change, and the control bar is computed the same way. The token-level statistics (standardised contrast, within-scan Spearman, across-patient Spearman of the nodule mean) are likewise unchanged by a constant shift of every token's projection. So subtracting the modality means without re-normalising cannot change any step-1 statistic; this is checked numerically on the stored scores",
+    "centred_variant": {
+      "rule": "e' = normalise(e - mu_I) with mu_I the mean official embedding of the LUNA25 train scans; t' = normalise(t - mu_T) with mu_T the mean of all 264 phrase embeddings; d'_c = mean over phrasings of (t'_present - t'_absent); scan score <e', d'_c>; token score <W_patch p_t, d'_c> from the re-encoded tokens of each member's official window (an image-side constant vector has no effect at token level, see analytic)",
+      "tests": "the scan and token tests, statistics, bootstrap (2,000 draws, seed 20261023), control bar, pass rule and usability rule of configs/flexict_text.json, unchanged and run by its functions",
+      "comparison": "usable concepts at the scan and token level against the primary step-1 result of run 20261023_flexict_text"
+    },
+    "shuffled_variant": {
+      "rule": "scan score <e_shuffled, d_c> with the original directions for every member; the scan-level tests of configs/flexict_text.json unchanged; token-level tests are not run, because after shuffling a token's position carries none of the image content its proxies describe",
+      "use": "a scan-level test that passes on shuffled windows is readable from the intensity histogram"
+    }
+  },
+  "smoke": "6 members of each dataset, 6 noise volumes and 3 PETWB cases through every stage, written under smoke/; analysis stages run on what the smoke encoded, with the step-1 functions marking splits below the minimum patient count",
+  "seed": 20261112,
+  "test_used": false
+}
