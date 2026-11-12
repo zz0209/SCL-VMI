@@ -1,0 +1,133 @@
+phrase,concept,cos_present_absent,own_present_rank_from_absent
+medical material,medical_material,0.74654853,72
+implanted medical device,medical_material,0.64490426,120
+metallic surgical material,medical_material,0.7267411,82
+arterial wall calcification,arterial_wall_calcification,0.7967346,39
+atherosclerotic calcification of the aorta,arterial_wall_calcification,0.8137429,35
+vascular calcification,arterial_wall_calcification,0.80806327,67
+cardiomegaly,cardiomegaly,0.80959344,8
+enlarged heart,cardiomegaly,0.80805683,69
+increased cardiac size,cardiomegaly,0.6464821,118
+pericardial effusion,pericardial_effusion,0.89009523,45
+fluid in the pericardium,pericardial_effusion,0.91153175,13
+pericardial fluid,pericardial_effusion,0.8844974,23
+coronary artery wall calcification,coronary_artery_wall_calcification,0.78108585,26
+coronary artery calcification,coronary_artery_wall_calcification,0.8528287,24
+calcified coronary arteries,coronary_artery_wall_calcification,0.8239967,53
+hiatal hernia,hiatal_hernia,0.75609994,114
+hiatus hernia,hiatal_hernia,0.8094766,38
+herniation of the stomach through the esophageal hiatus,hiatal_hernia,0.61090624,121
+lymphadenopathy,lymphadenopathy,0.81981206,69
+enlarged lymph nodes,lymphadenopathy,0.83329,66
+mediastinal lymphadenopathy,lymphadenopathy,0.8410487,71
+emphysema,emphysema,0.68859744,16
+emphysematous changes,emphysema,0.7718112,33
+centrilobular emphysema,emphysema,0.70448726,39
+atelectasis,atelectasis,0.76332855,31
+subsegmental atelectasis,atelectasis,0.81096184,30
+atelectatic changes,atelectasis,0.7950601,48
+lung nodule,lung_nodule,0.8913532,1
+pulmonary nodule,lung_nodule,0.9215631,2
+nodule in the lung,lung_nodule,0.8962641,12
+lung opacity,lung_opacity,0.910292,2
+pulmonary opacity,lung_opacity,0.8776171,8
+increased lung attenuation,lung_opacity,0.71211576,41
+pulmonary fibrotic sequela,pulmonary_fibrotic_sequela,0.77358276,69
+fibrotic changes in the lung,pulmonary_fibrotic_sequela,0.75221366,82
+pulmonary fibrosis,pulmonary_fibrotic_sequela,0.6774409,121
+pleural effusion,pleural_effusion,0.8590105,52
+fluid in the pleural space,pleural_effusion,0.5570847,125
+pleural fluid,pleural_effusion,0.8083152,94
+mosaic attenuation pattern,mosaic_attenuation_pattern,0.7469629,60
+mosaic attenuation,mosaic_attenuation_pattern,0.766373,79
+mosaic perfusion,mosaic_attenuation_pattern,0.6907653,122
+peribronchial thickening,peribronchial_thickening,0.8512972,39
+bronchial wall thickening,peribronchial_thickening,0.8915141,18
+thickened bronchial walls,peribronchial_thickening,0.87603146,18
+consolidation,consolidation,0.83292127,64
+pulmonary consolidation,consolidation,0.77252734,78
+airspace consolidation,consolidation,0.7897563,57
+bronchiectasis,bronchiectasis,0.81602746,96
+dilated bronchi,bronchiectasis,0.7934917,56
+bronchial dilatation,bronchiectasis,0.87897825,30
+interlobular septal thickening,interlobular_septal_thickening,0.8655542,30
+septal thickening,interlobular_septal_thickening,0.8699522,23
+thickened interlobular septa,interlobular_septal_thickening,0.8217384,33
+large lung nodule,large_nodule,0.90182936,6
+large pulmonary nodule,large_nodule,0.86261004,6
+lung mass,large_nodule,0.85859084,70
+multiple pulmonary nodules,multiple_nodules,0.75594366,64
+multiple lung nodules,multiple_nodules,0.7047749,88
+bilateral pulmonary nodules,multiple_nodules,0.71865267,116
+solid pulmonary nodule,solid_nodule,0.94420075,2
+solid lung nodule,solid_nodule,0.9462872,3
+solid nodule,solid_nodule,0.96264493,1
+part-solid nodule,part_solid_nodule,0.8461643,23
+part-solid pulmonary nodule,part_solid_nodule,0.80904365,40
+subsolid nodule with a solid component,part_solid_nodule,0.7314167,66
+ground-glass nodule,ground_glass_nodule,0.8146649,26
+ground glass opacity,ground_glass_nodule,0.8394281,35
+ground-glass pulmonary nodule,ground_glass_nodule,0.8246807,16
+calcified nodule,calcified_nodule,0.8368174,24
+calcified granuloma,calcified_nodule,0.93384475,1
+calcified pulmonary nodule,calcified_nodule,0.7949684,51
+spiculated nodule,spiculated_nodule,0.8940758,22
+spiculated mass,spiculated_nodule,0.8641984,53
+nodule with spiculated margins,spiculated_nodule,0.79581034,61
+lobulated nodule,lobulated_nodule,0.86578894,21
+lobulated pulmonary nodule,lobulated_nodule,0.8204496,28
+nodule with lobulated contour,lobulated_nodule,0.7712777,35
+pleural-based nodule,pleural_nodule,0.9232819,16
+subpleural nodule,pleural_nodule,0.84623986,27
+nodule abutting the pleura,pleural_nodule,0.9154501,1
+well-circumscribed nodule,well_circumscribed_nodule,0.70581657,94
+nodule with smooth margins,well_circumscribed_nodule,0.808823,23
+well-defined pulmonary nodule,well_circumscribed_nodule,0.82981056,4
+lung cancer,malignant_nodule,0.73838437,97
+malignant lung nodule,malignant_nodule,0.74002975,82
+suspicious pulmonary nodule,malignant_nodule,0.8821884,9
+upper lobe,upper_lobe,0.9093823,1
+upper lobe of the lung,upper_lobe,0.86005205,9
+upper lung zone,upper_lobe,0.8001695,11
+lower lobe,lower_lobe,0.88774836,2
+lower lobe of the lung,lower_lobe,0.87164664,6
+lower lung zone,lower_lobe,0.758737,20
+lung apex,lung_apex,0.71693623,11
+pulmonary apex,lung_apex,0.82030785,11
+apical lung region,lung_apex,0.73984146,57
+lung base,lung_base,0.9501683,1
+pulmonary base,lung_base,0.9326228,3
+basal lung region,lung_base,0.68101376,30
+mediastinum,mediastinum,0.94283116,10
+mediastinal structures,mediastinum,0.9719633,3
+mediastinal soft tissue,mediastinum,0.8638648,39
+chest wall,chest_wall,0.93787843,1
+thoracic wall,chest_wall,0.9514009,1
+chest wall soft tissue,chest_wall,0.84034157,35
+pleura,pleura,0.9049896,25
+pleural surface,pleura,0.7811559,106
+pleural lining,pleura,0.81552535,78
+ankle fracture,ankle_fracture,0.72075105,102
+fractured ankle,ankle_fracture,0.7555175,85
+fracture of the lateral malleolus,ankle_fracture,0.6995627,111
+cataract,cataract,0.8971329,4
+cataract of the eye,cataract,0.8066867,58
+senile cataract,cataract,0.7720576,46
+dental caries,dental_caries,0.6868305,98
+tooth decay,dental_caries,0.7072936,50
+carious tooth,dental_caries,0.63501024,104
+carpal tunnel syndrome,carpal_tunnel_syndrome,0.382354,131
+median nerve compression at the wrist,carpal_tunnel_syndrome,0.58036333,117
+carpal tunnel stenosis,carpal_tunnel_syndrome,0.39848748,131
+plantar fasciitis,plantar_fasciitis,0.7254982,114
+inflammation of the plantar fascia,plantar_fasciitis,0.63303614,128
+heel spur,plantar_fasciitis,0.74872744,94
+otitis media,otitis_media,0.75319684,31
+middle ear infection,otitis_media,0.74299425,85
+acute otitis media,otitis_media,0.75252455,56
+tennis elbow,tennis_elbow,0.61226636,113
+lateral epicondylitis,tennis_elbow,0.80092967,56
+elbow tendinopathy,tennis_elbow,0.688539,76
+ingrown toenail,ingrown_toenail,0.7633936,69
+onychocryptosis,ingrown_toenail,0.73385006,39
+ingrown nail of the toe,ingrown_toenail,0.6054422,126

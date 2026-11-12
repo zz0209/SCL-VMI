@@ -1,0 +1,74 @@
+{
+  "run_id": "20261112_flexict_text_scoring",
+  "question": "does the FlexiCT-3D-VLM text space read more radiological concepts on whole-CT windows when the concept direction is built without the negated sentence 'No X.' (question of the 2026-11-06 mentor meeting), compared with the present-minus-absent direction of run 20261023_flexict_text, under the same images, vocabulary, tests and pass rule",
+  "written_before_results": "2026-11-12; no text embedding, scan score, token score or test statistic of this run had been computed when the scoring methods, the neighbour rule, the selection rule for the naming rerun and the diagnostics were written",
+  "base_run": "20261023_flexict_text",
+  "base_config": "configs/flexict_text.json",
+  "unchanged_from_base": "vocabulary (44 concepts x 3 phrasings, the 8 controls), members and splits, window geometry, proxies, scan and token tests, statistics (Spearman, partial Spearman, contrasts, within-scan Spearman, 2,000 patient bootstrap draws with seed 20261023, minimum 30 patients, control bar), pass rule, usability rule, specific_variant rule and the naming rule are read from configs/flexict_text.json without change",
+  "images": {
+    "scan": "the official image embeddings normalise(W [CLS, mean patch]) stored by run 20261023_flexict_text (luna25 and lidc encoded batches) for the member windows used in its step 1",
+    "token": "the same member official windows (1,686 LUNA25 train and development, 582 LIDC) re-encoded with the same model, input batches and float32 settings; the class and mean patch tokens must equal the stored ones (maximum absolute difference below 1e-4) and the token scores of the present_minus_absent method must reproduce the stored float16 token scores (maximum absolute difference below 2e-2, the float16 step at the score range)",
+    "test_partition": "unused"
+  },
+  "text_encoding": "Flexi_CT_VLM.encode_text with the checkpoint's text tower (the same call as run 20261023_flexict_text): Qwen3-Embedding-0.6B architecture and tokenizer, no instruction or query prefix (none is used by the released FlexiCT evaluation code), left padding, last-token pooling, the checkpoint's text projection, L2 normalisation; float32",
+  "methods": {
+    "present_minus_absent": {
+      "role": "reference: the scoring of run 20261023_flexict_text and of the released CT-RATE zero-shot code (ct_rate_eval.py); per phrasing the official softmax over (present, absent) is a monotone function of cos(image, present) - cos(image, absent)",
+      "present": "{} .",
+      "absent": "No {}.",
+      "direction": "mean over the concept's phrasings of normalised(present) - normalised(absent)"
+    },
+    "present_only": {
+      "role": "mentor proposal, first half: the affirmative description alone",
+      "present": "{} .",
+      "direction": "mean over the concept's phrasings of normalised(present); scan score = mean over phrasings of cos(image, present)"
+    },
+    "present_minus_neighbours": {
+      "role": "mentor proposal, second half: the affirmative description minus similar affirmative descriptions that lack the concept",
+      "present": "{} .",
+      "neighbours": "the other concepts of the same vocabulary group (ct_rate, nodule, anatomy, control), excluding the concept itself and every concept that shares with it a test entry of configs/flexict_text.json that has a proxy (these are measured by the same proxy, so subtracting them would remove the measured signal by construction); the nodule-versus-far-lung contrast entry has no proxy and does not exclude",
+      "direction": "mean over phrasings of normalised(present of the concept) - mean over the neighbour concepts of (mean over their phrasings of normalised(present))"
+    },
+    "merlin_prompt_ensemble": {
+      "role": "official multi-prompt usage: the released Merlin zero-shot code (merlin_eval.py, build_prompt and zero_shot_merlin): score = mean cosine over the positive prompts - mean cosine over the negative prompts",
+      "source": "third_party/flexict/downstream/vlm/merlin_eval.py lines 846-905 (FlexiCT fd74ac06a31813fe02805674e96f811e9b2a5c43), templates copied verbatim with the disease name replaced by each phrasing",
+      "positive_templates": ["likely {}", "marked {}", "{} is present", "evidence of {}", "signs of {}", "consistent with {}", "demonstrates {}", "with {}", "notable for {}", "indicative of {}", "compatible with {}", "{} identified", "{} noted", "suggestive of {}", "left {}", "right {}", "bilateral {}", "mild {}", "moderate {}", "severe {}", "diffuse {}", "localized {}", "scattered {}", "stable {}", "worsening {}", "improving {}", "persistent {}", "recurrent {}", "extensive {}", "isolated {}", "minimal {}", "chronic {}", "acute {}"],
+      "negative_templates": ["no {}", "no evidence of {}", "no signs of {}", "{} not seen", "without {}", "no features of {}", "negative for {}", "{} absent", "lack of {}", "not indicative of {}", "{} is normal", "no active {}", "no acute {}", "no progressive {}", "no significant {}"],
+      "direction": "mean of normalised embeddings over all positive prompts of all phrasings - mean over all negative prompts of all phrasings"
+    },
+    "paper_template": {
+      "role": "the zero-shot wording printed in the paper (arXiv 2605.21906v2, Supplementary S0.18: '{class name}.' and 'No {class name}.', lowercase), which is also the sentence form of the opposite sentence loss pairs ('Pleural effusion.' against 'No pleural effusion.', S0.11); differs from the released code by the space before the full stop",
+      "present": "{}.",
+      "absent": "No {}.",
+      "direction": "mean over phrasings of normalised(present) - normalised(absent)"
+    },
+    "absent_only": {
+      "role": "diagnostic, not a candidate scoring: the negated sentence alone, scored with the concept's own sign; tests whether the embedding of 'No X.' carries the concept (if it were a random direction, no test would pass and its control bar would be like the controls')",
+      "absent": "No {}.",
+      "direction": "mean over phrasings of normalised(absent)"
+    }
+  },
+  "text_diagnostics": {
+    "per_phrase": "cos(present, absent) of the reference template; rank of the phrase's own present embedding among all 132 present embeddings when queried by its absent embedding (1 = nearest)",
+    "spread": "mean pairwise cosine among the 132 present embeddings, among the 132 absent embeddings, and among the 44 normalised concept directions of each method",
+    "shared_component": "for each method, the share of each concept direction's squared norm along the mean of its 8 control directions (normalised), median over the 36 tested concepts"
+  },
+  "image_diagnostics": {
+    "scan_shared": "for each method, mean over concept pairs of the Spearman correlation across LUNA25 train patients between concept scan scores, before and after the specific_variant subtraction",
+    "margin": "for each test and split, aligned statistic minus the control bar; reported per method as counts of passing tests and the median margin over tests"
+  },
+  "variants": "every method is evaluated in the primary form and in the specific_variant form of configs/flexict_text.json (each score minus the mean of the same method's 8 control scores, controls treated alike)",
+  "outputs_per_method": "test table, test verdicts and usable-concept table for each variant, in the format of run 20261023_flexict_text step 1",
+  "naming_rerun": {
+    "written_before_results": "2026-11-12, with the methods",
+    "selection": "every candidate method (present_only, present_minus_neighbours, merlin_prompt_ensemble, paper_template; not the reference and not the diagnostic absent_only) whose primary usable-concept set (concepts usable at the scan or token level) is larger than that of present_minus_absent recomputed in this run",
+    "rule": "the naming block of configs/flexict_text.json unchanged (w20_b16 stable reference-seed features, token route for token-usable concepts, scan route for concepts usable at the scan level only, 99th-percentile direction condition, control conditions, 30 active windows per split, 6 of 7 other seeds), with the selected method's concept directions and usable-concept table in place of the reference ones",
+    "materials": "per-split totals of the activation-weighted token scores of all eight production dictionaries, accumulated during the re-encode over the member train and development windows; per-window feature sums, squares, active counts, class and mean patch tokens from run 20261023_flexict_text (direction independent)"
+  },
+  "audit": {
+    "tokenizer": "token ids of the vocabulary prompts with the released evaluation call (padding to max_length 768) and with Flexi_CT_VLM.encode_text (dynamic padding); whether the last token is <|endoftext|>; maximum embedding difference between the two calls",
+    "text_tower": "relative Frobenius difference between each text-backbone tensor of ct_3d_vlm.pth and the pretrained Qwen3-Embedding-0.6B tensor of the same name (the paper states both 'fully trainable' in Section 4.4 and 'remains frozen' in Section 3)"
+  },
+  "seed": 20261023,
+  "test_used": false
+}

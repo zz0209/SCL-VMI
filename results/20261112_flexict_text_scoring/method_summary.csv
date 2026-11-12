@@ -1,0 +1,13 @@
+method,variant,scan_usable,token_usable,scan_concepts,token_concepts,tests_passing_both_halves,tests,scan_margin_median,token_margin_median,scan_control_bar_median,token_control_bar_median,scan_score_pairwise_spearman_mean_luna25_train,usable_any_level
+present_minus_absent,primary,6,1,medical_material;emphysema;large_nodule;part_solid_nodule;ground_glass_nodule;lobulated_nodule,pulmonary_fibrotic_sequela,14,99,-0.0611354112912584,-0.2993927862879567,0.153687335210743,0.2791496088566085,0.3685885281298922,7
+present_minus_absent,specific,2,1,medical_material;part_solid_nodule,medical_material,6,99,-0.130353704353181,-0.4385922691887158,0.1976360150641983,0.3770425109786963,0.484571788868586,2
+present_only,primary,1,1,medical_material,pulmonary_fibrotic_sequela,7,99,-0.0878669382614224,-0.2836011024166799,0.2090767020029445,0.3163645192478409,0.3280871320426933,2
+present_only,specific,1,1,medical_material,pulmonary_fibrotic_sequela,5,99,-0.149111100058587,-0.3890177230061608,0.1806651115905117,0.3625684779000699,0.3329564098983968,2
+present_minus_neighbours,primary,1,1,medical_material,pulmonary_fibrotic_sequela,7,99,-0.1006844171355131,-0.4888042396401901,0.1806651115905117,0.3625824973387743,-0.0253045003307255,2
+present_minus_neighbours,specific,1,1,medical_material,pulmonary_fibrotic_sequela,7,99,-0.1006844171355131,-0.4888024615668557,0.1806651115905117,0.3626011491174905,-0.0253044982100629,2
+merlin_prompt_ensemble,primary,5,0,medical_material;emphysema;large_nodule;part_solid_nodule;ground_glass_nodule,,11,99,-0.1014461770530759,-0.3438750572166532,0.1822797844232352,0.3805286255600956,0.3788287442722272,5
+merlin_prompt_ensemble,specific,2,0,medical_material;part_solid_nodule,,5,99,-0.116310216111604,-0.5734173119271131,0.1776444129299986,0.4848166565408471,0.3484852838116291,2
+paper_template,primary,6,2,medical_material;emphysema;large_nodule;part_solid_nodule;ground_glass_nodule;lobulated_nodule,medical_material;pulmonary_fibrotic_sequela,15,99,-0.0622315451695779,-0.2842298106837936,0.1559071509770526,0.2916364095901082,0.3631586605738552,7
+paper_template,specific,3,1,medical_material;emphysema;part_solid_nodule,medical_material,7,99,-0.1254401940434375,-0.4648513372650962,0.1962770673385996,0.385195738096563,0.4738180469887604,3
+absent_only,primary,1,2,well_circumscribed_nodule,lower_lobe;lung_base,6,99,-0.204306782625756,-0.2705505315326612,0.1350914145240578,0.2743857707000641,0.5853651436810442,3
+absent_only,specific,0,1,,mediastinum,6,99,-0.1576059441955059,-0.2004997984077812,0.2025650099615971,0.3753637600609804,0.5858810370864099,1

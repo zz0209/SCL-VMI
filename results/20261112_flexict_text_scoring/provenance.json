@@ -1,0 +1,26 @@
+{
+  "run": "20261112_flexict_text_scoring",
+  "base_run": "20261023_flexict_text",
+  "rows": {
+    "method_summary.csv": 12,
+    "concept_status.csv": 864,
+    "tests_all_methods.csv": 2376,
+    "text_phrases.csv": 132,
+    "text_directions.csv": 6
+  },
+  "sources": {
+    "report": {
+      "created_at": "2026-11-12T14:21:58.120341+00:00",
+      "code_sha256": "0fad2f6770088bfdaf005235a679dd0cf653ed9179eeb8f9ff2ed2232816355a",
+      "config_sha256": "a3ff43c880b5e25eac18a93d3080159413c5d01fad91e3c61b77bba298824afd"
+    },
+    "audit": {
+      "created_at": "2026-11-12T10:58:06.458662+00:00",
+      "code_sha256": "6eacae156ca4819d3e488237487494ee7a470bd0f1cd53b1ff06123e62422b2a",
+      "config_sha256": "a3ff43c880b5e25eac18a93d3080159413c5d01fad91e3c61b77bba298824afd"
+    }
+  },
+  "export_config_sha256": "a3ff43c880b5e25eac18a93d3080159413c5d01fad91e3c61b77bba298824afd",
+  "exported_at": "2026-11-12T14:22:08.027288+00:00",
+  "test_used": false
+}

@@ -1,0 +1,865 @@
+concept,group,level,status,tests,passed,method,variant
+medical_material,ct_rate,scan,usable,1,1,present_minus_absent,primary
+medical_material,ct_rate,token,not usable,1,0,present_minus_absent,primary
+arterial_wall_calcification,ct_rate,scan,untested,0,0,present_minus_absent,primary
+arterial_wall_calcification,ct_rate,token,untested,0,0,present_minus_absent,primary
+cardiomegaly,ct_rate,scan,untested,0,0,present_minus_absent,primary
+cardiomegaly,ct_rate,token,untested,0,0,present_minus_absent,primary
+pericardial_effusion,ct_rate,scan,untested,0,0,present_minus_absent,primary
+pericardial_effusion,ct_rate,token,untested,0,0,present_minus_absent,primary
+coronary_artery_wall_calcification,ct_rate,scan,untested,0,0,present_minus_absent,primary
+coronary_artery_wall_calcification,ct_rate,token,untested,0,0,present_minus_absent,primary
+hiatal_hernia,ct_rate,scan,untested,0,0,present_minus_absent,primary
+hiatal_hernia,ct_rate,token,untested,0,0,present_minus_absent,primary
+lymphadenopathy,ct_rate,scan,untested,0,0,present_minus_absent,primary
+lymphadenopathy,ct_rate,token,untested,0,0,present_minus_absent,primary
+emphysema,ct_rate,scan,usable,2,2,present_minus_absent,primary
+emphysema,ct_rate,token,not usable,2,0,present_minus_absent,primary
+atelectasis,ct_rate,scan,untested,0,0,present_minus_absent,primary
+atelectasis,ct_rate,token,untested,0,0,present_minus_absent,primary
+lung_nodule,ct_rate,scan,not usable,2,0,present_minus_absent,primary
+lung_nodule,ct_rate,token,not usable,4,0,present_minus_absent,primary
+lung_opacity,ct_rate,scan,not usable,2,0,present_minus_absent,primary
+lung_opacity,ct_rate,token,not usable,2,0,present_minus_absent,primary
+pulmonary_fibrotic_sequela,ct_rate,scan,not usable,2,0,present_minus_absent,primary
+pulmonary_fibrotic_sequela,ct_rate,token,usable,2,2,present_minus_absent,primary
+pleural_effusion,ct_rate,scan,untested,0,0,present_minus_absent,primary
+pleural_effusion,ct_rate,token,untested,0,0,present_minus_absent,primary
+mosaic_attenuation_pattern,ct_rate,scan,untested,0,0,present_minus_absent,primary
+mosaic_attenuation_pattern,ct_rate,token,untested,0,0,present_minus_absent,primary
+peribronchial_thickening,ct_rate,scan,untested,0,0,present_minus_absent,primary
+peribronchial_thickening,ct_rate,token,untested,0,0,present_minus_absent,primary
+consolidation,ct_rate,scan,not usable,2,0,present_minus_absent,primary
+consolidation,ct_rate,token,not usable,2,0,present_minus_absent,primary
+bronchiectasis,ct_rate,scan,untested,0,0,present_minus_absent,primary
+bronchiectasis,ct_rate,token,untested,0,0,present_minus_absent,primary
+interlobular_septal_thickening,ct_rate,scan,not usable,2,0,present_minus_absent,primary
+interlobular_septal_thickening,ct_rate,token,not usable,2,0,present_minus_absent,primary
+large_nodule,nodule,scan,usable,2,2,present_minus_absent,primary
+large_nodule,nodule,token,not usable,4,0,present_minus_absent,primary
+multiple_nodules,nodule,scan,not usable,1,0,present_minus_absent,primary
+multiple_nodules,nodule,token,not usable,2,0,present_minus_absent,primary
+solid_nodule,nodule,scan,not usable,2,0,present_minus_absent,primary
+solid_nodule,nodule,token,not usable,4,0,present_minus_absent,primary
+part_solid_nodule,nodule,scan,usable,1,1,present_minus_absent,primary
+part_solid_nodule,nodule,token,not usable,3,0,present_minus_absent,primary
+ground_glass_nodule,nodule,scan,usable,2,2,present_minus_absent,primary
+ground_glass_nodule,nodule,token,not usable,4,0,present_minus_absent,primary
+calcified_nodule,nodule,scan,not usable,2,0,present_minus_absent,primary
+calcified_nodule,nodule,token,not usable,4,0,present_minus_absent,primary
+spiculated_nodule,nodule,scan,partial,2,1,present_minus_absent,primary
+spiculated_nodule,nodule,token,not usable,4,0,present_minus_absent,primary
+lobulated_nodule,nodule,scan,usable,1,1,present_minus_absent,primary
+lobulated_nodule,nodule,token,not usable,3,0,present_minus_absent,primary
+pleural_nodule,nodule,scan,not usable,2,0,present_minus_absent,primary
+pleural_nodule,nodule,token,partial,4,1,present_minus_absent,primary
+well_circumscribed_nodule,nodule,scan,not usable,1,0,present_minus_absent,primary
+well_circumscribed_nodule,nodule,token,not usable,3,0,present_minus_absent,primary
+malignant_nodule,nodule,scan,partial,2,1,present_minus_absent,primary
+malignant_nodule,nodule,token,not usable,4,0,present_minus_absent,primary
+upper_lobe,anatomy,scan,untested,0,0,present_minus_absent,primary
+upper_lobe,anatomy,token,not usable,2,0,present_minus_absent,primary
+lower_lobe,anatomy,scan,untested,0,0,present_minus_absent,primary
+lower_lobe,anatomy,token,not usable,2,0,present_minus_absent,primary
+lung_apex,anatomy,scan,untested,0,0,present_minus_absent,primary
+lung_apex,anatomy,token,not usable,2,0,present_minus_absent,primary
+lung_base,anatomy,scan,untested,0,0,present_minus_absent,primary
+lung_base,anatomy,token,not usable,2,0,present_minus_absent,primary
+mediastinum,anatomy,scan,untested,0,0,present_minus_absent,primary
+mediastinum,anatomy,token,not usable,2,0,present_minus_absent,primary
+chest_wall,anatomy,scan,untested,0,0,present_minus_absent,primary
+chest_wall,anatomy,token,not usable,2,0,present_minus_absent,primary
+pleura,anatomy,scan,untested,0,0,present_minus_absent,primary
+pleura,anatomy,token,not usable,2,0,present_minus_absent,primary
+medical_material,ct_rate,scan,usable,1,1,present_minus_absent,specific
+medical_material,ct_rate,token,usable,1,1,present_minus_absent,specific
+arterial_wall_calcification,ct_rate,scan,untested,0,0,present_minus_absent,specific
+arterial_wall_calcification,ct_rate,token,untested,0,0,present_minus_absent,specific
+cardiomegaly,ct_rate,scan,untested,0,0,present_minus_absent,specific
+cardiomegaly,ct_rate,token,untested,0,0,present_minus_absent,specific
+pericardial_effusion,ct_rate,scan,untested,0,0,present_minus_absent,specific
+pericardial_effusion,ct_rate,token,untested,0,0,present_minus_absent,specific
+coronary_artery_wall_calcification,ct_rate,scan,untested,0,0,present_minus_absent,specific
+coronary_artery_wall_calcification,ct_rate,token,untested,0,0,present_minus_absent,specific
+hiatal_hernia,ct_rate,scan,untested,0,0,present_minus_absent,specific
+hiatal_hernia,ct_rate,token,untested,0,0,present_minus_absent,specific
+lymphadenopathy,ct_rate,scan,untested,0,0,present_minus_absent,specific
+lymphadenopathy,ct_rate,token,untested,0,0,present_minus_absent,specific
+emphysema,ct_rate,scan,partial,2,1,present_minus_absent,specific
+emphysema,ct_rate,token,not usable,2,0,present_minus_absent,specific
+atelectasis,ct_rate,scan,untested,0,0,present_minus_absent,specific
+atelectasis,ct_rate,token,untested,0,0,present_minus_absent,specific
+lung_nodule,ct_rate,scan,not usable,2,0,present_minus_absent,specific
+lung_nodule,ct_rate,token,not usable,4,0,present_minus_absent,specific
+lung_opacity,ct_rate,scan,not usable,2,0,present_minus_absent,specific
+lung_opacity,ct_rate,token,not usable,2,0,present_minus_absent,specific
+pulmonary_fibrotic_sequela,ct_rate,scan,not usable,2,0,present_minus_absent,specific
+pulmonary_fibrotic_sequela,ct_rate,token,not usable,2,0,present_minus_absent,specific
+pleural_effusion,ct_rate,scan,untested,0,0,present_minus_absent,specific
+pleural_effusion,ct_rate,token,untested,0,0,present_minus_absent,specific
+mosaic_attenuation_pattern,ct_rate,scan,untested,0,0,present_minus_absent,specific
+mosaic_attenuation_pattern,ct_rate,token,untested,0,0,present_minus_absent,specific
+peribronchial_thickening,ct_rate,scan,untested,0,0,present_minus_absent,specific
+peribronchial_thickening,ct_rate,token,untested,0,0,present_minus_absent,specific
+consolidation,ct_rate,scan,not usable,2,0,present_minus_absent,specific
+consolidation,ct_rate,token,not usable,2,0,present_minus_absent,specific
+bronchiectasis,ct_rate,scan,untested,0,0,present_minus_absent,specific
+bronchiectasis,ct_rate,token,untested,0,0,present_minus_absent,specific
+interlobular_septal_thickening,ct_rate,scan,not usable,2,0,present_minus_absent,specific
+interlobular_septal_thickening,ct_rate,token,not usable,2,0,present_minus_absent,specific
+large_nodule,nodule,scan,not usable,2,0,present_minus_absent,specific
+large_nodule,nodule,token,not usable,4,0,present_minus_absent,specific
+multiple_nodules,nodule,scan,not usable,1,0,present_minus_absent,specific
+multiple_nodules,nodule,token,not usable,2,0,present_minus_absent,specific
+solid_nodule,nodule,scan,not usable,2,0,present_minus_absent,specific
+solid_nodule,nodule,token,not usable,4,0,present_minus_absent,specific
+part_solid_nodule,nodule,scan,usable,1,1,present_minus_absent,specific
+part_solid_nodule,nodule,token,not usable,3,0,present_minus_absent,specific
+ground_glass_nodule,nodule,scan,not usable,2,0,present_minus_absent,specific
+ground_glass_nodule,nodule,token,not usable,4,0,present_minus_absent,specific
+calcified_nodule,nodule,scan,not usable,2,0,present_minus_absent,specific
+calcified_nodule,nodule,token,not usable,4,0,present_minus_absent,specific
+spiculated_nodule,nodule,scan,partial,2,1,present_minus_absent,specific
+spiculated_nodule,nodule,token,not usable,4,0,present_minus_absent,specific
+lobulated_nodule,nodule,scan,not usable,1,0,present_minus_absent,specific
+lobulated_nodule,nodule,token,not usable,3,0,present_minus_absent,specific
+pleural_nodule,nodule,scan,not usable,2,0,present_minus_absent,specific
+pleural_nodule,nodule,token,not usable,4,0,present_minus_absent,specific
+well_circumscribed_nodule,nodule,scan,not usable,1,0,present_minus_absent,specific
+well_circumscribed_nodule,nodule,token,not usable,3,0,present_minus_absent,specific
+malignant_nodule,nodule,scan,partial,2,1,present_minus_absent,specific
+malignant_nodule,nodule,token,not usable,4,0,present_minus_absent,specific
+upper_lobe,anatomy,scan,untested,0,0,present_minus_absent,specific
+upper_lobe,anatomy,token,not usable,2,0,present_minus_absent,specific
+lower_lobe,anatomy,scan,untested,0,0,present_minus_absent,specific
+lower_lobe,anatomy,token,not usable,2,0,present_minus_absent,specific
+lung_apex,anatomy,scan,untested,0,0,present_minus_absent,specific
+lung_apex,anatomy,token,not usable,2,0,present_minus_absent,specific
+lung_base,anatomy,scan,untested,0,0,present_minus_absent,specific
+lung_base,anatomy,token,not usable,2,0,present_minus_absent,specific
+mediastinum,anatomy,scan,untested,0,0,present_minus_absent,specific
+mediastinum,anatomy,token,not usable,2,0,present_minus_absent,specific
+chest_wall,anatomy,scan,untested,0,0,present_minus_absent,specific
+chest_wall,anatomy,token,not usable,2,0,present_minus_absent,specific
+pleura,anatomy,scan,untested,0,0,present_minus_absent,specific
+pleura,anatomy,token,not usable,2,0,present_minus_absent,specific
+medical_material,ct_rate,scan,usable,1,1,present_only,primary
+medical_material,ct_rate,token,not usable,1,0,present_only,primary
+arterial_wall_calcification,ct_rate,scan,untested,0,0,present_only,primary
+arterial_wall_calcification,ct_rate,token,untested,0,0,present_only,primary
+cardiomegaly,ct_rate,scan,untested,0,0,present_only,primary
+cardiomegaly,ct_rate,token,untested,0,0,present_only,primary
+pericardial_effusion,ct_rate,scan,untested,0,0,present_only,primary
+pericardial_effusion,ct_rate,token,untested,0,0,present_only,primary
+coronary_artery_wall_calcification,ct_rate,scan,untested,0,0,present_only,primary
+coronary_artery_wall_calcification,ct_rate,token,untested,0,0,present_only,primary
+hiatal_hernia,ct_rate,scan,untested,0,0,present_only,primary
+hiatal_hernia,ct_rate,token,untested,0,0,present_only,primary
+lymphadenopathy,ct_rate,scan,untested,0,0,present_only,primary
+lymphadenopathy,ct_rate,token,untested,0,0,present_only,primary
+emphysema,ct_rate,scan,partial,2,1,present_only,primary
+emphysema,ct_rate,token,not usable,2,0,present_only,primary
+atelectasis,ct_rate,scan,untested,0,0,present_only,primary
+atelectasis,ct_rate,token,untested,0,0,present_only,primary
+lung_nodule,ct_rate,scan,not usable,2,0,present_only,primary
+lung_nodule,ct_rate,token,not usable,4,0,present_only,primary
+lung_opacity,ct_rate,scan,not usable,2,0,present_only,primary
+lung_opacity,ct_rate,token,not usable,2,0,present_only,primary
+pulmonary_fibrotic_sequela,ct_rate,scan,not usable,2,0,present_only,primary
+pulmonary_fibrotic_sequela,ct_rate,token,usable,2,2,present_only,primary
+pleural_effusion,ct_rate,scan,untested,0,0,present_only,primary
+pleural_effusion,ct_rate,token,untested,0,0,present_only,primary
+mosaic_attenuation_pattern,ct_rate,scan,untested,0,0,present_only,primary
+mosaic_attenuation_pattern,ct_rate,token,untested,0,0,present_only,primary
+peribronchial_thickening,ct_rate,scan,untested,0,0,present_only,primary
+peribronchial_thickening,ct_rate,token,untested,0,0,present_only,primary
+consolidation,ct_rate,scan,not usable,2,0,present_only,primary
+consolidation,ct_rate,token,not usable,2,0,present_only,primary
+bronchiectasis,ct_rate,scan,untested,0,0,present_only,primary
+bronchiectasis,ct_rate,token,untested,0,0,present_only,primary
+interlobular_septal_thickening,ct_rate,scan,not usable,2,0,present_only,primary
+interlobular_septal_thickening,ct_rate,token,not usable,2,0,present_only,primary
+large_nodule,nodule,scan,not usable,2,0,present_only,primary
+large_nodule,nodule,token,not usable,4,0,present_only,primary
+multiple_nodules,nodule,scan,not usable,1,0,present_only,primary
+multiple_nodules,nodule,token,not usable,2,0,present_only,primary
+solid_nodule,nodule,scan,not usable,2,0,present_only,primary
+solid_nodule,nodule,token,not usable,4,0,present_only,primary
+part_solid_nodule,nodule,scan,not usable,1,0,present_only,primary
+part_solid_nodule,nodule,token,not usable,3,0,present_only,primary
+ground_glass_nodule,nodule,scan,not usable,2,0,present_only,primary
+ground_glass_nodule,nodule,token,not usable,4,0,present_only,primary
+calcified_nodule,nodule,scan,not usable,2,0,present_only,primary
+calcified_nodule,nodule,token,not usable,4,0,present_only,primary
+spiculated_nodule,nodule,scan,partial,2,1,present_only,primary
+spiculated_nodule,nodule,token,not usable,4,0,present_only,primary
+lobulated_nodule,nodule,scan,not usable,1,0,present_only,primary
+lobulated_nodule,nodule,token,not usable,3,0,present_only,primary
+pleural_nodule,nodule,scan,not usable,2,0,present_only,primary
+pleural_nodule,nodule,token,not usable,4,0,present_only,primary
+well_circumscribed_nodule,nodule,scan,not usable,1,0,present_only,primary
+well_circumscribed_nodule,nodule,token,not usable,3,0,present_only,primary
+malignant_nodule,nodule,scan,partial,2,1,present_only,primary
+malignant_nodule,nodule,token,not usable,4,0,present_only,primary
+upper_lobe,anatomy,scan,untested,0,0,present_only,primary
+upper_lobe,anatomy,token,not usable,2,0,present_only,primary
+lower_lobe,anatomy,scan,untested,0,0,present_only,primary
+lower_lobe,anatomy,token,partial,2,1,present_only,primary
+lung_apex,anatomy,scan,untested,0,0,present_only,primary
+lung_apex,anatomy,token,not usable,2,0,present_only,primary
+lung_base,anatomy,scan,untested,0,0,present_only,primary
+lung_base,anatomy,token,not usable,2,0,present_only,primary
+mediastinum,anatomy,scan,untested,0,0,present_only,primary
+mediastinum,anatomy,token,not usable,2,0,present_only,primary
+chest_wall,anatomy,scan,untested,0,0,present_only,primary
+chest_wall,anatomy,token,not usable,2,0,present_only,primary
+pleura,anatomy,scan,untested,0,0,present_only,primary
+pleura,anatomy,token,not usable,2,0,present_only,primary
+medical_material,ct_rate,scan,usable,1,1,present_only,specific
+medical_material,ct_rate,token,not usable,1,0,present_only,specific
+arterial_wall_calcification,ct_rate,scan,untested,0,0,present_only,specific
+arterial_wall_calcification,ct_rate,token,untested,0,0,present_only,specific
+cardiomegaly,ct_rate,scan,untested,0,0,present_only,specific
+cardiomegaly,ct_rate,token,untested,0,0,present_only,specific
+pericardial_effusion,ct_rate,scan,untested,0,0,present_only,specific
+pericardial_effusion,ct_rate,token,untested,0,0,present_only,specific
+coronary_artery_wall_calcification,ct_rate,scan,untested,0,0,present_only,specific
+coronary_artery_wall_calcification,ct_rate,token,untested,0,0,present_only,specific
+hiatal_hernia,ct_rate,scan,untested,0,0,present_only,specific
+hiatal_hernia,ct_rate,token,untested,0,0,present_only,specific
+lymphadenopathy,ct_rate,scan,untested,0,0,present_only,specific
+lymphadenopathy,ct_rate,token,untested,0,0,present_only,specific
+emphysema,ct_rate,scan,not usable,2,0,present_only,specific
+emphysema,ct_rate,token,not usable,2,0,present_only,specific
+atelectasis,ct_rate,scan,untested,0,0,present_only,specific
+atelectasis,ct_rate,token,untested,0,0,present_only,specific
+lung_nodule,ct_rate,scan,not usable,2,0,present_only,specific
+lung_nodule,ct_rate,token,not usable,4,0,present_only,specific
+lung_opacity,ct_rate,scan,not usable,2,0,present_only,specific
+lung_opacity,ct_rate,token,not usable,2,0,present_only,specific
+pulmonary_fibrotic_sequela,ct_rate,scan,not usable,2,0,present_only,specific
+pulmonary_fibrotic_sequela,ct_rate,token,usable,2,2,present_only,specific
+pleural_effusion,ct_rate,scan,untested,0,0,present_only,specific
+pleural_effusion,ct_rate,token,untested,0,0,present_only,specific
+mosaic_attenuation_pattern,ct_rate,scan,untested,0,0,present_only,specific
+mosaic_attenuation_pattern,ct_rate,token,untested,0,0,present_only,specific
+peribronchial_thickening,ct_rate,scan,untested,0,0,present_only,specific
+peribronchial_thickening,ct_rate,token,untested,0,0,present_only,specific
+consolidation,ct_rate,scan,not usable,2,0,present_only,specific
+consolidation,ct_rate,token,not usable,2,0,present_only,specific
+bronchiectasis,ct_rate,scan,untested,0,0,present_only,specific
+bronchiectasis,ct_rate,token,untested,0,0,present_only,specific
+interlobular_septal_thickening,ct_rate,scan,partial,2,1,present_only,specific
+interlobular_septal_thickening,ct_rate,token,not usable,2,0,present_only,specific
+large_nodule,nodule,scan,not usable,2,0,present_only,specific
+large_nodule,nodule,token,not usable,4,0,present_only,specific
+multiple_nodules,nodule,scan,not usable,1,0,present_only,specific
+multiple_nodules,nodule,token,not usable,2,0,present_only,specific
+solid_nodule,nodule,scan,not usable,2,0,present_only,specific
+solid_nodule,nodule,token,not usable,4,0,present_only,specific
+part_solid_nodule,nodule,scan,not usable,1,0,present_only,specific
+part_solid_nodule,nodule,token,not usable,3,0,present_only,specific
+ground_glass_nodule,nodule,scan,not usable,2,0,present_only,specific
+ground_glass_nodule,nodule,token,not usable,4,0,present_only,specific
+calcified_nodule,nodule,scan,not usable,2,0,present_only,specific
+calcified_nodule,nodule,token,not usable,4,0,present_only,specific
+spiculated_nodule,nodule,scan,not usable,2,0,present_only,specific
+spiculated_nodule,nodule,token,not usable,4,0,present_only,specific
+lobulated_nodule,nodule,scan,not usable,1,0,present_only,specific
+lobulated_nodule,nodule,token,not usable,3,0,present_only,specific
+pleural_nodule,nodule,scan,not usable,2,0,present_only,specific
+pleural_nodule,nodule,token,not usable,4,0,present_only,specific
+well_circumscribed_nodule,nodule,scan,not usable,1,0,present_only,specific
+well_circumscribed_nodule,nodule,token,not usable,3,0,present_only,specific
+malignant_nodule,nodule,scan,partial,2,1,present_only,specific
+malignant_nodule,nodule,token,not usable,4,0,present_only,specific
+upper_lobe,anatomy,scan,untested,0,0,present_only,specific
+upper_lobe,anatomy,token,not usable,2,0,present_only,specific
+lower_lobe,anatomy,scan,untested,0,0,present_only,specific
+lower_lobe,anatomy,token,not usable,2,0,present_only,specific
+lung_apex,anatomy,scan,untested,0,0,present_only,specific
+lung_apex,anatomy,token,not usable,2,0,present_only,specific
+lung_base,anatomy,scan,untested,0,0,present_only,specific
+lung_base,anatomy,token,not usable,2,0,present_only,specific
+mediastinum,anatomy,scan,untested,0,0,present_only,specific
+mediastinum,anatomy,token,not usable,2,0,present_only,specific
+chest_wall,anatomy,scan,untested,0,0,present_only,specific
+chest_wall,anatomy,token,not usable,2,0,present_only,specific
+pleura,anatomy,scan,untested,0,0,present_only,specific
+pleura,anatomy,token,not usable,2,0,present_only,specific
+medical_material,ct_rate,scan,usable,1,1,present_minus_neighbours,primary
+medical_material,ct_rate,token,not usable,1,0,present_minus_neighbours,primary
+arterial_wall_calcification,ct_rate,scan,untested,0,0,present_minus_neighbours,primary
+arterial_wall_calcification,ct_rate,token,untested,0,0,present_minus_neighbours,primary
+cardiomegaly,ct_rate,scan,untested,0,0,present_minus_neighbours,primary
+cardiomegaly,ct_rate,token,untested,0,0,present_minus_neighbours,primary
+pericardial_effusion,ct_rate,scan,untested,0,0,present_minus_neighbours,primary
+pericardial_effusion,ct_rate,token,untested,0,0,present_minus_neighbours,primary
+coronary_artery_wall_calcification,ct_rate,scan,untested,0,0,present_minus_neighbours,primary
+coronary_artery_wall_calcification,ct_rate,token,untested,0,0,present_minus_neighbours,primary
+hiatal_hernia,ct_rate,scan,untested,0,0,present_minus_neighbours,primary
+hiatal_hernia,ct_rate,token,untested,0,0,present_minus_neighbours,primary
+lymphadenopathy,ct_rate,scan,untested,0,0,present_minus_neighbours,primary
+lymphadenopathy,ct_rate,token,untested,0,0,present_minus_neighbours,primary
+emphysema,ct_rate,scan,not usable,2,0,present_minus_neighbours,primary
+emphysema,ct_rate,token,not usable,2,0,present_minus_neighbours,primary
+atelectasis,ct_rate,scan,untested,0,0,present_minus_neighbours,primary
+atelectasis,ct_rate,token,untested,0,0,present_minus_neighbours,primary
+lung_nodule,ct_rate,scan,not usable,2,0,present_minus_neighbours,primary
+lung_nodule,ct_rate,token,not usable,4,0,present_minus_neighbours,primary
+lung_opacity,ct_rate,scan,not usable,2,0,present_minus_neighbours,primary
+lung_opacity,ct_rate,token,not usable,2,0,present_minus_neighbours,primary
+pulmonary_fibrotic_sequela,ct_rate,scan,not usable,2,0,present_minus_neighbours,primary
+pulmonary_fibrotic_sequela,ct_rate,token,usable,2,2,present_minus_neighbours,primary
+pleural_effusion,ct_rate,scan,untested,0,0,present_minus_neighbours,primary
+pleural_effusion,ct_rate,token,untested,0,0,present_minus_neighbours,primary
+mosaic_attenuation_pattern,ct_rate,scan,untested,0,0,present_minus_neighbours,primary
+mosaic_attenuation_pattern,ct_rate,token,untested,0,0,present_minus_neighbours,primary
+peribronchial_thickening,ct_rate,scan,untested,0,0,present_minus_neighbours,primary
+peribronchial_thickening,ct_rate,token,untested,0,0,present_minus_neighbours,primary
+consolidation,ct_rate,scan,not usable,2,0,present_minus_neighbours,primary
+consolidation,ct_rate,token,not usable,2,0,present_minus_neighbours,primary
+bronchiectasis,ct_rate,scan,untested,0,0,present_minus_neighbours,primary
+bronchiectasis,ct_rate,token,untested,0,0,present_minus_neighbours,primary
+interlobular_septal_thickening,ct_rate,scan,not usable,2,0,present_minus_neighbours,primary
+interlobular_septal_thickening,ct_rate,token,not usable,2,0,present_minus_neighbours,primary
+large_nodule,nodule,scan,partial,2,1,present_minus_neighbours,primary
+large_nodule,nodule,token,not usable,4,0,present_minus_neighbours,primary
+multiple_nodules,nodule,scan,not usable,1,0,present_minus_neighbours,primary
+multiple_nodules,nodule,token,not usable,2,0,present_minus_neighbours,primary
+solid_nodule,nodule,scan,not usable,2,0,present_minus_neighbours,primary
+solid_nodule,nodule,token,not usable,4,0,present_minus_neighbours,primary
+part_solid_nodule,nodule,scan,not usable,1,0,present_minus_neighbours,primary
+part_solid_nodule,nodule,token,not usable,3,0,present_minus_neighbours,primary
+ground_glass_nodule,nodule,scan,not usable,2,0,present_minus_neighbours,primary
+ground_glass_nodule,nodule,token,not usable,4,0,present_minus_neighbours,primary
+calcified_nodule,nodule,scan,not usable,2,0,present_minus_neighbours,primary
+calcified_nodule,nodule,token,not usable,4,0,present_minus_neighbours,primary
+spiculated_nodule,nodule,scan,not usable,2,0,present_minus_neighbours,primary
+spiculated_nodule,nodule,token,partial,4,2,present_minus_neighbours,primary
+lobulated_nodule,nodule,scan,not usable,1,0,present_minus_neighbours,primary
+lobulated_nodule,nodule,token,not usable,3,0,present_minus_neighbours,primary
+pleural_nodule,nodule,scan,not usable,2,0,present_minus_neighbours,primary
+pleural_nodule,nodule,token,not usable,4,0,present_minus_neighbours,primary
+well_circumscribed_nodule,nodule,scan,not usable,1,0,present_minus_neighbours,primary
+well_circumscribed_nodule,nodule,token,not usable,3,0,present_minus_neighbours,primary
+malignant_nodule,nodule,scan,partial,2,1,present_minus_neighbours,primary
+malignant_nodule,nodule,token,not usable,4,0,present_minus_neighbours,primary
+upper_lobe,anatomy,scan,untested,0,0,present_minus_neighbours,primary
+upper_lobe,anatomy,token,not usable,2,0,present_minus_neighbours,primary
+lower_lobe,anatomy,scan,untested,0,0,present_minus_neighbours,primary
+lower_lobe,anatomy,token,not usable,2,0,present_minus_neighbours,primary
+lung_apex,anatomy,scan,untested,0,0,present_minus_neighbours,primary
+lung_apex,anatomy,token,not usable,2,0,present_minus_neighbours,primary
+lung_base,anatomy,scan,untested,0,0,present_minus_neighbours,primary
+lung_base,anatomy,token,not usable,2,0,present_minus_neighbours,primary
+mediastinum,anatomy,scan,untested,0,0,present_minus_neighbours,primary
+mediastinum,anatomy,token,not usable,2,0,present_minus_neighbours,primary
+chest_wall,anatomy,scan,untested,0,0,present_minus_neighbours,primary
+chest_wall,anatomy,token,not usable,2,0,present_minus_neighbours,primary
+pleura,anatomy,scan,untested,0,0,present_minus_neighbours,primary
+pleura,anatomy,token,not usable,2,0,present_minus_neighbours,primary
+medical_material,ct_rate,scan,usable,1,1,present_minus_neighbours,specific
+medical_material,ct_rate,token,not usable,1,0,present_minus_neighbours,specific
+arterial_wall_calcification,ct_rate,scan,untested,0,0,present_minus_neighbours,specific
+arterial_wall_calcification,ct_rate,token,untested,0,0,present_minus_neighbours,specific
+cardiomegaly,ct_rate,scan,untested,0,0,present_minus_neighbours,specific
+cardiomegaly,ct_rate,token,untested,0,0,present_minus_neighbours,specific
+pericardial_effusion,ct_rate,scan,untested,0,0,present_minus_neighbours,specific
+pericardial_effusion,ct_rate,token,untested,0,0,present_minus_neighbours,specific
+coronary_artery_wall_calcification,ct_rate,scan,untested,0,0,present_minus_neighbours,specific
+coronary_artery_wall_calcification,ct_rate,token,untested,0,0,present_minus_neighbours,specific
+hiatal_hernia,ct_rate,scan,untested,0,0,present_minus_neighbours,specific
+hiatal_hernia,ct_rate,token,untested,0,0,present_minus_neighbours,specific
+lymphadenopathy,ct_rate,scan,untested,0,0,present_minus_neighbours,specific
+lymphadenopathy,ct_rate,token,untested,0,0,present_minus_neighbours,specific
+emphysema,ct_rate,scan,not usable,2,0,present_minus_neighbours,specific
+emphysema,ct_rate,token,not usable,2,0,present_minus_neighbours,specific
+atelectasis,ct_rate,scan,untested,0,0,present_minus_neighbours,specific
+atelectasis,ct_rate,token,untested,0,0,present_minus_neighbours,specific
+lung_nodule,ct_rate,scan,not usable,2,0,present_minus_neighbours,specific
+lung_nodule,ct_rate,token,not usable,4,0,present_minus_neighbours,specific
+lung_opacity,ct_rate,scan,not usable,2,0,present_minus_neighbours,specific
+lung_opacity,ct_rate,token,not usable,2,0,present_minus_neighbours,specific
+pulmonary_fibrotic_sequela,ct_rate,scan,not usable,2,0,present_minus_neighbours,specific
+pulmonary_fibrotic_sequela,ct_rate,token,usable,2,2,present_minus_neighbours,specific
+pleural_effusion,ct_rate,scan,untested,0,0,present_minus_neighbours,specific
+pleural_effusion,ct_rate,token,untested,0,0,present_minus_neighbours,specific
+mosaic_attenuation_pattern,ct_rate,scan,untested,0,0,present_minus_neighbours,specific
+mosaic_attenuation_pattern,ct_rate,token,untested,0,0,present_minus_neighbours,specific
+peribronchial_thickening,ct_rate,scan,untested,0,0,present_minus_neighbours,specific
+peribronchial_thickening,ct_rate,token,untested,0,0,present_minus_neighbours,specific
+consolidation,ct_rate,scan,not usable,2,0,present_minus_neighbours,specific
+consolidation,ct_rate,token,not usable,2,0,present_minus_neighbours,specific
+bronchiectasis,ct_rate,scan,untested,0,0,present_minus_neighbours,specific
+bronchiectasis,ct_rate,token,untested,0,0,present_minus_neighbours,specific
+interlobular_septal_thickening,ct_rate,scan,not usable,2,0,present_minus_neighbours,specific
+interlobular_septal_thickening,ct_rate,token,not usable,2,0,present_minus_neighbours,specific
+large_nodule,nodule,scan,partial,2,1,present_minus_neighbours,specific
+large_nodule,nodule,token,not usable,4,0,present_minus_neighbours,specific
+multiple_nodules,nodule,scan,not usable,1,0,present_minus_neighbours,specific
+multiple_nodules,nodule,token,not usable,2,0,present_minus_neighbours,specific
+solid_nodule,nodule,scan,not usable,2,0,present_minus_neighbours,specific
+solid_nodule,nodule,token,not usable,4,0,present_minus_neighbours,specific
+part_solid_nodule,nodule,scan,not usable,1,0,present_minus_neighbours,specific
+part_solid_nodule,nodule,token,not usable,3,0,present_minus_neighbours,specific
+ground_glass_nodule,nodule,scan,not usable,2,0,present_minus_neighbours,specific
+ground_glass_nodule,nodule,token,not usable,4,0,present_minus_neighbours,specific
+calcified_nodule,nodule,scan,not usable,2,0,present_minus_neighbours,specific
+calcified_nodule,nodule,token,not usable,4,0,present_minus_neighbours,specific
+spiculated_nodule,nodule,scan,not usable,2,0,present_minus_neighbours,specific
+spiculated_nodule,nodule,token,partial,4,2,present_minus_neighbours,specific
+lobulated_nodule,nodule,scan,not usable,1,0,present_minus_neighbours,specific
+lobulated_nodule,nodule,token,not usable,3,0,present_minus_neighbours,specific
+pleural_nodule,nodule,scan,not usable,2,0,present_minus_neighbours,specific
+pleural_nodule,nodule,token,not usable,4,0,present_minus_neighbours,specific
+well_circumscribed_nodule,nodule,scan,not usable,1,0,present_minus_neighbours,specific
+well_circumscribed_nodule,nodule,token,not usable,3,0,present_minus_neighbours,specific
+malignant_nodule,nodule,scan,partial,2,1,present_minus_neighbours,specific
+malignant_nodule,nodule,token,not usable,4,0,present_minus_neighbours,specific
+upper_lobe,anatomy,scan,untested,0,0,present_minus_neighbours,specific
+upper_lobe,anatomy,token,not usable,2,0,present_minus_neighbours,specific
+lower_lobe,anatomy,scan,untested,0,0,present_minus_neighbours,specific
+lower_lobe,anatomy,token,not usable,2,0,present_minus_neighbours,specific
+lung_apex,anatomy,scan,untested,0,0,present_minus_neighbours,specific
+lung_apex,anatomy,token,not usable,2,0,present_minus_neighbours,specific
+lung_base,anatomy,scan,untested,0,0,present_minus_neighbours,specific
+lung_base,anatomy,token,not usable,2,0,present_minus_neighbours,specific
+mediastinum,anatomy,scan,untested,0,0,present_minus_neighbours,specific
+mediastinum,anatomy,token,not usable,2,0,present_minus_neighbours,specific
+chest_wall,anatomy,scan,untested,0,0,present_minus_neighbours,specific
+chest_wall,anatomy,token,not usable,2,0,present_minus_neighbours,specific
+pleura,anatomy,scan,untested,0,0,present_minus_neighbours,specific
+pleura,anatomy,token,not usable,2,0,present_minus_neighbours,specific
+medical_material,ct_rate,scan,usable,1,1,merlin_prompt_ensemble,primary
+medical_material,ct_rate,token,not usable,1,0,merlin_prompt_ensemble,primary
+arterial_wall_calcification,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,primary
+arterial_wall_calcification,ct_rate,token,untested,0,0,merlin_prompt_ensemble,primary
+cardiomegaly,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,primary
+cardiomegaly,ct_rate,token,untested,0,0,merlin_prompt_ensemble,primary
+pericardial_effusion,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,primary
+pericardial_effusion,ct_rate,token,untested,0,0,merlin_prompt_ensemble,primary
+coronary_artery_wall_calcification,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,primary
+coronary_artery_wall_calcification,ct_rate,token,untested,0,0,merlin_prompt_ensemble,primary
+hiatal_hernia,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,primary
+hiatal_hernia,ct_rate,token,untested,0,0,merlin_prompt_ensemble,primary
+lymphadenopathy,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,primary
+lymphadenopathy,ct_rate,token,untested,0,0,merlin_prompt_ensemble,primary
+emphysema,ct_rate,scan,usable,2,2,merlin_prompt_ensemble,primary
+emphysema,ct_rate,token,not usable,2,0,merlin_prompt_ensemble,primary
+atelectasis,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,primary
+atelectasis,ct_rate,token,untested,0,0,merlin_prompt_ensemble,primary
+lung_nodule,ct_rate,scan,not usable,2,0,merlin_prompt_ensemble,primary
+lung_nodule,ct_rate,token,not usable,4,0,merlin_prompt_ensemble,primary
+lung_opacity,ct_rate,scan,not usable,2,0,merlin_prompt_ensemble,primary
+lung_opacity,ct_rate,token,not usable,2,0,merlin_prompt_ensemble,primary
+pulmonary_fibrotic_sequela,ct_rate,scan,not usable,2,0,merlin_prompt_ensemble,primary
+pulmonary_fibrotic_sequela,ct_rate,token,not usable,2,0,merlin_prompt_ensemble,primary
+pleural_effusion,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,primary
+pleural_effusion,ct_rate,token,untested,0,0,merlin_prompt_ensemble,primary
+mosaic_attenuation_pattern,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,primary
+mosaic_attenuation_pattern,ct_rate,token,untested,0,0,merlin_prompt_ensemble,primary
+peribronchial_thickening,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,primary
+peribronchial_thickening,ct_rate,token,untested,0,0,merlin_prompt_ensemble,primary
+consolidation,ct_rate,scan,not usable,2,0,merlin_prompt_ensemble,primary
+consolidation,ct_rate,token,not usable,2,0,merlin_prompt_ensemble,primary
+bronchiectasis,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,primary
+bronchiectasis,ct_rate,token,untested,0,0,merlin_prompt_ensemble,primary
+interlobular_septal_thickening,ct_rate,scan,not usable,2,0,merlin_prompt_ensemble,primary
+interlobular_septal_thickening,ct_rate,token,not usable,2,0,merlin_prompt_ensemble,primary
+large_nodule,nodule,scan,usable,2,2,merlin_prompt_ensemble,primary
+large_nodule,nodule,token,not usable,4,0,merlin_prompt_ensemble,primary
+multiple_nodules,nodule,scan,not usable,1,0,merlin_prompt_ensemble,primary
+multiple_nodules,nodule,token,not usable,2,0,merlin_prompt_ensemble,primary
+solid_nodule,nodule,scan,not usable,2,0,merlin_prompt_ensemble,primary
+solid_nodule,nodule,token,not usable,4,0,merlin_prompt_ensemble,primary
+part_solid_nodule,nodule,scan,usable,1,1,merlin_prompt_ensemble,primary
+part_solid_nodule,nodule,token,not usable,3,0,merlin_prompt_ensemble,primary
+ground_glass_nodule,nodule,scan,usable,2,2,merlin_prompt_ensemble,primary
+ground_glass_nodule,nodule,token,not usable,4,0,merlin_prompt_ensemble,primary
+calcified_nodule,nodule,scan,not usable,2,0,merlin_prompt_ensemble,primary
+calcified_nodule,nodule,token,not usable,4,0,merlin_prompt_ensemble,primary
+spiculated_nodule,nodule,scan,not usable,2,0,merlin_prompt_ensemble,primary
+spiculated_nodule,nodule,token,partial,4,1,merlin_prompt_ensemble,primary
+lobulated_nodule,nodule,scan,not usable,1,0,merlin_prompt_ensemble,primary
+lobulated_nodule,nodule,token,not usable,3,0,merlin_prompt_ensemble,primary
+pleural_nodule,nodule,scan,not usable,2,0,merlin_prompt_ensemble,primary
+pleural_nodule,nodule,token,not usable,4,0,merlin_prompt_ensemble,primary
+well_circumscribed_nodule,nodule,scan,not usable,1,0,merlin_prompt_ensemble,primary
+well_circumscribed_nodule,nodule,token,not usable,3,0,merlin_prompt_ensemble,primary
+malignant_nodule,nodule,scan,partial,2,1,merlin_prompt_ensemble,primary
+malignant_nodule,nodule,token,partial,4,1,merlin_prompt_ensemble,primary
+upper_lobe,anatomy,scan,untested,0,0,merlin_prompt_ensemble,primary
+upper_lobe,anatomy,token,not usable,2,0,merlin_prompt_ensemble,primary
+lower_lobe,anatomy,scan,untested,0,0,merlin_prompt_ensemble,primary
+lower_lobe,anatomy,token,not usable,2,0,merlin_prompt_ensemble,primary
+lung_apex,anatomy,scan,untested,0,0,merlin_prompt_ensemble,primary
+lung_apex,anatomy,token,not usable,2,0,merlin_prompt_ensemble,primary
+lung_base,anatomy,scan,untested,0,0,merlin_prompt_ensemble,primary
+lung_base,anatomy,token,not usable,2,0,merlin_prompt_ensemble,primary
+mediastinum,anatomy,scan,untested,0,0,merlin_prompt_ensemble,primary
+mediastinum,anatomy,token,not usable,2,0,merlin_prompt_ensemble,primary
+chest_wall,anatomy,scan,untested,0,0,merlin_prompt_ensemble,primary
+chest_wall,anatomy,token,not usable,2,0,merlin_prompt_ensemble,primary
+pleura,anatomy,scan,untested,0,0,merlin_prompt_ensemble,primary
+pleura,anatomy,token,not usable,2,0,merlin_prompt_ensemble,primary
+medical_material,ct_rate,scan,usable,1,1,merlin_prompt_ensemble,specific
+medical_material,ct_rate,token,not usable,1,0,merlin_prompt_ensemble,specific
+arterial_wall_calcification,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,specific
+arterial_wall_calcification,ct_rate,token,untested,0,0,merlin_prompt_ensemble,specific
+cardiomegaly,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,specific
+cardiomegaly,ct_rate,token,untested,0,0,merlin_prompt_ensemble,specific
+pericardial_effusion,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,specific
+pericardial_effusion,ct_rate,token,untested,0,0,merlin_prompt_ensemble,specific
+coronary_artery_wall_calcification,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,specific
+coronary_artery_wall_calcification,ct_rate,token,untested,0,0,merlin_prompt_ensemble,specific
+hiatal_hernia,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,specific
+hiatal_hernia,ct_rate,token,untested,0,0,merlin_prompt_ensemble,specific
+lymphadenopathy,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,specific
+lymphadenopathy,ct_rate,token,untested,0,0,merlin_prompt_ensemble,specific
+emphysema,ct_rate,scan,not usable,2,0,merlin_prompt_ensemble,specific
+emphysema,ct_rate,token,not usable,2,0,merlin_prompt_ensemble,specific
+atelectasis,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,specific
+atelectasis,ct_rate,token,untested,0,0,merlin_prompt_ensemble,specific
+lung_nodule,ct_rate,scan,not usable,2,0,merlin_prompt_ensemble,specific
+lung_nodule,ct_rate,token,not usable,4,0,merlin_prompt_ensemble,specific
+lung_opacity,ct_rate,scan,not usable,2,0,merlin_prompt_ensemble,specific
+lung_opacity,ct_rate,token,not usable,2,0,merlin_prompt_ensemble,specific
+pulmonary_fibrotic_sequela,ct_rate,scan,not usable,2,0,merlin_prompt_ensemble,specific
+pulmonary_fibrotic_sequela,ct_rate,token,not usable,2,0,merlin_prompt_ensemble,specific
+pleural_effusion,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,specific
+pleural_effusion,ct_rate,token,untested,0,0,merlin_prompt_ensemble,specific
+mosaic_attenuation_pattern,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,specific
+mosaic_attenuation_pattern,ct_rate,token,untested,0,0,merlin_prompt_ensemble,specific
+peribronchial_thickening,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,specific
+peribronchial_thickening,ct_rate,token,untested,0,0,merlin_prompt_ensemble,specific
+consolidation,ct_rate,scan,not usable,2,0,merlin_prompt_ensemble,specific
+consolidation,ct_rate,token,not usable,2,0,merlin_prompt_ensemble,specific
+bronchiectasis,ct_rate,scan,untested,0,0,merlin_prompt_ensemble,specific
+bronchiectasis,ct_rate,token,untested,0,0,merlin_prompt_ensemble,specific
+interlobular_septal_thickening,ct_rate,scan,not usable,2,0,merlin_prompt_ensemble,specific
+interlobular_septal_thickening,ct_rate,token,not usable,2,0,merlin_prompt_ensemble,specific
+large_nodule,nodule,scan,not usable,2,0,merlin_prompt_ensemble,specific
+large_nodule,nodule,token,not usable,4,0,merlin_prompt_ensemble,specific
+multiple_nodules,nodule,scan,not usable,1,0,merlin_prompt_ensemble,specific
+multiple_nodules,nodule,token,not usable,2,0,merlin_prompt_ensemble,specific
+solid_nodule,nodule,scan,not usable,2,0,merlin_prompt_ensemble,specific
+solid_nodule,nodule,token,not usable,4,0,merlin_prompt_ensemble,specific
+part_solid_nodule,nodule,scan,usable,1,1,merlin_prompt_ensemble,specific
+part_solid_nodule,nodule,token,partial,3,1,merlin_prompt_ensemble,specific
+ground_glass_nodule,nodule,scan,not usable,2,0,merlin_prompt_ensemble,specific
+ground_glass_nodule,nodule,token,not usable,4,0,merlin_prompt_ensemble,specific
+calcified_nodule,nodule,scan,not usable,2,0,merlin_prompt_ensemble,specific
+calcified_nodule,nodule,token,not usable,4,0,merlin_prompt_ensemble,specific
+spiculated_nodule,nodule,scan,not usable,2,0,merlin_prompt_ensemble,specific
+spiculated_nodule,nodule,token,not usable,4,0,merlin_prompt_ensemble,specific
+lobulated_nodule,nodule,scan,not usable,1,0,merlin_prompt_ensemble,specific
+lobulated_nodule,nodule,token,not usable,3,0,merlin_prompt_ensemble,specific
+pleural_nodule,nodule,scan,not usable,2,0,merlin_prompt_ensemble,specific
+pleural_nodule,nodule,token,not usable,4,0,merlin_prompt_ensemble,specific
+well_circumscribed_nodule,nodule,scan,not usable,1,0,merlin_prompt_ensemble,specific
+well_circumscribed_nodule,nodule,token,not usable,3,0,merlin_prompt_ensemble,specific
+malignant_nodule,nodule,scan,partial,2,1,merlin_prompt_ensemble,specific
+malignant_nodule,nodule,token,partial,4,1,merlin_prompt_ensemble,specific
+upper_lobe,anatomy,scan,untested,0,0,merlin_prompt_ensemble,specific
+upper_lobe,anatomy,token,not usable,2,0,merlin_prompt_ensemble,specific
+lower_lobe,anatomy,scan,untested,0,0,merlin_prompt_ensemble,specific
+lower_lobe,anatomy,token,not usable,2,0,merlin_prompt_ensemble,specific
+lung_apex,anatomy,scan,untested,0,0,merlin_prompt_ensemble,specific
+lung_apex,anatomy,token,not usable,2,0,merlin_prompt_ensemble,specific
+lung_base,anatomy,scan,untested,0,0,merlin_prompt_ensemble,specific
+lung_base,anatomy,token,not usable,2,0,merlin_prompt_ensemble,specific
+mediastinum,anatomy,scan,untested,0,0,merlin_prompt_ensemble,specific
+mediastinum,anatomy,token,not usable,2,0,merlin_prompt_ensemble,specific
+chest_wall,anatomy,scan,untested,0,0,merlin_prompt_ensemble,specific
+chest_wall,anatomy,token,not usable,2,0,merlin_prompt_ensemble,specific
+pleura,anatomy,scan,untested,0,0,merlin_prompt_ensemble,specific
+pleura,anatomy,token,not usable,2,0,merlin_prompt_ensemble,specific
+medical_material,ct_rate,scan,usable,1,1,paper_template,primary
+medical_material,ct_rate,token,usable,1,1,paper_template,primary
+arterial_wall_calcification,ct_rate,scan,untested,0,0,paper_template,primary
+arterial_wall_calcification,ct_rate,token,untested,0,0,paper_template,primary
+cardiomegaly,ct_rate,scan,untested,0,0,paper_template,primary
+cardiomegaly,ct_rate,token,untested,0,0,paper_template,primary
+pericardial_effusion,ct_rate,scan,untested,0,0,paper_template,primary
+pericardial_effusion,ct_rate,token,untested,0,0,paper_template,primary
+coronary_artery_wall_calcification,ct_rate,scan,untested,0,0,paper_template,primary
+coronary_artery_wall_calcification,ct_rate,token,untested,0,0,paper_template,primary
+hiatal_hernia,ct_rate,scan,untested,0,0,paper_template,primary
+hiatal_hernia,ct_rate,token,untested,0,0,paper_template,primary
+lymphadenopathy,ct_rate,scan,untested,0,0,paper_template,primary
+lymphadenopathy,ct_rate,token,untested,0,0,paper_template,primary
+emphysema,ct_rate,scan,usable,2,2,paper_template,primary
+emphysema,ct_rate,token,not usable,2,0,paper_template,primary
+atelectasis,ct_rate,scan,untested,0,0,paper_template,primary
+atelectasis,ct_rate,token,untested,0,0,paper_template,primary
+lung_nodule,ct_rate,scan,not usable,2,0,paper_template,primary
+lung_nodule,ct_rate,token,not usable,4,0,paper_template,primary
+lung_opacity,ct_rate,scan,not usable,2,0,paper_template,primary
+lung_opacity,ct_rate,token,not usable,2,0,paper_template,primary
+pulmonary_fibrotic_sequela,ct_rate,scan,not usable,2,0,paper_template,primary
+pulmonary_fibrotic_sequela,ct_rate,token,usable,2,2,paper_template,primary
+pleural_effusion,ct_rate,scan,untested,0,0,paper_template,primary
+pleural_effusion,ct_rate,token,untested,0,0,paper_template,primary
+mosaic_attenuation_pattern,ct_rate,scan,untested,0,0,paper_template,primary
+mosaic_attenuation_pattern,ct_rate,token,untested,0,0,paper_template,primary
+peribronchial_thickening,ct_rate,scan,untested,0,0,paper_template,primary
+peribronchial_thickening,ct_rate,token,untested,0,0,paper_template,primary
+consolidation,ct_rate,scan,not usable,2,0,paper_template,primary
+consolidation,ct_rate,token,not usable,2,0,paper_template,primary
+bronchiectasis,ct_rate,scan,untested,0,0,paper_template,primary
+bronchiectasis,ct_rate,token,untested,0,0,paper_template,primary
+interlobular_septal_thickening,ct_rate,scan,not usable,2,0,paper_template,primary
+interlobular_septal_thickening,ct_rate,token,not usable,2,0,paper_template,primary
+large_nodule,nodule,scan,usable,2,2,paper_template,primary
+large_nodule,nodule,token,not usable,4,0,paper_template,primary
+multiple_nodules,nodule,scan,not usable,1,0,paper_template,primary
+multiple_nodules,nodule,token,not usable,2,0,paper_template,primary
+solid_nodule,nodule,scan,not usable,2,0,paper_template,primary
+solid_nodule,nodule,token,not usable,4,0,paper_template,primary
+part_solid_nodule,nodule,scan,usable,1,1,paper_template,primary
+part_solid_nodule,nodule,token,not usable,3,0,paper_template,primary
+ground_glass_nodule,nodule,scan,usable,2,2,paper_template,primary
+ground_glass_nodule,nodule,token,not usable,4,0,paper_template,primary
+calcified_nodule,nodule,scan,not usable,2,0,paper_template,primary
+calcified_nodule,nodule,token,not usable,4,0,paper_template,primary
+spiculated_nodule,nodule,scan,partial,2,1,paper_template,primary
+spiculated_nodule,nodule,token,not usable,4,0,paper_template,primary
+lobulated_nodule,nodule,scan,usable,1,1,paper_template,primary
+lobulated_nodule,nodule,token,not usable,3,0,paper_template,primary
+pleural_nodule,nodule,scan,not usable,2,0,paper_template,primary
+pleural_nodule,nodule,token,partial,4,1,paper_template,primary
+well_circumscribed_nodule,nodule,scan,not usable,1,0,paper_template,primary
+well_circumscribed_nodule,nodule,token,not usable,3,0,paper_template,primary
+malignant_nodule,nodule,scan,partial,2,1,paper_template,primary
+malignant_nodule,nodule,token,not usable,4,0,paper_template,primary
+upper_lobe,anatomy,scan,untested,0,0,paper_template,primary
+upper_lobe,anatomy,token,not usable,2,0,paper_template,primary
+lower_lobe,anatomy,scan,untested,0,0,paper_template,primary
+lower_lobe,anatomy,token,not usable,2,0,paper_template,primary
+lung_apex,anatomy,scan,untested,0,0,paper_template,primary
+lung_apex,anatomy,token,not usable,2,0,paper_template,primary
+lung_base,anatomy,scan,untested,0,0,paper_template,primary
+lung_base,anatomy,token,not usable,2,0,paper_template,primary
+mediastinum,anatomy,scan,untested,0,0,paper_template,primary
+mediastinum,anatomy,token,not usable,2,0,paper_template,primary
+chest_wall,anatomy,scan,untested,0,0,paper_template,primary
+chest_wall,anatomy,token,not usable,2,0,paper_template,primary
+pleura,anatomy,scan,untested,0,0,paper_template,primary
+pleura,anatomy,token,not usable,2,0,paper_template,primary
+medical_material,ct_rate,scan,usable,1,1,paper_template,specific
+medical_material,ct_rate,token,usable,1,1,paper_template,specific
+arterial_wall_calcification,ct_rate,scan,untested,0,0,paper_template,specific
+arterial_wall_calcification,ct_rate,token,untested,0,0,paper_template,specific
+cardiomegaly,ct_rate,scan,untested,0,0,paper_template,specific
+cardiomegaly,ct_rate,token,untested,0,0,paper_template,specific
+pericardial_effusion,ct_rate,scan,untested,0,0,paper_template,specific
+pericardial_effusion,ct_rate,token,untested,0,0,paper_template,specific
+coronary_artery_wall_calcification,ct_rate,scan,untested,0,0,paper_template,specific
+coronary_artery_wall_calcification,ct_rate,token,untested,0,0,paper_template,specific
+hiatal_hernia,ct_rate,scan,untested,0,0,paper_template,specific
+hiatal_hernia,ct_rate,token,untested,0,0,paper_template,specific
+lymphadenopathy,ct_rate,scan,untested,0,0,paper_template,specific
+lymphadenopathy,ct_rate,token,untested,0,0,paper_template,specific
+emphysema,ct_rate,scan,usable,2,2,paper_template,specific
+emphysema,ct_rate,token,not usable,2,0,paper_template,specific
+atelectasis,ct_rate,scan,untested,0,0,paper_template,specific
+atelectasis,ct_rate,token,untested,0,0,paper_template,specific
+lung_nodule,ct_rate,scan,not usable,2,0,paper_template,specific
+lung_nodule,ct_rate,token,not usable,4,0,paper_template,specific
+lung_opacity,ct_rate,scan,not usable,2,0,paper_template,specific
+lung_opacity,ct_rate,token,not usable,2,0,paper_template,specific
+pulmonary_fibrotic_sequela,ct_rate,scan,not usable,2,0,paper_template,specific
+pulmonary_fibrotic_sequela,ct_rate,token,not usable,2,0,paper_template,specific
+pleural_effusion,ct_rate,scan,untested,0,0,paper_template,specific
+pleural_effusion,ct_rate,token,untested,0,0,paper_template,specific
+mosaic_attenuation_pattern,ct_rate,scan,untested,0,0,paper_template,specific
+mosaic_attenuation_pattern,ct_rate,token,untested,0,0,paper_template,specific
+peribronchial_thickening,ct_rate,scan,untested,0,0,paper_template,specific
+peribronchial_thickening,ct_rate,token,untested,0,0,paper_template,specific
+consolidation,ct_rate,scan,not usable,2,0,paper_template,specific
+consolidation,ct_rate,token,not usable,2,0,paper_template,specific
+bronchiectasis,ct_rate,scan,untested,0,0,paper_template,specific
+bronchiectasis,ct_rate,token,untested,0,0,paper_template,specific
+interlobular_septal_thickening,ct_rate,scan,not usable,2,0,paper_template,specific
+interlobular_septal_thickening,ct_rate,token,not usable,2,0,paper_template,specific
+large_nodule,nodule,scan,not usable,2,0,paper_template,specific
+large_nodule,nodule,token,not usable,4,0,paper_template,specific
+multiple_nodules,nodule,scan,not usable,1,0,paper_template,specific
+multiple_nodules,nodule,token,not usable,2,0,paper_template,specific
+solid_nodule,nodule,scan,not usable,2,0,paper_template,specific
+solid_nodule,nodule,token,not usable,4,0,paper_template,specific
+part_solid_nodule,nodule,scan,usable,1,1,paper_template,specific
+part_solid_nodule,nodule,token,not usable,3,0,paper_template,specific
+ground_glass_nodule,nodule,scan,not usable,2,0,paper_template,specific
+ground_glass_nodule,nodule,token,not usable,4,0,paper_template,specific
+calcified_nodule,nodule,scan,not usable,2,0,paper_template,specific
+calcified_nodule,nodule,token,not usable,4,0,paper_template,specific
+spiculated_nodule,nodule,scan,partial,2,1,paper_template,specific
+spiculated_nodule,nodule,token,not usable,4,0,paper_template,specific
+lobulated_nodule,nodule,scan,not usable,1,0,paper_template,specific
+lobulated_nodule,nodule,token,not usable,3,0,paper_template,specific
+pleural_nodule,nodule,scan,not usable,2,0,paper_template,specific
+pleural_nodule,nodule,token,not usable,4,0,paper_template,specific
+well_circumscribed_nodule,nodule,scan,not usable,1,0,paper_template,specific
+well_circumscribed_nodule,nodule,token,not usable,3,0,paper_template,specific
+malignant_nodule,nodule,scan,partial,2,1,paper_template,specific
+malignant_nodule,nodule,token,not usable,4,0,paper_template,specific
+upper_lobe,anatomy,scan,untested,0,0,paper_template,specific
+upper_lobe,anatomy,token,not usable,2,0,paper_template,specific
+lower_lobe,anatomy,scan,untested,0,0,paper_template,specific
+lower_lobe,anatomy,token,not usable,2,0,paper_template,specific
+lung_apex,anatomy,scan,untested,0,0,paper_template,specific
+lung_apex,anatomy,token,not usable,2,0,paper_template,specific
+lung_base,anatomy,scan,untested,0,0,paper_template,specific
+lung_base,anatomy,token,not usable,2,0,paper_template,specific
+mediastinum,anatomy,scan,untested,0,0,paper_template,specific
+mediastinum,anatomy,token,not usable,2,0,paper_template,specific
+chest_wall,anatomy,scan,untested,0,0,paper_template,specific
+chest_wall,anatomy,token,not usable,2,0,paper_template,specific
+pleura,anatomy,scan,untested,0,0,paper_template,specific
+pleura,anatomy,token,not usable,2,0,paper_template,specific
+medical_material,ct_rate,scan,not usable,1,0,absent_only,primary
+medical_material,ct_rate,token,not usable,1,0,absent_only,primary
+arterial_wall_calcification,ct_rate,scan,untested,0,0,absent_only,primary
+arterial_wall_calcification,ct_rate,token,untested,0,0,absent_only,primary
+cardiomegaly,ct_rate,scan,untested,0,0,absent_only,primary
+cardiomegaly,ct_rate,token,untested,0,0,absent_only,primary
+pericardial_effusion,ct_rate,scan,untested,0,0,absent_only,primary
+pericardial_effusion,ct_rate,token,untested,0,0,absent_only,primary
+coronary_artery_wall_calcification,ct_rate,scan,untested,0,0,absent_only,primary
+coronary_artery_wall_calcification,ct_rate,token,untested,0,0,absent_only,primary
+hiatal_hernia,ct_rate,scan,untested,0,0,absent_only,primary
+hiatal_hernia,ct_rate,token,untested,0,0,absent_only,primary
+lymphadenopathy,ct_rate,scan,untested,0,0,absent_only,primary
+lymphadenopathy,ct_rate,token,untested,0,0,absent_only,primary
+emphysema,ct_rate,scan,not usable,2,0,absent_only,primary
+emphysema,ct_rate,token,partial,2,1,absent_only,primary
+atelectasis,ct_rate,scan,untested,0,0,absent_only,primary
+atelectasis,ct_rate,token,untested,0,0,absent_only,primary
+lung_nodule,ct_rate,scan,not usable,2,0,absent_only,primary
+lung_nodule,ct_rate,token,not usable,4,0,absent_only,primary
+lung_opacity,ct_rate,scan,not usable,2,0,absent_only,primary
+lung_opacity,ct_rate,token,not usable,2,0,absent_only,primary
+pulmonary_fibrotic_sequela,ct_rate,scan,not usable,2,0,absent_only,primary
+pulmonary_fibrotic_sequela,ct_rate,token,not usable,2,0,absent_only,primary
+pleural_effusion,ct_rate,scan,untested,0,0,absent_only,primary
+pleural_effusion,ct_rate,token,untested,0,0,absent_only,primary
+mosaic_attenuation_pattern,ct_rate,scan,untested,0,0,absent_only,primary
+mosaic_attenuation_pattern,ct_rate,token,untested,0,0,absent_only,primary
+peribronchial_thickening,ct_rate,scan,untested,0,0,absent_only,primary
+peribronchial_thickening,ct_rate,token,untested,0,0,absent_only,primary
+consolidation,ct_rate,scan,not usable,2,0,absent_only,primary
+consolidation,ct_rate,token,not usable,2,0,absent_only,primary
+bronchiectasis,ct_rate,scan,untested,0,0,absent_only,primary
+bronchiectasis,ct_rate,token,untested,0,0,absent_only,primary
+interlobular_septal_thickening,ct_rate,scan,not usable,2,0,absent_only,primary
+interlobular_septal_thickening,ct_rate,token,not usable,2,0,absent_only,primary
+large_nodule,nodule,scan,not usable,2,0,absent_only,primary
+large_nodule,nodule,token,not usable,4,0,absent_only,primary
+multiple_nodules,nodule,scan,not usable,1,0,absent_only,primary
+multiple_nodules,nodule,token,not usable,2,0,absent_only,primary
+solid_nodule,nodule,scan,not usable,2,0,absent_only,primary
+solid_nodule,nodule,token,not usable,4,0,absent_only,primary
+part_solid_nodule,nodule,scan,not usable,1,0,absent_only,primary
+part_solid_nodule,nodule,token,not usable,3,0,absent_only,primary
+ground_glass_nodule,nodule,scan,not usable,2,0,absent_only,primary
+ground_glass_nodule,nodule,token,not usable,4,0,absent_only,primary
+calcified_nodule,nodule,scan,not usable,2,0,absent_only,primary
+calcified_nodule,nodule,token,not usable,4,0,absent_only,primary
+spiculated_nodule,nodule,scan,not usable,2,0,absent_only,primary
+spiculated_nodule,nodule,token,not usable,4,0,absent_only,primary
+lobulated_nodule,nodule,scan,not usable,1,0,absent_only,primary
+lobulated_nodule,nodule,token,not usable,3,0,absent_only,primary
+pleural_nodule,nodule,scan,not usable,2,0,absent_only,primary
+pleural_nodule,nodule,token,not usable,4,0,absent_only,primary
+well_circumscribed_nodule,nodule,scan,usable,1,1,absent_only,primary
+well_circumscribed_nodule,nodule,token,not usable,3,0,absent_only,primary
+malignant_nodule,nodule,scan,not usable,2,0,absent_only,primary
+malignant_nodule,nodule,token,not usable,4,0,absent_only,primary
+upper_lobe,anatomy,scan,untested,0,0,absent_only,primary
+upper_lobe,anatomy,token,not usable,2,0,absent_only,primary
+lower_lobe,anatomy,scan,untested,0,0,absent_only,primary
+lower_lobe,anatomy,token,usable,2,2,absent_only,primary
+lung_apex,anatomy,scan,untested,0,0,absent_only,primary
+lung_apex,anatomy,token,not usable,2,0,absent_only,primary
+lung_base,anatomy,scan,untested,0,0,absent_only,primary
+lung_base,anatomy,token,usable,2,2,absent_only,primary
+mediastinum,anatomy,scan,untested,0,0,absent_only,primary
+mediastinum,anatomy,token,not usable,2,0,absent_only,primary
+chest_wall,anatomy,scan,untested,0,0,absent_only,primary
+chest_wall,anatomy,token,not usable,2,0,absent_only,primary
+pleura,anatomy,scan,untested,0,0,absent_only,primary
+pleura,anatomy,token,not usable,2,0,absent_only,primary
+medical_material,ct_rate,scan,not usable,1,0,absent_only,specific
+medical_material,ct_rate,token,not usable,1,0,absent_only,specific
+arterial_wall_calcification,ct_rate,scan,untested,0,0,absent_only,specific
+arterial_wall_calcification,ct_rate,token,untested,0,0,absent_only,specific
+cardiomegaly,ct_rate,scan,untested,0,0,absent_only,specific
+cardiomegaly,ct_rate,token,untested,0,0,absent_only,specific
+pericardial_effusion,ct_rate,scan,untested,0,0,absent_only,specific
+pericardial_effusion,ct_rate,token,untested,0,0,absent_only,specific
+coronary_artery_wall_calcification,ct_rate,scan,untested,0,0,absent_only,specific
+coronary_artery_wall_calcification,ct_rate,token,untested,0,0,absent_only,specific
+hiatal_hernia,ct_rate,scan,untested,0,0,absent_only,specific
+hiatal_hernia,ct_rate,token,untested,0,0,absent_only,specific
+lymphadenopathy,ct_rate,scan,untested,0,0,absent_only,specific
+lymphadenopathy,ct_rate,token,untested,0,0,absent_only,specific
+emphysema,ct_rate,scan,not usable,2,0,absent_only,specific
+emphysema,ct_rate,token,not usable,2,0,absent_only,specific
+atelectasis,ct_rate,scan,untested,0,0,absent_only,specific
+atelectasis,ct_rate,token,untested,0,0,absent_only,specific
+lung_nodule,ct_rate,scan,not usable,2,0,absent_only,specific
+lung_nodule,ct_rate,token,partial,4,1,absent_only,specific
+lung_opacity,ct_rate,scan,not usable,2,0,absent_only,specific
+lung_opacity,ct_rate,token,not usable,2,0,absent_only,specific
+pulmonary_fibrotic_sequela,ct_rate,scan,not usable,2,0,absent_only,specific
+pulmonary_fibrotic_sequela,ct_rate,token,not usable,2,0,absent_only,specific
+pleural_effusion,ct_rate,scan,untested,0,0,absent_only,specific
+pleural_effusion,ct_rate,token,untested,0,0,absent_only,specific
+mosaic_attenuation_pattern,ct_rate,scan,untested,0,0,absent_only,specific
+mosaic_attenuation_pattern,ct_rate,token,untested,0,0,absent_only,specific
+peribronchial_thickening,ct_rate,scan,untested,0,0,absent_only,specific
+peribronchial_thickening,ct_rate,token,untested,0,0,absent_only,specific
+consolidation,ct_rate,scan,not usable,2,0,absent_only,specific
+consolidation,ct_rate,token,not usable,2,0,absent_only,specific
+bronchiectasis,ct_rate,scan,untested,0,0,absent_only,specific
+bronchiectasis,ct_rate,token,untested,0,0,absent_only,specific
+interlobular_septal_thickening,ct_rate,scan,not usable,2,0,absent_only,specific
+interlobular_septal_thickening,ct_rate,token,not usable,2,0,absent_only,specific
+large_nodule,nodule,scan,not usable,2,0,absent_only,specific
+large_nodule,nodule,token,partial,4,1,absent_only,specific
+multiple_nodules,nodule,scan,not usable,1,0,absent_only,specific
+multiple_nodules,nodule,token,partial,2,1,absent_only,specific
+solid_nodule,nodule,scan,not usable,2,0,absent_only,specific
+solid_nodule,nodule,token,not usable,4,0,absent_only,specific
+part_solid_nodule,nodule,scan,not usable,1,0,absent_only,specific
+part_solid_nodule,nodule,token,not usable,3,0,absent_only,specific
+ground_glass_nodule,nodule,scan,not usable,2,0,absent_only,specific
+ground_glass_nodule,nodule,token,not usable,4,0,absent_only,specific
+calcified_nodule,nodule,scan,not usable,2,0,absent_only,specific
+calcified_nodule,nodule,token,not usable,4,0,absent_only,specific
+spiculated_nodule,nodule,scan,not usable,2,0,absent_only,specific
+spiculated_nodule,nodule,token,not usable,4,0,absent_only,specific
+lobulated_nodule,nodule,scan,not usable,1,0,absent_only,specific
+lobulated_nodule,nodule,token,not usable,3,0,absent_only,specific
+pleural_nodule,nodule,scan,not usable,2,0,absent_only,specific
+pleural_nodule,nodule,token,not usable,4,0,absent_only,specific
+well_circumscribed_nodule,nodule,scan,not usable,1,0,absent_only,specific
+well_circumscribed_nodule,nodule,token,not usable,3,0,absent_only,specific
+malignant_nodule,nodule,scan,not usable,2,0,absent_only,specific
+malignant_nodule,nodule,token,partial,4,1,absent_only,specific
+upper_lobe,anatomy,scan,untested,0,0,absent_only,specific
+upper_lobe,anatomy,token,not usable,2,0,absent_only,specific
+lower_lobe,anatomy,scan,untested,0,0,absent_only,specific
+lower_lobe,anatomy,token,not usable,2,0,absent_only,specific
+lung_apex,anatomy,scan,untested,0,0,absent_only,specific
+lung_apex,anatomy,token,not usable,2,0,absent_only,specific
+lung_base,anatomy,scan,untested,0,0,absent_only,specific
+lung_base,anatomy,token,not usable,2,0,absent_only,specific
+mediastinum,anatomy,scan,untested,0,0,absent_only,specific
+mediastinum,anatomy,token,usable,2,2,absent_only,specific
+chest_wall,anatomy,scan,untested,0,0,absent_only,specific
+chest_wall,anatomy,token,not usable,2,0,absent_only,specific
+pleura,anatomy,scan,untested,0,0,absent_only,specific
+pleura,anatomy,token,not usable,2,0,absent_only,specific

@@ -30,6 +30,7 @@
 !/configs/flexict_sae.json
 !/configs/flexict_text.json
 !/configs/flexict_modality_gap.json
+!/configs/flexict_text_scoring.json
 !/configs/sae_label_location.json
 !/configs/sae_nodule_only.json
 !/configs/sae_label_location_nodule_only.json
@@ -89,6 +90,7 @@
 !/scripts/pipeline/compare_flexict_luna25.py
 !/scripts/pipeline/export_flexict_sae.py
 !/scripts/pipeline/export_flexict_text.py
+!/scripts/pipeline/export_flexict_text_scoring.py
 !/scripts/pipeline/compare_automsc.py
 !/scripts/pipeline/summarize_sae_interpretation.py
 !/scripts/sae_validation/
@@ -173,6 +175,7 @@
 !/src/sclvmi/flexict_text.py
 !/src/sclvmi/flexict_modality_gap.py
 !/src/sclvmi/flexict_modality_gap_figures.py
+!/src/sclvmi/flexict_text_scoring.py
 !/src/sclvmi/sae_label_location.py
 !/src/sclvmi/sae_nodule_only.py
 !/src/sclvmi/sae_added_value.py
@@ -415,6 +418,14 @@
 !/results/20261112_flexict_modality_gap/*.csv
 !/results/20261112_flexict_modality_gap/*.png
 !/results/20261112_flexict_modality_gap/*.svg
+!/results/20261112_flexict_text_scoring/
+/results/20261112_flexict_text_scoring/*
+!/results/20261112_flexict_text_scoring/README.md
+!/results/20261112_flexict_text_scoring/summary.json
+!/results/20261112_flexict_text_scoring/provenance.json
+!/results/20261112_flexict_text_scoring/*.csv
+!/results/20261112_flexict_text_scoring/*.png
+!/results/20261112_flexict_text_scoring/*.svg
 !/results/20261029_sae_label_location/
 /results/20261029_sae_label_location/*
 !/results/20261029_sae_label_location/README.md
