@@ -1,0 +1,393 @@
+{
+  "run": "20261120_flexict_sentence_naming",
+  "calibrated_sentence_units": {
+    "field": 6,
+    "scan": 15
+  },
+  "written_sentence_units": 142,
+  "w20": {
+    "feature": {
+      "units": 1102,
+      "named": 44,
+      "names": {
+        "medical_material": 22,
+        "emphysema": 10,
+        "nodule_large": 6,
+        "part_solid_nodule": 4,
+        "nodule_upper": 1,
+        "malignant_nodule": 1
+      }
+    },
+    "family": {
+      "units": 2187,
+      "named": 98,
+      "names": {
+        "medical_material": 38,
+        "nodule_large": 23,
+        "emphysema": 23,
+        "part_solid_nodule": 5,
+        "nodule_upper": 5,
+        "malignant_nodule": 4
+      }
+    },
+    "random_feature": {
+      "units": 3219,
+      "named": 0,
+      "names": {}
+    },
+    "random_family": {
+      "units": 130,
+      "named": 31,
+      "names": {
+        "nodule_large": 25,
+        "nodule_upper": 6
+      }
+    }
+  },
+  "f40": {
+    "f40_naming_field": {
+      "family": {
+        "units": 15,
+        "named": 4,
+        "named_classifier_top30": 4,
+        "names": {
+          "part_solid_nodule": 2,
+          "malignant_nodule": 1,
+          "ground_glass_nodule": 1
+        }
+      },
+      "feature": {
+        "units": 639,
+        "named": 12,
+        "named_classifier_top30": 6,
+        "names": {
+          "malignant_nodule": 6,
+          "lobulated_nodule": 3,
+          "ground_glass_nodule": 2,
+          "part_solid_nodule": 1
+        }
+      }
+    }
+  },
+  "credible": [
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 25,
+      "name": "nodule_large"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 360,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 436,
+      "name": "nodule_large"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 686,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 1095,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 1217,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 1531,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 1753,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 1789,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 2172,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 2207,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 2244,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 2305,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 2349,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 2453,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 2462,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 2504,
+      "name": "nodule_large"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 2569,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 2663,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 2827,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 3031,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 3044,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 3075,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "feature",
+      "unit_id": 3407,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 25,
+      "name": "nodule_large"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 384,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 436,
+      "name": "nodule_large"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 1095,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 1137,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 1217,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 1531,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 1680,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 1789,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2172,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2305,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2335,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2349,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2399,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2453,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2462,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2504,
+      "name": "nodule_large"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2646,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2663,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2728,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2776,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2827,
+      "name": "emphysema"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 2909,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 3008,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 3031,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 3044,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 3252,
+      "name": "medical_material"
+    },
+    {
+      "site": "w20",
+      "kind": "family",
+      "unit_id": 3407,
+      "name": "medical_material"
+    },
+    {
+      "site": "f40",
+      "kind": "family",
+      "unit_id": 2011,
+      "name": "part_solid_nodule"
+    }
+  ],
+  "test_used": false
+}

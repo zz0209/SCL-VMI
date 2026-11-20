@@ -1,0 +1,9 @@
+site,kind,concept,validated_units,named_and_validated
+f40,family,ground_glass_nodule,1,0
+f40,family,part_solid_nodule,1,1
+w20,family,emphysema,28,9
+w20,family,medical_material,33,16
+w20,family,nodule_large,8,3
+w20,feature,emphysema,30,10
+w20,feature,medical_material,27,11
+w20,feature,nodule_large,5,3

@@ -1,0 +1,214 @@
+{
+  "run_id": "20261120_flexict_sentence_naming",
+  "question": "can the FlexiCT-3D-VLM text encoder name SAE features of the three FlexiCT production dictionaries once three mismatches found by runs 20261023_flexict_text, 20261112_flexict_text_scoring and 20261112_flexict_modality_gap are addressed: (1) vocabulary: report-style finding sentences in the two text forms the encoder was trained on, each calibrated on its own before use; (2) level: names given where the text encoder works, by scan-level association for whole-window w20_b16 features and their cross-seed families, and by intervention at block 8 propagated through blocks 9-16 into the image embedding for the 40 mm-field classifier features of f40_b08; (3) data source: every comparison within one source (LUNA25, or LIDC-IDRI on its own) with acquisition covariates; and do the text names hold up against measured properties beyond irrelevant sentences, random-weight-encoder dictionaries and a patient shuffle",
+  "written_before_results": "2026-11-20 02:40 EST; no embedding of any sentence of this vocabulary, no sentence score, no field embedding, no block-8 intervention, no random-weight whole-window activation and no test statistic of this run had been computed when the vocabulary, tests, covariates, units, rules, forms, gates and controls were written",
+  "inherits": {
+    "text_run": "20261023_flexict_text (configs/flexict_text.json): member patients and splits, official w20 windows, stored official image embeddings (CLS, mean patch, embedding), stored per-window feature sums of the eight w20_b16 production dictionaries for LUNA25 and LIDC, window geometry (lung, body, metal, noise, token centres, height, nodule distances), proxies, the Spearman / partial-Spearman statistic, 2,000-draw patient bootstrap, minimum 30 patients, the pass logic (sign, 95% interval excluding zero, above the control bar, both splits), the exact feature-ablation of the embedding, field tokens and classifier contributions",
+    "sae_campaign": "20261021_flexict_sae: production groups, stability arrays (best_cosine, matched, matched_correlation, reappearance, development_live), random-weight groups and the random encoder rule (FlexiCT backbone with the official arguments, init_weights() under torch.manual_seed(20261014))",
+    "radiomics_run": "20261017_sae_radiomics",
+    "lidc_run": "20261019_sae_lidc"
+  },
+  "members": {
+    "luna25": "the 1,686 profile members of run 20261023_flexict_text (one nodule per patient; 1,264 train, 422 development); the test partition is unused",
+    "lidc": "the 582 members of run 20261019_sae_lidc, discovery and confirmation halves (291 each)"
+  },
+  "text": {
+    "training_forms": "FlexiCT stage 3 (arXiv 2605.21906v2 Section 4.4, S0.11-S0.13; downstream/vlm/dataset.py): each CT-RATE volume is paired with one of (a) the findings part of its report rewritten into eight sections (image quality, lungs and airways, pleura, mediastinum and hila, cardiovascular structures, bones and soft tissues, tubes and devices, upper abdomen), section numbers removed and lower-cased ('lungs and airways: ...'); (b) the concatenated short positive finding captions ('Septal thickenings.'); (c) the concatenated short negative captions ('No pulmonary abnormalities detected.'); the opposite sentence loss trains cos(image, caption) - cos(image, rule-negated caption), example 'Pleural effusion.' -> 'No pleural effusion.'; Merlin and INSPECT reports are used unmodified",
+    "forms": {
+      "caption": {"present": "{sentence}", "absent": "No {sentence with its first letter lower-cased}", "source": "short finding caption and its opposite-sentence-loss negation"},
+      "findings": {"present": "{header}: {sentence lower-cased}", "absent": "{header}: no {sentence lower-cased}", "source": "lower-cased findings section with its section header, as returned by CT3D_CLIP.clean_findings and .lower()"}
+    },
+    "sentence_rule": "every tested sentence is a noun-phrase finding without a leading article, ending with a full stop, so that the negation rule gives a grammatical opposite; each sentence is rendered in both forms, and each (sentence, form) pair is one sentence unit",
+    "score": "cos(image embedding, present) - cos(image embedding, absent) for one sentence unit; for an L2-normalised image embedding e this is <e, normalised(present) - normalised(absent)>",
+    "encoding": "Flexi_CT_VLM.encode_text of the local ct_3d_vlm.pth (the call of runs 20261023 and 20261112): Qwen3-Embedding-0.6B tokenizer, left padding, last-token pooling, checkpoint text projection, L2 normalisation, no instruction prefix, float32; the audit repeats the 20261112 token-id comparison with the released evaluation call (max_length 768) for every prompt and requires identical token ids",
+    "ct_rate_boundary": "CT-RATE report text is gated behind its own terms on Hugging Face and is not downloaded by this run; the sentences below are written in the documented training forms"
+  },
+  "vocabulary": {
+    "lungs and airways": {
+      "nodule_present": ["Nodule in the lung.", "Pulmonary nodule.", "Nodular lesion in the lung parenchyma."],
+      "nodule_small": ["Nodule measuring 3 mm in diameter.", "Nodule measuring 5 mm in diameter.", "Millimetric nodule in the lung."],
+      "nodule_large": ["Nodule measuring 20 mm in diameter.", "Mass measuring 40 mm in the lung.", "Mass lesion in the lung."],
+      "solid_nodule": ["Solid nodule in the lung.", "Solid pulmonary nodule.", "Nodule with soft tissue density."],
+      "ground_glass_nodule": ["Ground-glass nodule in the lung.", "Nodule with ground-glass density.", "Pure ground-glass opacity."],
+      "part_solid_nodule": ["Part-solid nodule in the lung.", "Subsolid nodule with a solid component.", "Nodule with ground-glass and solid components."],
+      "calcified_nodule": ["Calcified nodule in the lung.", "Calcified granuloma.", "Nodule with dense calcification."],
+      "spiculated_nodule": ["Spiculated nodule in the lung.", "Nodule with spiculated contours.", "Mass with irregular spiculated margins."],
+      "lobulated_nodule": ["Lobulated nodule in the lung.", "Nodule with lobulated contours.", "Lobulated mass in the lung."],
+      "smooth_nodule": ["Nodule with smooth contours.", "Well-circumscribed nodule in the lung.", "Nodule with regular margins."],
+      "pleural_nodule": ["Subpleural nodule.", "Pleural-based nodule.", "Nodule adjacent to the pleura."],
+      "fissural_nodule": ["Perifissural nodule.", "Nodule adjacent to the fissure.", "Nodule along the major fissure."],
+      "nodule_right": ["Nodule in the right lung.", "Right lung nodule.", "Nodule in the right hemithorax."],
+      "nodule_left": ["Nodule in the left lung.", "Left lung nodule.", "Nodule in the left hemithorax."],
+      "nodule_upper": ["Nodule in the upper lobe.", "Upper lobe nodule.", "Nodule in the apical segment."],
+      "nodule_lower": ["Nodule in the lower lobe.", "Lower lobe nodule.", "Nodule in the basal segment."],
+      "multiple_nodules": ["Multiple nodules in both lungs.", "Bilateral pulmonary nodules.", "Several nodules in the lungs."],
+      "malignant_nodule": ["Mass lesion suspicious for malignancy.", "Findings consistent with lung cancer.", "Primary lung malignancy."],
+      "emphysema": ["Emphysematous changes in both lungs.", "Centrilobular emphysema.", "Paraseptal emphysema."],
+      "hyperinflation": ["Hyperinflation of the lungs.", "Increased lung volumes.", "Hyperaerated lungs."],
+      "parenchymal_opacity": ["Ground-glass opacities in both lungs.", "Fibrotic changes in the lungs.", "Interlobular septal thickening.", "Consolidation in the lung."],
+      "atelectasis": ["Subsegmental atelectasis.", "Atelectatic changes in the lung.", "Linear atelectasis."]
+    },
+    "tubes and devices": {
+      "medical_material": ["Sternotomy wires.", "Surgical clips.", "Cardiac pacemaker.", "Metallic surgical material."]
+    },
+    "control": ["Fracture of the lateral malleolus.", "Bilateral cataract.", "Dental caries.", "Carpal tunnel syndrome.", "Plantar fasciitis.", "Otitis media.", "Lateral epicondylitis.", "Ingrown toenail."],
+    "control_rule": "conditions of body regions outside every chest CT window, one sentence each; in the caption form they are scored as written, in the findings form each is rendered once under every section header used by the tested sentences, so that a findings-form sentence is compared with the eight controls carrying its own header",
+    "fissural_note": "no measured property of fissure contact exists for these members; the fissural sentences are encoded and reported but have no test and cannot be calibrated or used for naming"
+  },
+  "covariates": {
+    "rule": "every statistic is a partial Spearman correlation: the ranks of the score (or unit activation) and of the proxy are each residualised by least squares (with intercept) on the ranks of the test's adjustment variable and of the acquisition covariates of the dataset, and the residuals are correlated (Pearson); ranks are recomputed inside every bootstrap draw",
+    "luna25": {
+      "noise_hu": "window image noise of the official window (configs/flexict_text.json geometry.noise), from run 20261023_flexict_text geometry",
+      "slice_spacing_mm": "z spacing of the native .mha scan header",
+      "pixel_spacing_mm": "in-plane x spacing of the native .mha scan header (reconstruction field of view)"
+    },
+    "lidc": {
+      "noise_hu": "window image noise of the official window, run 20261023_flexict_text LIDC geometry",
+      "slice_spacing_mm": "members.csv slice_spacing_mm",
+      "pixel_spacing_mm": "members.csv pixel_spacing_mm"
+    },
+    "missing_metadata": "the LUNA25 release carries no scanner, reconstruction kernel or dose fields (PatientID, SeriesInstanceUID, StudyDate, coordinates, label, age and sex only; the .mha headers have no DICOM tags); NLST acquisition tables are distributed through a separate controlled-access application and are not used; spacing and measured noise stand for the acquisition differences inside the source"
+  },
+  "proxies": {
+    "inherited": "log_max_volume, nodule_count, log_volume, mean_hu, p90_hu, lung_boundary_contact, sphericity, malignant, lidc_malignancy, lidc_calcification, lidc_spiculation, lidc_lobulation, lidc_margin, lidc_texture, lidc_part_solid, pd15, haa, log_metal as defined in configs/flexict_text.json",
+    "lung_litres": "lung volume of the official window (run 20261023_flexict_text geometry)",
+    "nodule_right": "1 when the member nodule's centre token lies on the patient's right of the lung's left-right midpoint, else 0; the midpoint is the middle of the left-right extent of tokens with lung fraction >= 0.5; RAS token centres (x increases toward the patient's right after the LPS-to-RAS flip of the geometry); smoke check: across LUNA25 windows the right side holds more lung tokens than the left on average",
+    "nodule_height": "height (0 lowest, 1 highest lung voxel) of the member nodule's centre token (geometry tokens/height)",
+    "single_nodule": "location tests use only scans with one annotated nodule (LUNA25: nodule_count 1; LIDC: one consensus nodule of the scan in nodules.csv) and a centre token inside the window"
+  },
+  "tests": {
+    "scan": [
+      {"concepts": ["nodule_present", "nodule_large"], "proxy": "log_max_volume", "sign": 1, "adjust": null, "datasets": ["luna25", "lidc"]},
+      {"concepts": ["nodule_small"], "proxy": "log_max_volume", "sign": -1, "adjust": null, "datasets": ["luna25", "lidc"]},
+      {"concepts": ["solid_nodule"], "proxy": "mean_hu", "sign": 1, "adjust": "log_volume", "datasets": ["luna25"]},
+      {"concepts": ["ground_glass_nodule"], "proxy": "mean_hu", "sign": -1, "adjust": "log_volume", "datasets": ["luna25"]},
+      {"concepts": ["solid_nodule"], "proxy": "lidc_texture", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+      {"concepts": ["ground_glass_nodule"], "proxy": "lidc_texture", "sign": -1, "adjust": "log_volume", "datasets": ["lidc"]},
+      {"concepts": ["part_solid_nodule"], "proxy": "lidc_part_solid", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+      {"concepts": ["calcified_nodule"], "proxy": "p90_hu", "sign": 1, "adjust": "log_volume", "datasets": ["luna25"]},
+      {"concepts": ["calcified_nodule"], "proxy": "lidc_calcification", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+      {"concepts": ["spiculated_nodule"], "proxy": "sphericity", "sign": -1, "adjust": "log_volume", "datasets": ["luna25"]},
+      {"concepts": ["spiculated_nodule"], "proxy": "lidc_spiculation", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+      {"concepts": ["lobulated_nodule"], "proxy": "lidc_lobulation", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+      {"concepts": ["smooth_nodule"], "proxy": "lidc_margin", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+      {"concepts": ["pleural_nodule"], "proxy": "lung_boundary_contact", "sign": 1, "adjust": "log_volume", "datasets": ["luna25", "lidc"]},
+      {"concepts": ["nodule_right"], "proxy": "nodule_right", "sign": 1, "adjust": null, "datasets": ["luna25", "lidc"], "members": "single_nodule"},
+      {"concepts": ["nodule_left"], "proxy": "nodule_right", "sign": -1, "adjust": null, "datasets": ["luna25", "lidc"], "members": "single_nodule"},
+      {"concepts": ["nodule_upper"], "proxy": "nodule_height", "sign": 1, "adjust": null, "datasets": ["luna25", "lidc"], "members": "single_nodule"},
+      {"concepts": ["nodule_lower"], "proxy": "nodule_height", "sign": -1, "adjust": null, "datasets": ["luna25", "lidc"], "members": "single_nodule"},
+      {"concepts": ["multiple_nodules"], "proxy": "nodule_count", "sign": 1, "adjust": "log_max_volume", "datasets": ["luna25"]},
+      {"concepts": ["malignant_nodule"], "proxy": "malignant", "sign": 1, "adjust": "log_volume", "datasets": ["luna25"]},
+      {"concepts": ["malignant_nodule"], "proxy": "lidc_malignancy", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+      {"concepts": ["emphysema"], "proxy": "pd15", "sign": -1, "adjust": null, "datasets": ["luna25", "lidc"]},
+      {"concepts": ["hyperinflation"], "proxy": "lung_litres", "sign": 1, "adjust": null, "datasets": ["luna25", "lidc"]},
+      {"concepts": ["parenchymal_opacity", "atelectasis"], "proxy": "haa", "sign": 1, "adjust": null, "datasets": ["luna25", "lidc"]},
+      {"concepts": ["medical_material"], "proxy": "log_metal", "sign": 1, "adjust": null, "datasets": ["luna25"], "lidc_excluded": "as in configs/flexict_text.json: LIDC includes contrast-enhanced studies above 2500 HU"}
+    ],
+    "field": {
+      "rule": "the scan tests restricted to properties of the member nodule, with log_max_volume replaced by the member's log_volume; location, nodule count, lung parenchyma and metal tests are not defined for a 40 mm field",
+      "entries": [
+        {"concepts": ["nodule_present", "nodule_large"], "proxy": "log_volume", "sign": 1, "adjust": null, "datasets": ["luna25", "lidc"]},
+        {"concepts": ["nodule_small"], "proxy": "log_volume", "sign": -1, "adjust": null, "datasets": ["luna25", "lidc"]},
+        {"concepts": ["solid_nodule"], "proxy": "mean_hu", "sign": 1, "adjust": "log_volume", "datasets": ["luna25"]},
+        {"concepts": ["ground_glass_nodule"], "proxy": "mean_hu", "sign": -1, "adjust": "log_volume", "datasets": ["luna25"]},
+        {"concepts": ["solid_nodule"], "proxy": "lidc_texture", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+        {"concepts": ["ground_glass_nodule"], "proxy": "lidc_texture", "sign": -1, "adjust": "log_volume", "datasets": ["lidc"]},
+        {"concepts": ["part_solid_nodule"], "proxy": "lidc_part_solid", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+        {"concepts": ["calcified_nodule"], "proxy": "p90_hu", "sign": 1, "adjust": "log_volume", "datasets": ["luna25"]},
+        {"concepts": ["calcified_nodule"], "proxy": "lidc_calcification", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+        {"concepts": ["spiculated_nodule"], "proxy": "sphericity", "sign": -1, "adjust": "log_volume", "datasets": ["luna25"]},
+        {"concepts": ["spiculated_nodule"], "proxy": "lidc_spiculation", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+        {"concepts": ["lobulated_nodule"], "proxy": "lidc_lobulation", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+        {"concepts": ["smooth_nodule"], "proxy": "lidc_margin", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]},
+        {"concepts": ["pleural_nodule"], "proxy": "lung_boundary_contact", "sign": 1, "adjust": "log_volume", "datasets": ["luna25", "lidc"]},
+        {"concepts": ["malignant_nodule"], "proxy": "malignant", "sign": 1, "adjust": "log_volume", "datasets": ["luna25"]},
+        {"concepts": ["malignant_nodule"], "proxy": "lidc_malignancy", "sign": 1, "adjust": "log_volume", "datasets": ["lidc"]}
+      ]
+    }
+  },
+  "calibration": {
+    "splits": {"luna25": ["train", "development"], "lidc": ["discovery", "confirmation"]},
+    "control_bar": "the largest absolute statistic among the eight control sentences of the same form (and, in the findings form, the same section header) on the same test and split",
+    "pass_rule": "a test passes on a split when its statistic has the stated sign, its 95% patient-bootstrap interval excludes zero and its absolute value exceeds the control bar; a test passes when it passes on both splits of its dataset",
+    "calibrated_sentence": "a sentence unit is calibrated at a level (scan, or field) when it has at least one test there and every one of its tests there passes; only calibrated sentence units are used for naming at that level",
+    "bootstrap": 2000,
+    "minimum_patients": 30,
+    "reported_beside": "the specific variant of configs/flexict_text.json (each score minus the mean of its form's control scores) is computed and reported; it does not enter naming"
+  },
+  "w20_naming": {
+    "site": "flexict_vlm:w20_b16, production group trained_flexict_vlm_w20_b16_e4_k64, reference seed 2025",
+    "level": "scan: the official embedding of the member's official window; every unit is described by its summed activation over the window's 8,000 tokens (per-window feature sums stored by run 20261023_flexict_text)",
+    "units": {
+      "feature": "every stable reference-seed feature (development_live and reappearance >= 6 of 7, stability/<group>/features.npz)",
+      "family": "for every reference-seed feature f live on train windows: in each other seed s the members are the decoder best match of f (best_cosine[0, s, f] >= 0.5 and matched_correlation[0, s, f] >= 0.5) together with every feature g of seed s whose own best match in seed 0 is f under the same two thresholds; f itself is the seed-0 member; a family is a unit when it has members in at least 6 of the 7 other seeds; its activation in a window is the mean over the eight seeds of the summed member window sums of that seed, each standardised by its mean and standard deviation over LUNA25 train member windows (seeds without members are left out of the mean)"
+    },
+    "association": "partial Spearman (covariates rule) over LUNA25 member patients of one split between the unit activation and the sentence-unit score recomputed with the unit removed from every token (exact embedding after ablation, normalisation included; for a family the seed-0 members are removed), adjusted for the adjustment variables of the sentence's calibration tests mapped to LUNA25 (log_volume, log_max_volume) and for the LUNA25 acquisition covariates",
+    "bars": {
+      "control": "the largest absolute association of the unit with the eight control sentences of the sentence's form and header (control scores ablated in the same way)",
+      "random_weight": "the 99th percentile of the absolute association with the same sentence over the units of the random-weight w20_b16 dictionaries built the same way (features: live features of random seed 2025; families: from the eight random-weight seeds and their stability arrays) on random-weight-encoder tokens of the same windows; the random-weight activations need no ablation since their decoders do not write into the trained embedding",
+      "shuffle": "the 95th percentile, over 1,000 permutations of the patients of the split, of the largest absolute association with the same sentence across all units of the same kind (features or families), computed on the covariate-residualised ranks"
+    },
+    "rule": "unit u is associated with sentence unit s when on train and on development its association is positive, exceeds all three bars, and its 95% bootstrap interval (2,000 patient draws; computed for units that pass the point conditions) excludes zero; for features, the matched feature (decoder cosine >= 0.7) in at least 6 of the 7 other seeds also passes the point conditions with its own seed's bars on both splits; the name is the concept of the associated calibrated sentence unit with the largest train association, and every associated sentence unit is listed",
+    "random_weight_false_names": "the random-weight units are taken through the same rule with the control and shuffle bars (their own random-weight bar is circular and is left out); the count is the false-name reference"
+  },
+  "f40_intervention": {
+    "site": "flexict_vlm:f40_b08, production group trained_flexict_vlm_f40_b08_e4_k64_ft_w1_uniform_192k, reference seed 2025; block 8 of the FlexiCT-3D-VLM image encoder, read by the 40 mm-field max classifier",
+    "forms": {
+      "field": "the member's 40 mm field (48^3 voxels at 0.833 mm, the dictionary's own input and the classifier's), forwarded through all 16 blocks; field embedding normalise(W [CLS, mean patch]) with the final norm and the image projection of the checkpoint",
+      "official": "the member's official w20 window (160^3 at 2.0 mm, the official embedding); the f40 dictionary is applied at block 8 to the tokens whose centre lies within 16 mm of the member nodule surface or whose block contains the nodule centre"
+    },
+    "intervention": "block-8 output x (pre-norm residual stream; the dictionary reads y = LayerNorm(x) of the patch tokens as in flexict_luna25.encode); a unit's decoded part at token t is c_t = a_u(t) scale W_dec[u]; removal sets y_t -> y_t - c_t and amplification y_t -> y_t + c_t, applied in the residual stream as x_t + sigma_t delta_t / gamma (sigma_t the token's LayerNorm standard deviation, gamma the norm weight); class and storage tokens unchanged; blocks 9-16, final norm and projection as in the official encoder; for a family, each seed's members are removed or amplified with that seed's dictionary in a separate pass and the effect is averaged over the seeds that have members",
+    "fidelity": "with no intervention the continued forward reproduces get_intermediate_layers block 16 and the stored official embedding within 1e-4; the realised change of LayerNorm(x) at block 8 is reported against the intended change",
+    "gates": {
+      "dictionary": "on 200 development members drawn with the run seed: FVU of the reference f40 dictionary on the form's intervened tokens divided by its FVU on the members' native field tokens is at most 1.5, and the mean number of active features per token is between 0.5 and 2 times the native value; the field form is the native input and passes by definition",
+      "text": "at least one sentence unit is calibrated on the form's embedding (field: the field tests above on field embeddings of all members; official: the scan calibration)",
+      "use": "interventions are run only in forms that pass both gates; a form failing a gate is reported with its numbers"
+    },
+    "units": {
+      "classifier": "the 30 reference-seed features with the largest mean absolute logit effect on the f40 classifier (run 20261023_flexict_text contributions/f40_b08_features.csv), stable or not",
+      "stable": "every stable reference-seed feature",
+      "family": "the families (w20_naming.units.family rule) of the 30 classifier features that have members in at least 6 of the 7 other seeds"
+    },
+    "records": "field form: every LUNA25 member record in which the unit is active (any field token with positive activation); official form: the classifier units only, at most 300 active members per split drawn with the run seed",
+    "effect": "per record (score(amplified) - score(removed)) / 2 for each sentence unit; the unit's effect on a split is the mean over its active records divided by the standard deviation of that sentence score over train members in the same form",
+    "controls": {
+      "control_sentences": "the largest absolute effect of the same unit on the eight control sentences of the sentence's form and header",
+      "random_weight": "200 control interventions (field form; 30 in the official form): each takes the per-token activation pattern of a stable unit drawn with the run seed and the decoder direction of a live feature of the random-weight f40 dictionary (seed 2025) drawn with the run seed, rescaled to the drawn unit's decoder norm; the bar is the 99th percentile of the absolute effect over these interventions for the same sentence and split"
+    },
+    "rule": "unit u is named after calibrated sentence unit s of the form when on train and development its effect is positive, exceeds both bars and its 95% bootstrap interval over records (2,000 draws) excludes zero; the name is the concept of the passing sentence unit with the largest train effect",
+    "association_reported": "field-form association of the unit's field activation (maximum over the 216 tokens, as the classifier reads) with field sentence scores, by the w20_naming association rule; reported, not used for the name"
+  },
+  "validation": {
+    "principle": "a text name is credible only when the unit itself follows the measured property behind the named concept: for every calibration test of the named sentence unit (same level), the unit activation takes the place of the sentence score and the test is rerun with the same proxy, adjustment and acquisition covariates on the same splits; LIDC tests give an independent source with radiologist ratings",
+    "activations": "w20 features and families: summed window activation on LUNA25 and LIDC official windows (LIDC per-window sums from run 20261023_flexict_text); f40 units: maximum field activation on LUNA25 member fields and on LIDC member fields cut from the run 20261019_sae_lidc crops with the LUNA25 field rule (frozen_features.physical_crop, 48^3 at 40/48 mm, LPS)",
+    "bars": {
+      "sign_interval": "expected sign and 95% patient-bootstrap interval excluding zero on both splits",
+      "random_weight": "absolute statistic above the 99th percentile over the random-weight units of the same kind (w20: random-weight dictionary on random-weight-encoder window tokens; f40: random-weight f40 dictionary seed 2025 on random-weight-encoder field tokens)",
+      "shuffle": "above the 95th percentile, over 1,000 patient permutations, of the largest absolute statistic across all units of the same kind"
+    },
+    "credible": "named (w20_naming or f40_intervention rule) and every validation test passes",
+    "measured_only": "units that pass the validation tests of a calibrated concept without a text name are counted per concept, so that the share of measured structure the text recovers is visible"
+  },
+  "random_weight_inputs": {
+    "encoder": "random_backbone() of src/sclvmi/flexict_sae.py (initialisation seed 20261014); its tokens for the first stored windows must equal the campaign's stored random-weight tokens (random_uniform of cases/batch_000.h5) within 1e-4",
+    "w20": "final-block normed patch tokens of every LUNA25 and LIDC member official window; per-window sums of every feature of the eight random-weight w20 dictionaries",
+    "f40": "block-8 normed field tokens of every LUNA25 and LIDC member field; per-record maximum of every feature of the random-weight f40 dictionary seed 2025 and its decoder directions",
+    "dictionaries": "random-weight production dictionaries copied from the Mayo campaign directory with SHA-256 equal to the campaign manifest"
+  },
+  "success": {
+    "vocabulary_and_level": "more nodule concepts calibrated than in run 20261023 (there: large nodule, ground-glass, part-solid, lobulated at the scan level), in particular any of calcification, spiculation, pleural contact, margin or location, at the scan level or in the field form",
+    "names": "credible names among trained units exceed the random-weight false-name count; a credible name for any of the 30 classifier features of f40_b08 links the classifier to the text space",
+    "failure_meaning": "no credible name after these changes means that within one source and with calibrated report sentences, the text encoder does not resolve the information carried by single features or families; the measured-only counts then show what the features carry"
+  },
+  "implementation_details": {
+    "written": "2026-11-20 02:50 EST, after the smoke runs of the vocabulary, patient, scan-calibration, random-weight and field stages (which check code paths on 48 members and produce no result used here) and before any full-run statistic",
+    "shuffle_bar_scores": "the patient-shuffle bar of w20 naming uses each sentence unit's score without ablation (one feature moves a scan score by at most 0.08 SD, run 20261023)",
+    "cross_seed_bars": "the matched feature of seed position i (trained seeds 2025-2032 in order) uses its own control bar, the random-weight bar of the random-weight dictionary at the same seed position, and the shuffle bar over the stable features of seed i",
+    "family_standardisation": "family member sums are standardised with the LUNA25 train member mean and standard deviation of each seed; the same constants are used for LIDC windows in validation",
+    "random_reference_tolerance": "random-weight tokens must match the campaign's stored random-weight tokens within 1e-4 (smoke: 1.9e-6)"
+  },
+  "smoke": "32 LUNA25 member windows (16 train, 16 development) and 16 LIDC members: text audit, sentence scores from stored embeddings, covariates, location proxies and the right-side lung check, random-weight token reproduction, field embedding reproduction against Flexi_CT_VLM.encode_image of the field, zero-intervention fidelity in both forms, one removal and one amplification per form, the dictionary gate on the smoke records, and every statistic path on smoke-sized inputs (minimum patients lowered to 8 in smoke only); smoke outputs are written under smoke/ and never enter the results",
+  "compute": "local RTX 5070 Ti under the resource manager gpu-0 lease for text encoding, field embeddings, random-weight tokens and field-form interventions; Mayo workstation (after a connection and nvidia-smi check, without disturbing sae-consistency jobs) for official-form interventions when that form passes its gates",
+  "seed": 20261120,
+  "test_used": false
+}

@@ -1,0 +1,285 @@
+level,unit,concept,form,header,present,absent,tests,tests_passed,calibrated
+scan,nodule_present:0:caption,nodule_present,caption,lungs and airways,Nodule in the lung.,No nodule in the lung.,2,1.0,False
+scan,nodule_present:0:findings,nodule_present,findings,lungs and airways,lungs and airways: nodule in the lung.,lungs and airways: no nodule in the lung.,2,0.0,False
+scan,nodule_present:1:caption,nodule_present,caption,lungs and airways,Pulmonary nodule.,No pulmonary nodule.,2,1.0,False
+scan,nodule_present:1:findings,nodule_present,findings,lungs and airways,lungs and airways: pulmonary nodule.,lungs and airways: no pulmonary nodule.,2,0.0,False
+scan,nodule_present:2:caption,nodule_present,caption,lungs and airways,Nodular lesion in the lung parenchyma.,No nodular lesion in the lung parenchyma.,2,1.0,False
+scan,nodule_present:2:findings,nodule_present,findings,lungs and airways,lungs and airways: nodular lesion in the lung parenchyma.,lungs and airways: no nodular lesion in the lung parenchyma.,2,1.0,False
+scan,nodule_small:0:caption,nodule_small,caption,lungs and airways,Nodule measuring 3 mm in diameter.,No nodule measuring 3 mm in diameter.,2,0.0,False
+scan,nodule_small:0:findings,nodule_small,findings,lungs and airways,lungs and airways: nodule measuring 3 mm in diameter.,lungs and airways: no nodule measuring 3 mm in diameter.,2,0.0,False
+scan,nodule_small:1:caption,nodule_small,caption,lungs and airways,Nodule measuring 5 mm in diameter.,No nodule measuring 5 mm in diameter.,2,0.0,False
+scan,nodule_small:1:findings,nodule_small,findings,lungs and airways,lungs and airways: nodule measuring 5 mm in diameter.,lungs and airways: no nodule measuring 5 mm in diameter.,2,0.0,False
+scan,nodule_small:2:caption,nodule_small,caption,lungs and airways,Millimetric nodule in the lung.,No millimetric nodule in the lung.,2,0.0,False
+scan,nodule_small:2:findings,nodule_small,findings,lungs and airways,lungs and airways: millimetric nodule in the lung.,lungs and airways: no millimetric nodule in the lung.,2,0.0,False
+scan,nodule_large:0:caption,nodule_large,caption,lungs and airways,Nodule measuring 20 mm in diameter.,No nodule measuring 20 mm in diameter.,2,1.0,False
+scan,nodule_large:0:findings,nodule_large,findings,lungs and airways,lungs and airways: nodule measuring 20 mm in diameter.,lungs and airways: no nodule measuring 20 mm in diameter.,2,0.0,False
+scan,nodule_large:1:caption,nodule_large,caption,lungs and airways,Mass measuring 40 mm in the lung.,No mass measuring 40 mm in the lung.,2,2.0,True
+scan,nodule_large:1:findings,nodule_large,findings,lungs and airways,lungs and airways: mass measuring 40 mm in the lung.,lungs and airways: no mass measuring 40 mm in the lung.,2,2.0,True
+scan,nodule_large:2:caption,nodule_large,caption,lungs and airways,Mass lesion in the lung.,No mass lesion in the lung.,2,0.0,False
+scan,nodule_large:2:findings,nodule_large,findings,lungs and airways,lungs and airways: mass lesion in the lung.,lungs and airways: no mass lesion in the lung.,2,2.0,True
+scan,solid_nodule:0:caption,solid_nodule,caption,lungs and airways,Solid nodule in the lung.,No solid nodule in the lung.,2,0.0,False
+scan,solid_nodule:0:findings,solid_nodule,findings,lungs and airways,lungs and airways: solid nodule in the lung.,lungs and airways: no solid nodule in the lung.,2,0.0,False
+scan,solid_nodule:1:caption,solid_nodule,caption,lungs and airways,Solid pulmonary nodule.,No solid pulmonary nodule.,2,0.0,False
+scan,solid_nodule:1:findings,solid_nodule,findings,lungs and airways,lungs and airways: solid pulmonary nodule.,lungs and airways: no solid pulmonary nodule.,2,0.0,False
+scan,solid_nodule:2:caption,solid_nodule,caption,lungs and airways,Nodule with soft tissue density.,No nodule with soft tissue density.,2,0.0,False
+scan,solid_nodule:2:findings,solid_nodule,findings,lungs and airways,lungs and airways: nodule with soft tissue density.,lungs and airways: no nodule with soft tissue density.,2,0.0,False
+scan,ground_glass_nodule:0:caption,ground_glass_nodule,caption,lungs and airways,Ground-glass nodule in the lung.,No ground-glass nodule in the lung.,2,1.0,False
+scan,ground_glass_nodule:0:findings,ground_glass_nodule,findings,lungs and airways,lungs and airways: ground-glass nodule in the lung.,lungs and airways: no ground-glass nodule in the lung.,2,0.0,False
+scan,ground_glass_nodule:1:caption,ground_glass_nodule,caption,lungs and airways,Nodule with ground-glass density.,No nodule with ground-glass density.,2,0.0,False
+scan,ground_glass_nodule:1:findings,ground_glass_nodule,findings,lungs and airways,lungs and airways: nodule with ground-glass density.,lungs and airways: no nodule with ground-glass density.,2,0.0,False
+scan,ground_glass_nodule:2:caption,ground_glass_nodule,caption,lungs and airways,Pure ground-glass opacity.,No pure ground-glass opacity.,2,1.0,False
+scan,ground_glass_nodule:2:findings,ground_glass_nodule,findings,lungs and airways,lungs and airways: pure ground-glass opacity.,lungs and airways: no pure ground-glass opacity.,2,0.0,False
+scan,part_solid_nodule:0:caption,part_solid_nodule,caption,lungs and airways,Part-solid nodule in the lung.,No part-solid nodule in the lung.,1,0.0,False
+scan,part_solid_nodule:0:findings,part_solid_nodule,findings,lungs and airways,lungs and airways: part-solid nodule in the lung.,lungs and airways: no part-solid nodule in the lung.,1,0.0,False
+scan,part_solid_nodule:1:caption,part_solid_nodule,caption,lungs and airways,Subsolid nodule with a solid component.,No subsolid nodule with a solid component.,1,1.0,True
+scan,part_solid_nodule:1:findings,part_solid_nodule,findings,lungs and airways,lungs and airways: subsolid nodule with a solid component.,lungs and airways: no subsolid nodule with a solid component.,1,0.0,False
+scan,part_solid_nodule:2:caption,part_solid_nodule,caption,lungs and airways,Nodule with ground-glass and solid components.,No nodule with ground-glass and solid components.,1,1.0,True
+scan,part_solid_nodule:2:findings,part_solid_nodule,findings,lungs and airways,lungs and airways: nodule with ground-glass and solid components.,lungs and airways: no nodule with ground-glass and solid components.,1,0.0,False
+scan,calcified_nodule:0:caption,calcified_nodule,caption,lungs and airways,Calcified nodule in the lung.,No calcified nodule in the lung.,2,0.0,False
+scan,calcified_nodule:0:findings,calcified_nodule,findings,lungs and airways,lungs and airways: calcified nodule in the lung.,lungs and airways: no calcified nodule in the lung.,2,0.0,False
+scan,calcified_nodule:1:caption,calcified_nodule,caption,lungs and airways,Calcified granuloma.,No calcified granuloma.,2,0.0,False
+scan,calcified_nodule:1:findings,calcified_nodule,findings,lungs and airways,lungs and airways: calcified granuloma.,lungs and airways: no calcified granuloma.,2,0.0,False
+scan,calcified_nodule:2:caption,calcified_nodule,caption,lungs and airways,Nodule with dense calcification.,No nodule with dense calcification.,2,0.0,False
+scan,calcified_nodule:2:findings,calcified_nodule,findings,lungs and airways,lungs and airways: nodule with dense calcification.,lungs and airways: no nodule with dense calcification.,2,0.0,False
+scan,spiculated_nodule:0:caption,spiculated_nodule,caption,lungs and airways,Spiculated nodule in the lung.,No spiculated nodule in the lung.,2,1.0,False
+scan,spiculated_nodule:0:findings,spiculated_nodule,findings,lungs and airways,lungs and airways: spiculated nodule in the lung.,lungs and airways: no spiculated nodule in the lung.,2,1.0,False
+scan,spiculated_nodule:1:caption,spiculated_nodule,caption,lungs and airways,Nodule with spiculated contours.,No nodule with spiculated contours.,2,1.0,False
+scan,spiculated_nodule:1:findings,spiculated_nodule,findings,lungs and airways,lungs and airways: nodule with spiculated contours.,lungs and airways: no nodule with spiculated contours.,2,1.0,False
+scan,spiculated_nodule:2:caption,spiculated_nodule,caption,lungs and airways,Mass with irregular spiculated margins.,No mass with irregular spiculated margins.,2,0.0,False
+scan,spiculated_nodule:2:findings,spiculated_nodule,findings,lungs and airways,lungs and airways: mass with irregular spiculated margins.,lungs and airways: no mass with irregular spiculated margins.,2,0.0,False
+scan,lobulated_nodule:0:caption,lobulated_nodule,caption,lungs and airways,Lobulated nodule in the lung.,No lobulated nodule in the lung.,1,0.0,False
+scan,lobulated_nodule:0:findings,lobulated_nodule,findings,lungs and airways,lungs and airways: lobulated nodule in the lung.,lungs and airways: no lobulated nodule in the lung.,1,0.0,False
+scan,lobulated_nodule:1:caption,lobulated_nodule,caption,lungs and airways,Nodule with lobulated contours.,No nodule with lobulated contours.,1,0.0,False
+scan,lobulated_nodule:1:findings,lobulated_nodule,findings,lungs and airways,lungs and airways: nodule with lobulated contours.,lungs and airways: no nodule with lobulated contours.,1,0.0,False
+scan,lobulated_nodule:2:caption,lobulated_nodule,caption,lungs and airways,Lobulated mass in the lung.,No lobulated mass in the lung.,1,0.0,False
+scan,lobulated_nodule:2:findings,lobulated_nodule,findings,lungs and airways,lungs and airways: lobulated mass in the lung.,lungs and airways: no lobulated mass in the lung.,1,0.0,False
+scan,smooth_nodule:0:caption,smooth_nodule,caption,lungs and airways,Nodule with smooth contours.,No nodule with smooth contours.,1,0.0,False
+scan,smooth_nodule:0:findings,smooth_nodule,findings,lungs and airways,lungs and airways: nodule with smooth contours.,lungs and airways: no nodule with smooth contours.,1,0.0,False
+scan,smooth_nodule:1:caption,smooth_nodule,caption,lungs and airways,Well-circumscribed nodule in the lung.,No well-circumscribed nodule in the lung.,1,0.0,False
+scan,smooth_nodule:1:findings,smooth_nodule,findings,lungs and airways,lungs and airways: well-circumscribed nodule in the lung.,lungs and airways: no well-circumscribed nodule in the lung.,1,0.0,False
+scan,smooth_nodule:2:caption,smooth_nodule,caption,lungs and airways,Nodule with regular margins.,No nodule with regular margins.,1,0.0,False
+scan,smooth_nodule:2:findings,smooth_nodule,findings,lungs and airways,lungs and airways: nodule with regular margins.,lungs and airways: no nodule with regular margins.,1,0.0,False
+scan,pleural_nodule:0:caption,pleural_nodule,caption,lungs and airways,Subpleural nodule.,No subpleural nodule.,2,0.0,False
+scan,pleural_nodule:0:findings,pleural_nodule,findings,lungs and airways,lungs and airways: subpleural nodule.,lungs and airways: no subpleural nodule.,2,0.0,False
+scan,pleural_nodule:1:caption,pleural_nodule,caption,lungs and airways,Pleural-based nodule.,No pleural-based nodule.,2,0.0,False
+scan,pleural_nodule:1:findings,pleural_nodule,findings,lungs and airways,lungs and airways: pleural-based nodule.,lungs and airways: no pleural-based nodule.,2,0.0,False
+scan,pleural_nodule:2:caption,pleural_nodule,caption,lungs and airways,Nodule adjacent to the pleura.,No nodule adjacent to the pleura.,2,0.0,False
+scan,pleural_nodule:2:findings,pleural_nodule,findings,lungs and airways,lungs and airways: nodule adjacent to the pleura.,lungs and airways: no nodule adjacent to the pleura.,2,0.0,False
+scan,fissural_nodule:0:caption,fissural_nodule,caption,lungs and airways,Perifissural nodule.,No perifissural nodule.,0,,False
+scan,fissural_nodule:0:findings,fissural_nodule,findings,lungs and airways,lungs and airways: perifissural nodule.,lungs and airways: no perifissural nodule.,0,,False
+scan,fissural_nodule:1:caption,fissural_nodule,caption,lungs and airways,Nodule adjacent to the fissure.,No nodule adjacent to the fissure.,0,,False
+scan,fissural_nodule:1:findings,fissural_nodule,findings,lungs and airways,lungs and airways: nodule adjacent to the fissure.,lungs and airways: no nodule adjacent to the fissure.,0,,False
+scan,fissural_nodule:2:caption,fissural_nodule,caption,lungs and airways,Nodule along the major fissure.,No nodule along the major fissure.,0,,False
+scan,fissural_nodule:2:findings,fissural_nodule,findings,lungs and airways,lungs and airways: nodule along the major fissure.,lungs and airways: no nodule along the major fissure.,0,,False
+scan,nodule_right:0:caption,nodule_right,caption,lungs and airways,Nodule in the right lung.,No nodule in the right lung.,2,0.0,False
+scan,nodule_right:0:findings,nodule_right,findings,lungs and airways,lungs and airways: nodule in the right lung.,lungs and airways: no nodule in the right lung.,2,0.0,False
+scan,nodule_right:1:caption,nodule_right,caption,lungs and airways,Right lung nodule.,No right lung nodule.,2,0.0,False
+scan,nodule_right:1:findings,nodule_right,findings,lungs and airways,lungs and airways: right lung nodule.,lungs and airways: no right lung nodule.,2,0.0,False
+scan,nodule_right:2:caption,nodule_right,caption,lungs and airways,Nodule in the right hemithorax.,No nodule in the right hemithorax.,2,0.0,False
+scan,nodule_right:2:findings,nodule_right,findings,lungs and airways,lungs and airways: nodule in the right hemithorax.,lungs and airways: no nodule in the right hemithorax.,2,0.0,False
+scan,nodule_left:0:caption,nodule_left,caption,lungs and airways,Nodule in the left lung.,No nodule in the left lung.,2,0.0,False
+scan,nodule_left:0:findings,nodule_left,findings,lungs and airways,lungs and airways: nodule in the left lung.,lungs and airways: no nodule in the left lung.,2,0.0,False
+scan,nodule_left:1:caption,nodule_left,caption,lungs and airways,Left lung nodule.,No left lung nodule.,2,0.0,False
+scan,nodule_left:1:findings,nodule_left,findings,lungs and airways,lungs and airways: left lung nodule.,lungs and airways: no left lung nodule.,2,0.0,False
+scan,nodule_left:2:caption,nodule_left,caption,lungs and airways,Nodule in the left hemithorax.,No nodule in the left hemithorax.,2,0.0,False
+scan,nodule_left:2:findings,nodule_left,findings,lungs and airways,lungs and airways: nodule in the left hemithorax.,lungs and airways: no nodule in the left hemithorax.,2,0.0,False
+scan,nodule_upper:0:caption,nodule_upper,caption,lungs and airways,Nodule in the upper lobe.,No nodule in the upper lobe.,2,0.0,False
+scan,nodule_upper:0:findings,nodule_upper,findings,lungs and airways,lungs and airways: nodule in the upper lobe.,lungs and airways: no nodule in the upper lobe.,2,0.0,False
+scan,nodule_upper:1:caption,nodule_upper,caption,lungs and airways,Upper lobe nodule.,No upper lobe nodule.,2,0.0,False
+scan,nodule_upper:1:findings,nodule_upper,findings,lungs and airways,lungs and airways: upper lobe nodule.,lungs and airways: no upper lobe nodule.,2,2.0,True
+scan,nodule_upper:2:caption,nodule_upper,caption,lungs and airways,Nodule in the apical segment.,No nodule in the apical segment.,2,2.0,True
+scan,nodule_upper:2:findings,nodule_upper,findings,lungs and airways,lungs and airways: nodule in the apical segment.,lungs and airways: no nodule in the apical segment.,2,0.0,False
+scan,nodule_lower:0:caption,nodule_lower,caption,lungs and airways,Nodule in the lower lobe.,No nodule in the lower lobe.,2,0.0,False
+scan,nodule_lower:0:findings,nodule_lower,findings,lungs and airways,lungs and airways: nodule in the lower lobe.,lungs and airways: no nodule in the lower lobe.,2,0.0,False
+scan,nodule_lower:1:caption,nodule_lower,caption,lungs and airways,Lower lobe nodule.,No lower lobe nodule.,2,0.0,False
+scan,nodule_lower:1:findings,nodule_lower,findings,lungs and airways,lungs and airways: lower lobe nodule.,lungs and airways: no lower lobe nodule.,2,0.0,False
+scan,nodule_lower:2:caption,nodule_lower,caption,lungs and airways,Nodule in the basal segment.,No nodule in the basal segment.,2,0.0,False
+scan,nodule_lower:2:findings,nodule_lower,findings,lungs and airways,lungs and airways: nodule in the basal segment.,lungs and airways: no nodule in the basal segment.,2,0.0,False
+scan,multiple_nodules:0:caption,multiple_nodules,caption,lungs and airways,Multiple nodules in both lungs.,No multiple nodules in both lungs.,1,0.0,False
+scan,multiple_nodules:0:findings,multiple_nodules,findings,lungs and airways,lungs and airways: multiple nodules in both lungs.,lungs and airways: no multiple nodules in both lungs.,1,0.0,False
+scan,multiple_nodules:1:caption,multiple_nodules,caption,lungs and airways,Bilateral pulmonary nodules.,No bilateral pulmonary nodules.,1,0.0,False
+scan,multiple_nodules:1:findings,multiple_nodules,findings,lungs and airways,lungs and airways: bilateral pulmonary nodules.,lungs and airways: no bilateral pulmonary nodules.,1,0.0,False
+scan,multiple_nodules:2:caption,multiple_nodules,caption,lungs and airways,Several nodules in the lungs.,No several nodules in the lungs.,1,0.0,False
+scan,multiple_nodules:2:findings,multiple_nodules,findings,lungs and airways,lungs and airways: several nodules in the lungs.,lungs and airways: no several nodules in the lungs.,1,0.0,False
+scan,malignant_nodule:0:caption,malignant_nodule,caption,lungs and airways,Mass lesion suspicious for malignancy.,No mass lesion suspicious for malignancy.,2,0.0,False
+scan,malignant_nodule:0:findings,malignant_nodule,findings,lungs and airways,lungs and airways: mass lesion suspicious for malignancy.,lungs and airways: no mass lesion suspicious for malignancy.,2,1.0,False
+scan,malignant_nodule:1:caption,malignant_nodule,caption,lungs and airways,Findings consistent with lung cancer.,No findings consistent with lung cancer.,2,2.0,True
+scan,malignant_nodule:1:findings,malignant_nodule,findings,lungs and airways,lungs and airways: findings consistent with lung cancer.,lungs and airways: no findings consistent with lung cancer.,2,0.0,False
+scan,malignant_nodule:2:caption,malignant_nodule,caption,lungs and airways,Primary lung malignancy.,No primary lung malignancy.,2,2.0,True
+scan,malignant_nodule:2:findings,malignant_nodule,findings,lungs and airways,lungs and airways: primary lung malignancy.,lungs and airways: no primary lung malignancy.,2,1.0,False
+scan,emphysema:0:caption,emphysema,caption,lungs and airways,Emphysematous changes in both lungs.,No emphysematous changes in both lungs.,2,2.0,True
+scan,emphysema:0:findings,emphysema,findings,lungs and airways,lungs and airways: emphysematous changes in both lungs.,lungs and airways: no emphysematous changes in both lungs.,2,1.0,False
+scan,emphysema:1:caption,emphysema,caption,lungs and airways,Centrilobular emphysema.,No centrilobular emphysema.,2,1.0,False
+scan,emphysema:1:findings,emphysema,findings,lungs and airways,lungs and airways: centrilobular emphysema.,lungs and airways: no centrilobular emphysema.,2,0.0,False
+scan,emphysema:2:caption,emphysema,caption,lungs and airways,Paraseptal emphysema.,No paraseptal emphysema.,2,1.0,False
+scan,emphysema:2:findings,emphysema,findings,lungs and airways,lungs and airways: paraseptal emphysema.,lungs and airways: no paraseptal emphysema.,2,0.0,False
+scan,hyperinflation:0:caption,hyperinflation,caption,lungs and airways,Hyperinflation of the lungs.,No hyperinflation of the lungs.,2,0.0,False
+scan,hyperinflation:0:findings,hyperinflation,findings,lungs and airways,lungs and airways: hyperinflation of the lungs.,lungs and airways: no hyperinflation of the lungs.,2,0.0,False
+scan,hyperinflation:1:caption,hyperinflation,caption,lungs and airways,Increased lung volumes.,No increased lung volumes.,2,0.0,False
+scan,hyperinflation:1:findings,hyperinflation,findings,lungs and airways,lungs and airways: increased lung volumes.,lungs and airways: no increased lung volumes.,2,0.0,False
+scan,hyperinflation:2:caption,hyperinflation,caption,lungs and airways,Hyperaerated lungs.,No hyperaerated lungs.,2,0.0,False
+scan,hyperinflation:2:findings,hyperinflation,findings,lungs and airways,lungs and airways: hyperaerated lungs.,lungs and airways: no hyperaerated lungs.,2,0.0,False
+scan,parenchymal_opacity:0:caption,parenchymal_opacity,caption,lungs and airways,Ground-glass opacities in both lungs.,No ground-glass opacities in both lungs.,2,0.0,False
+scan,parenchymal_opacity:0:findings,parenchymal_opacity,findings,lungs and airways,lungs and airways: ground-glass opacities in both lungs.,lungs and airways: no ground-glass opacities in both lungs.,2,0.0,False
+scan,parenchymal_opacity:1:caption,parenchymal_opacity,caption,lungs and airways,Fibrotic changes in the lungs.,No fibrotic changes in the lungs.,2,0.0,False
+scan,parenchymal_opacity:1:findings,parenchymal_opacity,findings,lungs and airways,lungs and airways: fibrotic changes in the lungs.,lungs and airways: no fibrotic changes in the lungs.,2,0.0,False
+scan,parenchymal_opacity:2:caption,parenchymal_opacity,caption,lungs and airways,Interlobular septal thickening.,No interlobular septal thickening.,2,0.0,False
+scan,parenchymal_opacity:2:findings,parenchymal_opacity,findings,lungs and airways,lungs and airways: interlobular septal thickening.,lungs and airways: no interlobular septal thickening.,2,0.0,False
+scan,parenchymal_opacity:3:caption,parenchymal_opacity,caption,lungs and airways,Consolidation in the lung.,No consolidation in the lung.,2,0.0,False
+scan,parenchymal_opacity:3:findings,parenchymal_opacity,findings,lungs and airways,lungs and airways: consolidation in the lung.,lungs and airways: no consolidation in the lung.,2,0.0,False
+scan,atelectasis:0:caption,atelectasis,caption,lungs and airways,Subsegmental atelectasis.,No subsegmental atelectasis.,2,0.0,False
+scan,atelectasis:0:findings,atelectasis,findings,lungs and airways,lungs and airways: subsegmental atelectasis.,lungs and airways: no subsegmental atelectasis.,2,0.0,False
+scan,atelectasis:1:caption,atelectasis,caption,lungs and airways,Atelectatic changes in the lung.,No atelectatic changes in the lung.,2,0.0,False
+scan,atelectasis:1:findings,atelectasis,findings,lungs and airways,lungs and airways: atelectatic changes in the lung.,lungs and airways: no atelectatic changes in the lung.,2,0.0,False
+scan,atelectasis:2:caption,atelectasis,caption,lungs and airways,Linear atelectasis.,No linear atelectasis.,2,0.0,False
+scan,atelectasis:2:findings,atelectasis,findings,lungs and airways,lungs and airways: linear atelectasis.,lungs and airways: no linear atelectasis.,2,0.0,False
+scan,medical_material:0:caption,medical_material,caption,tubes and devices,Sternotomy wires.,No sternotomy wires.,1,0.0,False
+scan,medical_material:0:findings,medical_material,findings,tubes and devices,tubes and devices: sternotomy wires.,tubes and devices: no sternotomy wires.,1,1.0,True
+scan,medical_material:1:caption,medical_material,caption,tubes and devices,Surgical clips.,No surgical clips.,1,1.0,True
+scan,medical_material:1:findings,medical_material,findings,tubes and devices,tubes and devices: surgical clips.,tubes and devices: no surgical clips.,1,1.0,True
+scan,medical_material:2:caption,medical_material,caption,tubes and devices,Cardiac pacemaker.,No cardiac pacemaker.,1,0.0,False
+scan,medical_material:2:findings,medical_material,findings,tubes and devices,tubes and devices: cardiac pacemaker.,tubes and devices: no cardiac pacemaker.,1,0.0,False
+scan,medical_material:3:caption,medical_material,caption,tubes and devices,Metallic surgical material.,No metallic surgical material.,1,1.0,True
+scan,medical_material:3:findings,medical_material,findings,tubes and devices,tubes and devices: metallic surgical material.,tubes and devices: no metallic surgical material.,1,1.0,True
+field,nodule_present:0:caption,nodule_present,caption,lungs and airways,Nodule in the lung.,No nodule in the lung.,2,0.0,False
+field,nodule_present:0:findings,nodule_present,findings,lungs and airways,lungs and airways: nodule in the lung.,lungs and airways: no nodule in the lung.,2,0.0,False
+field,nodule_present:1:caption,nodule_present,caption,lungs and airways,Pulmonary nodule.,No pulmonary nodule.,2,0.0,False
+field,nodule_present:1:findings,nodule_present,findings,lungs and airways,lungs and airways: pulmonary nodule.,lungs and airways: no pulmonary nodule.,2,0.0,False
+field,nodule_present:2:caption,nodule_present,caption,lungs and airways,Nodular lesion in the lung parenchyma.,No nodular lesion in the lung parenchyma.,2,0.0,False
+field,nodule_present:2:findings,nodule_present,findings,lungs and airways,lungs and airways: nodular lesion in the lung parenchyma.,lungs and airways: no nodular lesion in the lung parenchyma.,2,0.0,False
+field,nodule_small:0:caption,nodule_small,caption,lungs and airways,Nodule measuring 3 mm in diameter.,No nodule measuring 3 mm in diameter.,2,0.0,False
+field,nodule_small:0:findings,nodule_small,findings,lungs and airways,lungs and airways: nodule measuring 3 mm in diameter.,lungs and airways: no nodule measuring 3 mm in diameter.,2,0.0,False
+field,nodule_small:1:caption,nodule_small,caption,lungs and airways,Nodule measuring 5 mm in diameter.,No nodule measuring 5 mm in diameter.,2,0.0,False
+field,nodule_small:1:findings,nodule_small,findings,lungs and airways,lungs and airways: nodule measuring 5 mm in diameter.,lungs and airways: no nodule measuring 5 mm in diameter.,2,0.0,False
+field,nodule_small:2:caption,nodule_small,caption,lungs and airways,Millimetric nodule in the lung.,No millimetric nodule in the lung.,2,0.0,False
+field,nodule_small:2:findings,nodule_small,findings,lungs and airways,lungs and airways: millimetric nodule in the lung.,lungs and airways: no millimetric nodule in the lung.,2,0.0,False
+field,nodule_large:0:caption,nodule_large,caption,lungs and airways,Nodule measuring 20 mm in diameter.,No nodule measuring 20 mm in diameter.,2,0.0,False
+field,nodule_large:0:findings,nodule_large,findings,lungs and airways,lungs and airways: nodule measuring 20 mm in diameter.,lungs and airways: no nodule measuring 20 mm in diameter.,2,0.0,False
+field,nodule_large:1:caption,nodule_large,caption,lungs and airways,Mass measuring 40 mm in the lung.,No mass measuring 40 mm in the lung.,2,0.0,False
+field,nodule_large:1:findings,nodule_large,findings,lungs and airways,lungs and airways: mass measuring 40 mm in the lung.,lungs and airways: no mass measuring 40 mm in the lung.,2,1.0,False
+field,nodule_large:2:caption,nodule_large,caption,lungs and airways,Mass lesion in the lung.,No mass lesion in the lung.,2,0.0,False
+field,nodule_large:2:findings,nodule_large,findings,lungs and airways,lungs and airways: mass lesion in the lung.,lungs and airways: no mass lesion in the lung.,2,1.0,False
+field,solid_nodule:0:caption,solid_nodule,caption,lungs and airways,Solid nodule in the lung.,No solid nodule in the lung.,2,1.0,False
+field,solid_nodule:0:findings,solid_nodule,findings,lungs and airways,lungs and airways: solid nodule in the lung.,lungs and airways: no solid nodule in the lung.,2,0.0,False
+field,solid_nodule:1:caption,solid_nodule,caption,lungs and airways,Solid pulmonary nodule.,No solid pulmonary nodule.,2,0.0,False
+field,solid_nodule:1:findings,solid_nodule,findings,lungs and airways,lungs and airways: solid pulmonary nodule.,lungs and airways: no solid pulmonary nodule.,2,0.0,False
+field,solid_nodule:2:caption,solid_nodule,caption,lungs and airways,Nodule with soft tissue density.,No nodule with soft tissue density.,2,0.0,False
+field,solid_nodule:2:findings,solid_nodule,findings,lungs and airways,lungs and airways: nodule with soft tissue density.,lungs and airways: no nodule with soft tissue density.,2,0.0,False
+field,ground_glass_nodule:0:caption,ground_glass_nodule,caption,lungs and airways,Ground-glass nodule in the lung.,No ground-glass nodule in the lung.,2,0.0,False
+field,ground_glass_nodule:0:findings,ground_glass_nodule,findings,lungs and airways,lungs and airways: ground-glass nodule in the lung.,lungs and airways: no ground-glass nodule in the lung.,2,0.0,False
+field,ground_glass_nodule:1:caption,ground_glass_nodule,caption,lungs and airways,Nodule with ground-glass density.,No nodule with ground-glass density.,2,0.0,False
+field,ground_glass_nodule:1:findings,ground_glass_nodule,findings,lungs and airways,lungs and airways: nodule with ground-glass density.,lungs and airways: no nodule with ground-glass density.,2,0.0,False
+field,ground_glass_nodule:2:caption,ground_glass_nodule,caption,lungs and airways,Pure ground-glass opacity.,No pure ground-glass opacity.,2,2.0,True
+field,ground_glass_nodule:2:findings,ground_glass_nodule,findings,lungs and airways,lungs and airways: pure ground-glass opacity.,lungs and airways: no pure ground-glass opacity.,2,0.0,False
+field,part_solid_nodule:0:caption,part_solid_nodule,caption,lungs and airways,Part-solid nodule in the lung.,No part-solid nodule in the lung.,1,1.0,True
+field,part_solid_nodule:0:findings,part_solid_nodule,findings,lungs and airways,lungs and airways: part-solid nodule in the lung.,lungs and airways: no part-solid nodule in the lung.,1,0.0,False
+field,part_solid_nodule:1:caption,part_solid_nodule,caption,lungs and airways,Subsolid nodule with a solid component.,No subsolid nodule with a solid component.,1,0.0,False
+field,part_solid_nodule:1:findings,part_solid_nodule,findings,lungs and airways,lungs and airways: subsolid nodule with a solid component.,lungs and airways: no subsolid nodule with a solid component.,1,0.0,False
+field,part_solid_nodule:2:caption,part_solid_nodule,caption,lungs and airways,Nodule with ground-glass and solid components.,No nodule with ground-glass and solid components.,1,1.0,True
+field,part_solid_nodule:2:findings,part_solid_nodule,findings,lungs and airways,lungs and airways: nodule with ground-glass and solid components.,lungs and airways: no nodule with ground-glass and solid components.,1,0.0,False
+field,calcified_nodule:0:caption,calcified_nodule,caption,lungs and airways,Calcified nodule in the lung.,No calcified nodule in the lung.,2,0.0,False
+field,calcified_nodule:0:findings,calcified_nodule,findings,lungs and airways,lungs and airways: calcified nodule in the lung.,lungs and airways: no calcified nodule in the lung.,2,0.0,False
+field,calcified_nodule:1:caption,calcified_nodule,caption,lungs and airways,Calcified granuloma.,No calcified granuloma.,2,0.0,False
+field,calcified_nodule:1:findings,calcified_nodule,findings,lungs and airways,lungs and airways: calcified granuloma.,lungs and airways: no calcified granuloma.,2,0.0,False
+field,calcified_nodule:2:caption,calcified_nodule,caption,lungs and airways,Nodule with dense calcification.,No nodule with dense calcification.,2,0.0,False
+field,calcified_nodule:2:findings,calcified_nodule,findings,lungs and airways,lungs and airways: nodule with dense calcification.,lungs and airways: no nodule with dense calcification.,2,0.0,False
+field,spiculated_nodule:0:caption,spiculated_nodule,caption,lungs and airways,Spiculated nodule in the lung.,No spiculated nodule in the lung.,2,0.0,False
+field,spiculated_nodule:0:findings,spiculated_nodule,findings,lungs and airways,lungs and airways: spiculated nodule in the lung.,lungs and airways: no spiculated nodule in the lung.,2,0.0,False
+field,spiculated_nodule:1:caption,spiculated_nodule,caption,lungs and airways,Nodule with spiculated contours.,No nodule with spiculated contours.,2,1.0,False
+field,spiculated_nodule:1:findings,spiculated_nodule,findings,lungs and airways,lungs and airways: nodule with spiculated contours.,lungs and airways: no nodule with spiculated contours.,2,0.0,False
+field,spiculated_nodule:2:caption,spiculated_nodule,caption,lungs and airways,Mass with irregular spiculated margins.,No mass with irregular spiculated margins.,2,0.0,False
+field,spiculated_nodule:2:findings,spiculated_nodule,findings,lungs and airways,lungs and airways: mass with irregular spiculated margins.,lungs and airways: no mass with irregular spiculated margins.,2,0.0,False
+field,lobulated_nodule:0:caption,lobulated_nodule,caption,lungs and airways,Lobulated nodule in the lung.,No lobulated nodule in the lung.,1,1.0,True
+field,lobulated_nodule:0:findings,lobulated_nodule,findings,lungs and airways,lungs and airways: lobulated nodule in the lung.,lungs and airways: no lobulated nodule in the lung.,1,0.0,False
+field,lobulated_nodule:1:caption,lobulated_nodule,caption,lungs and airways,Nodule with lobulated contours.,No nodule with lobulated contours.,1,0.0,False
+field,lobulated_nodule:1:findings,lobulated_nodule,findings,lungs and airways,lungs and airways: nodule with lobulated contours.,lungs and airways: no nodule with lobulated contours.,1,0.0,False
+field,lobulated_nodule:2:caption,lobulated_nodule,caption,lungs and airways,Lobulated mass in the lung.,No lobulated mass in the lung.,1,0.0,False
+field,lobulated_nodule:2:findings,lobulated_nodule,findings,lungs and airways,lungs and airways: lobulated mass in the lung.,lungs and airways: no lobulated mass in the lung.,1,0.0,False
+field,smooth_nodule:0:caption,smooth_nodule,caption,lungs and airways,Nodule with smooth contours.,No nodule with smooth contours.,1,0.0,False
+field,smooth_nodule:0:findings,smooth_nodule,findings,lungs and airways,lungs and airways: nodule with smooth contours.,lungs and airways: no nodule with smooth contours.,1,0.0,False
+field,smooth_nodule:1:caption,smooth_nodule,caption,lungs and airways,Well-circumscribed nodule in the lung.,No well-circumscribed nodule in the lung.,1,0.0,False
+field,smooth_nodule:1:findings,smooth_nodule,findings,lungs and airways,lungs and airways: well-circumscribed nodule in the lung.,lungs and airways: no well-circumscribed nodule in the lung.,1,0.0,False
+field,smooth_nodule:2:caption,smooth_nodule,caption,lungs and airways,Nodule with regular margins.,No nodule with regular margins.,1,0.0,False
+field,smooth_nodule:2:findings,smooth_nodule,findings,lungs and airways,lungs and airways: nodule with regular margins.,lungs and airways: no nodule with regular margins.,1,0.0,False
+field,pleural_nodule:0:caption,pleural_nodule,caption,lungs and airways,Subpleural nodule.,No subpleural nodule.,2,0.0,False
+field,pleural_nodule:0:findings,pleural_nodule,findings,lungs and airways,lungs and airways: subpleural nodule.,lungs and airways: no subpleural nodule.,2,0.0,False
+field,pleural_nodule:1:caption,pleural_nodule,caption,lungs and airways,Pleural-based nodule.,No pleural-based nodule.,2,0.0,False
+field,pleural_nodule:1:findings,pleural_nodule,findings,lungs and airways,lungs and airways: pleural-based nodule.,lungs and airways: no pleural-based nodule.,2,0.0,False
+field,pleural_nodule:2:caption,pleural_nodule,caption,lungs and airways,Nodule adjacent to the pleura.,No nodule adjacent to the pleura.,2,0.0,False
+field,pleural_nodule:2:findings,pleural_nodule,findings,lungs and airways,lungs and airways: nodule adjacent to the pleura.,lungs and airways: no nodule adjacent to the pleura.,2,0.0,False
+field,fissural_nodule:0:caption,fissural_nodule,caption,lungs and airways,Perifissural nodule.,No perifissural nodule.,0,,False
+field,fissural_nodule:0:findings,fissural_nodule,findings,lungs and airways,lungs and airways: perifissural nodule.,lungs and airways: no perifissural nodule.,0,,False
+field,fissural_nodule:1:caption,fissural_nodule,caption,lungs and airways,Nodule adjacent to the fissure.,No nodule adjacent to the fissure.,0,,False
+field,fissural_nodule:1:findings,fissural_nodule,findings,lungs and airways,lungs and airways: nodule adjacent to the fissure.,lungs and airways: no nodule adjacent to the fissure.,0,,False
+field,fissural_nodule:2:caption,fissural_nodule,caption,lungs and airways,Nodule along the major fissure.,No nodule along the major fissure.,0,,False
+field,fissural_nodule:2:findings,fissural_nodule,findings,lungs and airways,lungs and airways: nodule along the major fissure.,lungs and airways: no nodule along the major fissure.,0,,False
+field,nodule_right:0:caption,nodule_right,caption,lungs and airways,Nodule in the right lung.,No nodule in the right lung.,0,,False
+field,nodule_right:0:findings,nodule_right,findings,lungs and airways,lungs and airways: nodule in the right lung.,lungs and airways: no nodule in the right lung.,0,,False
+field,nodule_right:1:caption,nodule_right,caption,lungs and airways,Right lung nodule.,No right lung nodule.,0,,False
+field,nodule_right:1:findings,nodule_right,findings,lungs and airways,lungs and airways: right lung nodule.,lungs and airways: no right lung nodule.,0,,False
+field,nodule_right:2:caption,nodule_right,caption,lungs and airways,Nodule in the right hemithorax.,No nodule in the right hemithorax.,0,,False
+field,nodule_right:2:findings,nodule_right,findings,lungs and airways,lungs and airways: nodule in the right hemithorax.,lungs and airways: no nodule in the right hemithorax.,0,,False
+field,nodule_left:0:caption,nodule_left,caption,lungs and airways,Nodule in the left lung.,No nodule in the left lung.,0,,False
+field,nodule_left:0:findings,nodule_left,findings,lungs and airways,lungs and airways: nodule in the left lung.,lungs and airways: no nodule in the left lung.,0,,False
+field,nodule_left:1:caption,nodule_left,caption,lungs and airways,Left lung nodule.,No left lung nodule.,0,,False
+field,nodule_left:1:findings,nodule_left,findings,lungs and airways,lungs and airways: left lung nodule.,lungs and airways: no left lung nodule.,0,,False
+field,nodule_left:2:caption,nodule_left,caption,lungs and airways,Nodule in the left hemithorax.,No nodule in the left hemithorax.,0,,False
+field,nodule_left:2:findings,nodule_left,findings,lungs and airways,lungs and airways: nodule in the left hemithorax.,lungs and airways: no nodule in the left hemithorax.,0,,False
+field,nodule_upper:0:caption,nodule_upper,caption,lungs and airways,Nodule in the upper lobe.,No nodule in the upper lobe.,0,,False
+field,nodule_upper:0:findings,nodule_upper,findings,lungs and airways,lungs and airways: nodule in the upper lobe.,lungs and airways: no nodule in the upper lobe.,0,,False
+field,nodule_upper:1:caption,nodule_upper,caption,lungs and airways,Upper lobe nodule.,No upper lobe nodule.,0,,False
+field,nodule_upper:1:findings,nodule_upper,findings,lungs and airways,lungs and airways: upper lobe nodule.,lungs and airways: no upper lobe nodule.,0,,False
+field,nodule_upper:2:caption,nodule_upper,caption,lungs and airways,Nodule in the apical segment.,No nodule in the apical segment.,0,,False
+field,nodule_upper:2:findings,nodule_upper,findings,lungs and airways,lungs and airways: nodule in the apical segment.,lungs and airways: no nodule in the apical segment.,0,,False
+field,nodule_lower:0:caption,nodule_lower,caption,lungs and airways,Nodule in the lower lobe.,No nodule in the lower lobe.,0,,False
+field,nodule_lower:0:findings,nodule_lower,findings,lungs and airways,lungs and airways: nodule in the lower lobe.,lungs and airways: no nodule in the lower lobe.,0,,False
+field,nodule_lower:1:caption,nodule_lower,caption,lungs and airways,Lower lobe nodule.,No lower lobe nodule.,0,,False
+field,nodule_lower:1:findings,nodule_lower,findings,lungs and airways,lungs and airways: lower lobe nodule.,lungs and airways: no lower lobe nodule.,0,,False
+field,nodule_lower:2:caption,nodule_lower,caption,lungs and airways,Nodule in the basal segment.,No nodule in the basal segment.,0,,False
+field,nodule_lower:2:findings,nodule_lower,findings,lungs and airways,lungs and airways: nodule in the basal segment.,lungs and airways: no nodule in the basal segment.,0,,False
+field,multiple_nodules:0:caption,multiple_nodules,caption,lungs and airways,Multiple nodules in both lungs.,No multiple nodules in both lungs.,0,,False
+field,multiple_nodules:0:findings,multiple_nodules,findings,lungs and airways,lungs and airways: multiple nodules in both lungs.,lungs and airways: no multiple nodules in both lungs.,0,,False
+field,multiple_nodules:1:caption,multiple_nodules,caption,lungs and airways,Bilateral pulmonary nodules.,No bilateral pulmonary nodules.,0,,False
+field,multiple_nodules:1:findings,multiple_nodules,findings,lungs and airways,lungs and airways: bilateral pulmonary nodules.,lungs and airways: no bilateral pulmonary nodules.,0,,False
+field,multiple_nodules:2:caption,multiple_nodules,caption,lungs and airways,Several nodules in the lungs.,No several nodules in the lungs.,0,,False
+field,multiple_nodules:2:findings,multiple_nodules,findings,lungs and airways,lungs and airways: several nodules in the lungs.,lungs and airways: no several nodules in the lungs.,0,,False
+field,malignant_nodule:0:caption,malignant_nodule,caption,lungs and airways,Mass lesion suspicious for malignancy.,No mass lesion suspicious for malignancy.,2,0.0,False
+field,malignant_nodule:0:findings,malignant_nodule,findings,lungs and airways,lungs and airways: mass lesion suspicious for malignancy.,lungs and airways: no mass lesion suspicious for malignancy.,2,0.0,False
+field,malignant_nodule:1:caption,malignant_nodule,caption,lungs and airways,Findings consistent with lung cancer.,No findings consistent with lung cancer.,2,2.0,True
+field,malignant_nodule:1:findings,malignant_nodule,findings,lungs and airways,lungs and airways: findings consistent with lung cancer.,lungs and airways: no findings consistent with lung cancer.,2,0.0,False
+field,malignant_nodule:2:caption,malignant_nodule,caption,lungs and airways,Primary lung malignancy.,No primary lung malignancy.,2,2.0,True
+field,malignant_nodule:2:findings,malignant_nodule,findings,lungs and airways,lungs and airways: primary lung malignancy.,lungs and airways: no primary lung malignancy.,2,0.0,False
+field,emphysema:0:caption,emphysema,caption,lungs and airways,Emphysematous changes in both lungs.,No emphysematous changes in both lungs.,0,,False
+field,emphysema:0:findings,emphysema,findings,lungs and airways,lungs and airways: emphysematous changes in both lungs.,lungs and airways: no emphysematous changes in both lungs.,0,,False
+field,emphysema:1:caption,emphysema,caption,lungs and airways,Centrilobular emphysema.,No centrilobular emphysema.,0,,False
+field,emphysema:1:findings,emphysema,findings,lungs and airways,lungs and airways: centrilobular emphysema.,lungs and airways: no centrilobular emphysema.,0,,False
+field,emphysema:2:caption,emphysema,caption,lungs and airways,Paraseptal emphysema.,No paraseptal emphysema.,0,,False
+field,emphysema:2:findings,emphysema,findings,lungs and airways,lungs and airways: paraseptal emphysema.,lungs and airways: no paraseptal emphysema.,0,,False
+field,hyperinflation:0:caption,hyperinflation,caption,lungs and airways,Hyperinflation of the lungs.,No hyperinflation of the lungs.,0,,False
+field,hyperinflation:0:findings,hyperinflation,findings,lungs and airways,lungs and airways: hyperinflation of the lungs.,lungs and airways: no hyperinflation of the lungs.,0,,False
+field,hyperinflation:1:caption,hyperinflation,caption,lungs and airways,Increased lung volumes.,No increased lung volumes.,0,,False
+field,hyperinflation:1:findings,hyperinflation,findings,lungs and airways,lungs and airways: increased lung volumes.,lungs and airways: no increased lung volumes.,0,,False
+field,hyperinflation:2:caption,hyperinflation,caption,lungs and airways,Hyperaerated lungs.,No hyperaerated lungs.,0,,False
+field,hyperinflation:2:findings,hyperinflation,findings,lungs and airways,lungs and airways: hyperaerated lungs.,lungs and airways: no hyperaerated lungs.,0,,False
+field,parenchymal_opacity:0:caption,parenchymal_opacity,caption,lungs and airways,Ground-glass opacities in both lungs.,No ground-glass opacities in both lungs.,0,,False
+field,parenchymal_opacity:0:findings,parenchymal_opacity,findings,lungs and airways,lungs and airways: ground-glass opacities in both lungs.,lungs and airways: no ground-glass opacities in both lungs.,0,,False
+field,parenchymal_opacity:1:caption,parenchymal_opacity,caption,lungs and airways,Fibrotic changes in the lungs.,No fibrotic changes in the lungs.,0,,False
+field,parenchymal_opacity:1:findings,parenchymal_opacity,findings,lungs and airways,lungs and airways: fibrotic changes in the lungs.,lungs and airways: no fibrotic changes in the lungs.,0,,False
+field,parenchymal_opacity:2:caption,parenchymal_opacity,caption,lungs and airways,Interlobular septal thickening.,No interlobular septal thickening.,0,,False
+field,parenchymal_opacity:2:findings,parenchymal_opacity,findings,lungs and airways,lungs and airways: interlobular septal thickening.,lungs and airways: no interlobular septal thickening.,0,,False
+field,parenchymal_opacity:3:caption,parenchymal_opacity,caption,lungs and airways,Consolidation in the lung.,No consolidation in the lung.,0,,False
+field,parenchymal_opacity:3:findings,parenchymal_opacity,findings,lungs and airways,lungs and airways: consolidation in the lung.,lungs and airways: no consolidation in the lung.,0,,False
+field,atelectasis:0:caption,atelectasis,caption,lungs and airways,Subsegmental atelectasis.,No subsegmental atelectasis.,0,,False
+field,atelectasis:0:findings,atelectasis,findings,lungs and airways,lungs and airways: subsegmental atelectasis.,lungs and airways: no subsegmental atelectasis.,0,,False
+field,atelectasis:1:caption,atelectasis,caption,lungs and airways,Atelectatic changes in the lung.,No atelectatic changes in the lung.,0,,False
+field,atelectasis:1:findings,atelectasis,findings,lungs and airways,lungs and airways: atelectatic changes in the lung.,lungs and airways: no atelectatic changes in the lung.,0,,False
+field,atelectasis:2:caption,atelectasis,caption,lungs and airways,Linear atelectasis.,No linear atelectasis.,0,,False
+field,atelectasis:2:findings,atelectasis,findings,lungs and airways,lungs and airways: linear atelectasis.,lungs and airways: no linear atelectasis.,0,,False
+field,medical_material:0:caption,medical_material,caption,tubes and devices,Sternotomy wires.,No sternotomy wires.,0,,False
+field,medical_material:0:findings,medical_material,findings,tubes and devices,tubes and devices: sternotomy wires.,tubes and devices: no sternotomy wires.,0,,False
+field,medical_material:1:caption,medical_material,caption,tubes and devices,Surgical clips.,No surgical clips.,0,,False
+field,medical_material:1:findings,medical_material,findings,tubes and devices,tubes and devices: surgical clips.,tubes and devices: no surgical clips.,0,,False
+field,medical_material:2:caption,medical_material,caption,tubes and devices,Cardiac pacemaker.,No cardiac pacemaker.,0,,False
+field,medical_material:2:findings,medical_material,findings,tubes and devices,tubes and devices: cardiac pacemaker.,tubes and devices: no cardiac pacemaker.,0,,False
+field,medical_material:3:caption,medical_material,caption,tubes and devices,Metallic surgical material.,No metallic surgical material.,0,,False
+field,medical_material:3:findings,medical_material,findings,tubes and devices,tubes and devices: metallic surgical material.,tubes and devices: no metallic surgical material.,0,,False

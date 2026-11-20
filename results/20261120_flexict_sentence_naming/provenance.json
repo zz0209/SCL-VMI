@@ -1,0 +1,105 @@
+{
+  "run": "20261120_flexict_sentence_naming",
+  "rows": {
+    "measured_validation.csv": 8,
+    "names.csv": 3943,
+    "sentence_calibration.csv": 284,
+    "sentence_tests.csv": 732
+  },
+  "sources": {
+    "vocabulary": {
+      "created_at": "2026-11-20T07:55:46.766829+00:00",
+      "code_sha256": "2bbe6f364d373bdabd4a79ea8e8d86ffaf6dbf3bc42f671e9e5ee58fe85fc231",
+      "config_sha256": "d3a6a356ebfcd62e976686cd33ec3eb7b75e723eb781b2a82cd7bfe6d9d9d3ad"
+    },
+    "patients": {
+      "created_at": "2026-11-20T08:52:42.042976+00:00",
+      "code_sha256": "d4dd5bf62b293838d0dade3ffdc3cf02a10bb8d144f7cc9e5d7212d1fca82290",
+      "config_sha256": "d3a6a356ebfcd62e976686cd33ec3eb7b75e723eb781b2a82cd7bfe6d9d9d3ad"
+    },
+    "calibration_scan": {
+      "created_at": "2026-11-20T08:53:33.724690+00:00",
+      "code_sha256": "4c82e480b8b03e516a7aac973ba9492f233b8fb132c8bd07c6e9b38ca7364e31",
+      "config_sha256": "d3a6a356ebfcd62e976686cd33ec3eb7b75e723eb781b2a82cd7bfe6d9d9d3ad"
+    },
+    "calibration_field": {
+      "created_at": "2026-11-20T09:02:22.779966+00:00",
+      "code_sha256": "6d118d47e493771e58916dfb867f931523b2a899dd9c5e95d192875826add7c5",
+      "config_sha256": "d3a6a356ebfcd62e976686cd33ec3eb7b75e723eb781b2a82cd7bfe6d9d9d3ad"
+    },
+    "field": {
+      "created_at": "2026-11-20T08:57:54.669969+00:00",
+      "code_sha256": "6d118d47e493771e58916dfb867f931523b2a899dd9c5e95d192875826add7c5",
+      "config_sha256": "d3a6a356ebfcd62e976686cd33ec3eb7b75e723eb781b2a82cd7bfe6d9d9d3ad",
+      "checks": {
+        "block8_vs_run_20261023": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "embedding_vs_encode_image": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "block8_vs_get_intermediate_layers": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "random_w20": {
+      "created_at": "2026-11-20T09:15:45.188029+00:00",
+      "code_sha256": "6d118d47e493771e58916dfb867f931523b2a899dd9c5e95d192875826add7c5",
+      "config_sha256": "d3a6a356ebfcd62e976686cd33ec3eb7b75e723eb781b2a82cd7bfe6d9d9d3ad",
+      "reference_check_max_abs_difference": {
+        "w20_0": 0.0,
+        "w20_1": 0.0,
+        "f40_0": 1.9073486328125e-06,
+        "f40_1": 0.0
+      }
+    },
+    "gate": {
+      "created_at": "2026-11-20T09:05:08.094085+00:00",
+      "code_sha256": "6d118d47e493771e58916dfb867f931523b2a899dd9c5e95d192875826add7c5",
+      "config_sha256": "d3a6a356ebfcd62e976686cd33ec3eb7b75e723eb781b2a82cd7bfe6d9d9d3ad"
+    },
+    "w20_naming": {
+      "created_at": "2026-11-20T09:27:51.994388+00:00",
+      "code_sha256": "6a5caea4f91e03c4296722f7726fe2dabcb3c35d80c5339b352632bf4c9dd3db",
+      "config_sha256": "d3a6a356ebfcd62e976686cd33ec3eb7b75e723eb781b2a82cd7bfe6d9d9d3ad"
+    },
+    "intervention_field": {
+      "created_at": "2026-11-20T10:05:19.435904+00:00",
+      "code_sha256": "6d118d47e493771e58916dfb867f931523b2a899dd9c5e95d192875826add7c5",
+      "config_sha256": "d3a6a356ebfcd62e976686cd33ec3eb7b75e723eb781b2a82cd7bfe6d9d9d3ad",
+      "fidelity_cosine_quantiles": [
+        0.356848818063736,
+        0.8277296423912048,
+        0.9824951648712158
+      ],
+      "fidelity_relative_error_quantiles": [
+        0.19149700850248338,
+        0.6990561187267303,
+        2.3302190303802495
+      ],
+      "zero_intervention_max_abs_difference": 1.4909077435731888e-05
+    },
+    "f40_naming_field": {
+      "created_at": "2026-11-20T10:09:05.664873+00:00",
+      "code_sha256": "6a5caea4f91e03c4296722f7726fe2dabcb3c35d80c5339b352632bf4c9dd3db",
+      "config_sha256": "d3a6a356ebfcd62e976686cd33ec3eb7b75e723eb781b2a82cd7bfe6d9d9d3ad"
+    },
+    "validation": {
+      "created_at": "2026-11-20T10:09:40.303304+00:00",
+      "code_sha256": "6a5caea4f91e03c4296722f7726fe2dabcb3c35d80c5339b352632bf4c9dd3db",
+      "config_sha256": "d3a6a356ebfcd62e976686cd33ec3eb7b75e723eb781b2a82cd7bfe6d9d9d3ad"
+    }
+  },
+  "compute": "local RTX 5070 Ti (vocabulary, patients, calibration, field, gate, naming, validation); Mayo workstation RTX 6000 Ada (random-weight whole-window tokens, field interventions)",
+  "export_config_sha256": "d3a6a356ebfcd62e976686cd33ec3eb7b75e723eb781b2a82cd7bfe6d9d9d3ad",
+  "export_code_sha256": "e08428e369dfc13409442ae782f82a5101d34ff43fb789ba0c2c43757a3db80c",
+  "exported_at": "2026-11-20T10:14:33.693951+00:00",
+  "test_used": false
+}

@@ -1,0 +1,33 @@
+{
+  "records": 200,
+  "measures": {
+    "field": {
+      "tokens": 43200,
+      "fvu": 0.07942741022081212,
+      "active_per_token": 63.98518518518519
+    },
+    "official": {
+      "tokens": 2157,
+      "fvu": 0.2260884184923043,
+      "active_per_token": 83.3667130273528
+    }
+  },
+  "forms": {
+    "field": {
+      "dictionary_gate": true,
+      "text_gate": true,
+      "calibrated_units": 6,
+      "use": true
+    },
+    "official": {
+      "dictionary_gate": false,
+      "text_gate": true,
+      "calibrated_units": 15,
+      "ratios": {
+        "fvu": 2.8464785376202917,
+        "active": 1.302906489776873
+      },
+      "use": false
+    }
+  }
+}
