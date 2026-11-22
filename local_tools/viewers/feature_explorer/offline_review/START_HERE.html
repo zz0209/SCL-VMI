@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Feature review: instructions</title>
+  <style>
+    :root{--ink:#16201f;--muted:#5a6563;--line:#d9dfdd;--surface:#f7f8f7;--panel:#fff;--accent:#1e6f6a;--soft:#e3f0ee}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+    main{max-width:860px;margin:0 auto;padding:28px 24px 60px}
+    h1{font-size:26px;margin:0 0 6px;font-weight:600}
+    h2{font-size:19px;margin:34px 0 8px;font-weight:600;border-top:1px solid var(--line);padding-top:22px}
+    h3{font-size:16px;margin:18px 0 4px;font-weight:600}
+    p,li{max-width:780px}
+    ul,ol{padding-left:22px}
+    li{margin:3px 0}
+    .lead{color:var(--muted);margin-top:0}
+    .start{display:inline-block;margin:18px 0 4px;padding:12px 22px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+    .box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:14px 0}
+    .key{background:var(--soft);border-color:#b9d8d3}
+    kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:14px;background:var(--panel)}
+    code{font-size:14px;background:#eef1f0;padding:1px 4px;border-radius:4px}
+    table{border-collapse:collapse;width:100%;margin:8px 0}
+    td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+    th{font-weight:600;color:var(--muted);font-size:14px}
+    .bar{display:inline-block;width:150px;height:10px;border-radius:2px;vertical-align:middle;background:linear-gradient(90deg,#150b37,#5b1c6e,#aa335b,#e56b38,#fbb61a,#fcffa4)}
+  </style>
+</head>
+<body>
+<main>
+  <h1>What does the AI look at? Ten image features for review</h1>
+  <p class="lead">Instructions for the offline review page of the SCL-VMI project (Sparse Concept Learning in Volumetric Medical Imaging), a student research project on lung nodule malignancy classification with pretrained 3D CT models.</p>
+
+  <div class="box key">
+    <strong>In short.</strong> Unzip the whole folder, open <code>review.html</code> in Chrome, Edge, Firefox or Safari, type your name or initials at the top, and go through the ten features. When you have finished, click <strong>Download my answers</strong> and send the downloaded file to the person who gave you this folder. Each feature takes about three minutes, about 30–45 minutes in all, and you can stop and continue later.
+  </div>
+  <a class="start" href="review.html">Open the review</a>
+
+  <h2>1. What we are asking</h2>
+  <p>We use two pretrained CT image models, VISTA3D and FMCIB, each with a classifier that separates malignant from benign lung nodules. A sparse autoencoder splits each model's internal image representation into "features", each of which responds to one kind of image content. The ten features in this review reappear every time the analysis is repeated, and their strongest cases look alike to us. Our own descriptions are those of non-clinicians. Only someone who reads chest CT can tell whether a pattern has a recognised radiological name and whether it matters for judging a nodule.</p>
+  <p>For each feature you see six cases where it responds most strongly and three nodules of the same size where it responds weakly. You first write, in a few words, what the strong cases share. Our description and the diagnoses then appear, followed by two short questions. "Nothing in common" and "can't tell" are useful answers.</p>
+  <p>In our measurements, none of these features adds confirmed information about malignancy beyond nodule size, shape, density and position. We only ask whether the patterns can be recognised and whether they matter clinically.</p>
+
+  <h2>2. Before you start</h2>
+  <ul>
+    <li><strong>Unzip the whole archive first</strong> (Windows: right-click the zip file and choose "Extract All"; Mac: double-click it). The page cannot read its images from inside the zip preview.</li>
+    <li>Use a desktop or laptop computer with a current <strong>Chrome, Edge, Firefox or Safari</strong>. A large screen helps; the page shows three image views side by side.</li>
+    <li>Nothing needs to be installed and no internet connection is needed. The page runs entirely on your computer and sends nothing anywhere.</li>
+    <li>Open <code>review.html</code> in the unzipped folder by double-clicking it, or use the "Open the review" button above. Keep all files of the folder together.</li>
+    <li>Type your name or initials in <strong>Your name</strong> at the top right. Answers are saved under this name.</li>
+  </ul>
+
+  <h2>3. The review page, from top to bottom</h2>
+  <table>
+    <tr><th style="width:26%">Part</th><th>What it shows or does</th></tr>
+    <tr><td>Top bar</td><td><strong>Your name</strong>; how many features you have answered; a link back to these instructions; <strong>Load answers file</strong> and <strong>Download my answers</strong> (section 6).</td></tr>
+    <tr><td>Feature list (left)</td><td>The ten features in three groups: on the nodule; at the edge of or around the nodule; away from the nodule. A feature is called "Feature 1", "Feature 2" and so on until you have written your first answer for it; then its name appears. "step 1 saved" and "✓ saved" show your progress.</td></tr>
+    <tr><td>Case buttons</td><td>Upper row, <strong>Strong response</strong>: Case 1 to Case 6. Lower row (dashed buttons), <strong>Weak response, same nodule size</strong>: Weak 1 to Weak 3, each matched in nodule volume to one of the strongest cases. Each button shows the nodule diameter; the diagnosis (benign or malignant) appears after your first answer.</td></tr>
+    <tr><td>First control row</td><td>Window presets <strong>Lung</strong>, <strong>Soft tissue</strong>, <strong>Bone</strong>; <strong>Image size</strong> (the whole 240 mm cube or an enlargement); for four features, <strong>Response shown</strong> (see section 4); <strong>Go to strongest response</strong> and <strong>Go to nodule</strong> move the crosshair to these points.</td></tr>
+    <tr><td>Second control row</td><td><strong>Highlight</strong> turns the colour on or off; <strong>Nodule outline</strong> turns the green outline on or off; <strong>Computed region</strong> shows the dashed box; <strong>Opacity</strong> sets how strongly the colour covers the CT; <strong>Threshold</strong> hides weak colour (some features start with a small threshold); <strong>Colour max</strong> sets the value drawn as the brightest colour, and <strong>Reset</strong> restores it.</td></tr>
+    <tr><td>Small whole-scan image</td><td>An axial and a coronal image of the whole scan through the nodule. The yellow box is the region shown in the three large views; the green circle is the nodule.</td></tr>
+    <tr><td>Status bar</td><td>The current case, and the CT value (HU) and feature response at the crosshair.</td></tr>
+    <tr><td>Three large views</td><td>Axial, coronal and sagittal sections through the crosshair, in radiological orientation: patient right and anterior are on the left of the screen. The letters at the edges (R, L, A, P, S, I) give the directions.</td></tr>
+    <tr><td>Colour bar</td><td>Response 0 <span class="bar"></span> up to the current Colour max.</td></tr>
+    <tr><td>Questions</td><td>Below the views (section 5).</td></tr>
+  </table>
+
+  <h2>4. How to read the images</h2>
+  <ul>
+    <li><strong>The grey image</strong> is a 240 mm cube of the original CT scan, resampled to 1.25 mm voxels and centred on the nodule.</li>
+    <li><strong>The colour</strong> shows how strongly the feature responds at that point: dark purple is weak, yellow is strong, and no colour means no response (or a response below the threshold).</li>
+    <li><strong>The response value has no physical unit.</strong> Compare it only within the same feature. For each feature the colour scale is the same for all of its cases (it runs up to the feature's largest response among the 256 patients we examined), so brightness can be compared between that feature's cases.</li>
+    <li><strong>Colour can appear only inside the dashed box.</strong> The model looks only at this region around the nodule, so there is no response outside it.</li>
+    <li><strong>The colour looks blocky</strong> because the model computes its features on a coarser grid than the CT, about 4 to 7 mm depending on the model and layer.</li>
+    <li><strong>The green outline</strong> is the nodule.</li>
+    <li><strong>Where a case opens:</strong> strong-response cases open at the point of strongest response; weak-response cases open at the nodule.</li>
+    <li><strong>Response shown</strong> (four features that respond away from the nodule): "Model window around the nodule" is the response inside the dashed box, as for every feature. "Tiled across the whole scan" shows the same feature computed over the whole scan, which helps to see where else it responds.</li>
+  </ul>
+  <h3>Moving through the images</h3>
+  <ul>
+    <li>Click a view to move the crosshair; the other two views follow.</li>
+    <li>The mouse wheel, the arrow keys, or the slider under each view change the slice.</li>
+    <li><kbd>Shift</kbd> + drag moves (pans) an enlarged image; a double-click resets size and position.</li>
+    <li><strong>Enlarge</strong> above a view shows that view alone; <strong>Restore</strong> returns to three views.</li>
+    <li>Holding <kbd>Space</kbd> hides the colour and the outline while you hold it.</li>
+  </ul>
+
+  <h2>5. Answering, feature by feature</h2>
+  <ol>
+    <li><strong>Look first.</strong> Open all six strong cases and the three weak cases.</li>
+    <li><strong>Question 1 (blind step).</strong> Write in a few words what the strong cases share that the weak cases lack, then click <strong>Save and show our description</strong>. This answer cannot be changed afterwards. Our description of the feature, why we show it, and the diagnosis of each case then appear.</li>
+    <li><strong>Question 2.</strong> Does our description fit the strong cases, and not the weak ones? Yes, partly, no, or can't tell.</li>
+    <li><strong>Question 3.</strong> A clinical question about this feature, for example whether lying free in the lung changes how suspicious a solid nodule looks. Yes, maybe, no, or can't tell.</li>
+    <li><strong>Question 4</strong> (optional). Anything else you notice.</li>
+    <li>Click <strong>Save answer</strong>, then <strong>Next feature →</strong>. You can go back to any feature and save again; the latest answer counts.</li>
+  </ol>
+
+  <h2>6. Saving and sending your answers</h2>
+  <ul>
+    <li>Every answer you save is kept <strong>in this browser on this computer</strong>, under your name. You can close the page and continue later: open <code>review.html</code> again in the same browser and type the same name.</li>
+    <li>When you have finished, or whenever you stop, click <strong>Download my answers</strong>. The browser saves a file named like <code>SCL-VMI_review_answers_&lt;name&gt;_&lt;date&gt;.json</code>, usually in your Downloads folder.</li>
+    <li><strong>Please send this file to the person who gave you this folder</strong>, for example as an email attachment. It is a small text file.</li>
+    <li>To continue on another computer or in another browser, copy the downloaded file there, open <code>review.html</code>, click <strong>Load answers file</strong> and choose the file.</li>
+    <li>If a yellow notice says that this browser does not keep answers, the browser blocks stored data for files opened from disk. Your answers then last only while the page is open, so download them before closing the page.</li>
+    <li>The file holds the name you typed, your written answers and choices, and the time of each save. Initials are enough as a name.</li>
+  </ul>
+
+  <h2>7. About the images and this folder</h2>
+  <ul>
+    <li>The scans are public, de-identified low-dose screening CT scans from the LUNA25 challenge, derived from the National Lung Screening Trial. No Mayo Clinic patient data are included.</li>
+    <li>Sources: "The LUNA25 Challenge: Public Training and Development set – Imaging Data", version 1.0.0, doi:10.5281/zenodo.14223624, CC BY 4.0 (the CT images); "– Annotation Data", version 1.0.0, doi:10.5281/zenodo.14673658, CC BY-NC 4.0 (nodule positions and diagnoses).</li>
+    <li>The folder holds the review page (<code>review.html</code> and <code>static/</code>), the prepared images and responses (<code>data/</code>), and a list of all files with their checksums (<code>manifest.json</code>). It contains no AI model files.</li>
+    <li>Our descriptions and the diagnoses are stored in the data files so that the page can show them after your first answer. Please use only the page, so that your first answer stays independent of ours.</li>
+  </ul>
+
+  <h2>8. If something does not work</h2>
+  <table>
+    <tr><th style="width:38%">What you see</th><th>What to do</th></tr>
+    <tr><td>"Could not read data/…"</td><td>The folder was not fully unzipped, or files were moved. Unzip the archive again and open <code>review.html</code> from the unzipped folder.</td></tr>
+    <tr><td>The views stay dark, or a message mentions WebGL2 or graphics</td><td>Turn on graphics (hardware) acceleration in the browser settings and reload, or use another of the browsers listed above.</td></tr>
+    <tr><td>"Loading images…" for a few seconds</td><td>Normal for the first opening of a case: its images are unpacked in the browser.</td></tr>
+    <tr><td>"This browser is too old…"</td><td>Update the browser, or use another current browser.</td></tr>
+    <tr><td>Earlier answers are missing</td><td>Use the same browser and the same name as before, or click <strong>Load answers file</strong> with your downloaded file.</td></tr>
+    <tr><td>Nothing happens on "Download my answers"</td><td>The browser may ask for permission to download; allow it. At least one answer must be saved first.</td></tr>
+  </table>
+  <p>Thank you very much for your time.</p>
+  <a class="start" href="review.html">Open the review</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.offline-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.offline-bar a{color:var(--accent)}
+.offline-progress{color:var(--muted)}
+#offline-download{background:var(--accent);border-color:var(--accent);color:#fff}
+#offline-load:disabled{opacity:.5;cursor:not-allowed}
+.top{flex-wrap:wrap}
+.offline-notice{margin:12px 24px 0;padding:10px 14px;border:1px solid #d6b35c;background:#fdf6e3;border-radius:6px}

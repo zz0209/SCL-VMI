@@ -10,6 +10,22 @@ function run(action){Promise.resolve().then(action).catch(report);}
 async function json(url,options){const response=await fetch(url,options);const data=await response.json();if(!response.ok)throw new Error(data.detail||`HTTP ${response.status}`);return data;}
 async function buffer(url){const response=await fetch(url);if(!response.ok)throw new Error(`Image request failed (HTTP ${response.status})`);return response.arrayBuffer();}
 async function binary(url){return new Float32Array(await buffer(url));}
+// Where the material comes from and where answers go: the review server, or the offline bundle when offline.js sets window.REVIEW_SOURCE.
+const serverSource={
+  content:()=>json('/api/review/content'),
+  async load(item,entry,scan){
+    const query=new URLSearchParams({run:item.run_id,case:entry.case,feature:item.feature});
+    const [windowMeta,ct,activity,mask,scanMeta]=await Promise.all([json(`/api/review/context/meta?${query}`),buffer(`/api/review/context/ct/${item.source}/${entry.case}`),binary(scan?`/api/review/context/scanmap?${query}`:`/api/review/context/activity?${query}`),buffer(`/api/review/context/mask/${item.source}/${entry.case}`),scan?json(`/api/review/context/scanmap/meta?${query}`):null]);
+    return {windowMeta,ct,activity,mask,scanMeta};
+  },
+  locator:(item,entry)=>`/api/review/locator/${item.source}/${entry.case}`,
+  save:record=>json('/api/review/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(record)}),
+  answers:async reviewer=>(await json(`/api/review/answers?${new URLSearchParams({reviewer})}`)).answers,
+  address:index=>`/review?feature=${index+1}`,
+  requested:()=>Number(new URLSearchParams(location.search).get('feature')),
+};
+const material=window.REVIEW_SOURCE||serverSource;
+const RENDERER_MESSAGES={webgl:'This browser cannot display the 3D images (WebGL2 is unavailable). Please use a current Chrome, Edge, Firefox or Safari with graphics acceleration enabled.',lost:'The graphics connection was interrupted. Please reload the page.',length:'The image data do not match their stated size.',upload:'The images could not be passed to the graphics card. Please reload the page.'};
 const current=()=>state.content.features[state.index];
 const caseOf=()=>current().cases[state.caseIndex];
 // A feature stays blind (no name, description or diagnoses) until the reviewer has saved what they see.
@@ -50,38 +66,37 @@ function fillForm(){
 async function saveAnswer(answer){
   const reviewer=el('reviewer').value.trim();if(!reviewer){el('reviewer').focus();throw new Error('Please enter your name at the top before saving.');}
   const record={reviewer,feature:current().key,...answer};
-  const saved=await json('/api/review/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(record)});
+  const saved=await material.save(record);
   state.answers[current().key]={...record,saved_at:saved.saved_at};el('error').hidden=true;
 }
 function selectFeature(index){
   state.index=index;state.caseIndex=0;const item=current();
   el('feature-number').textContent=`Feature ${index+1} of ${state.content.features.length}`;
-  el('responds-to').textContent=item.responds_to;el('why-shown').textContent=item.why_shown;el('question-two').textContent=`2. ${item.question}`;
+  el('responds-to').textContent=item.responds_to;el('why-shown').textContent=item.why_shown;el('question-two').textContent=`3. ${item.question}`;
   el('reading-note').textContent=item.note||'';el('reading-note').hidden=!item.note;el('note-label').hidden=!item.note;
   state.window=item.window||'lung';document.querySelectorAll('[data-window]').forEach(button=>button.classList.toggle('active',button.dataset.window===state.window));
   el('threshold').value=Math.round((item.threshold||0)*100);el('threshold-value').textContent=`${el('threshold').value}%`;
   el('zoom').value=String(item.zoom||1);state.pan={};
   el('layer-control').hidden=!state.content.whole_scan_features.includes(item.key);el('layer').value='window';
-  history.replaceState(null,'',`/review?feature=${index+1}`);featureList();caseTabs();fillForm();run(loadCase);
+  history.replaceState(null,'',material.address(index));featureList();caseTabs();fillForm();run(loadCase);
 }
 
 async function loadCase(){
   const id=++state.request,item=current(),entry=caseOf();
   el('loading').hidden=false;el('error').hidden=true;
   // A nodule-centred 240 mm cube of the whole scan; the response exists only inside the computed box.
-  const query=new URLSearchParams({run:item.run_id,case:entry.case,feature:item.feature});
   // The whole-scan layer replaces the window response with the dictionary tiled across the scan, on its own grid.
   const scan=el('layer').value==='scan';
-  const [windowMeta,ctRaw,activity,maskRaw,scanMeta]=await Promise.all([json(`/api/review/context/meta?${query}`),buffer(`/api/review/context/ct/${item.source}/${entry.case}`),binary(scan?`/api/review/context/scanmap?${query}`:`/api/review/context/activity?${query}`),buffer(`/api/review/context/mask/${item.source}/${entry.case}`),scan?json(`/api/review/context/scanmap/meta?${query}`):null]);
+  const {windowMeta,ct:ctRaw,activity,mask:maskRaw,scanMeta}=await material.load(item,entry,scan);
   if(id!==state.request)return;
   const meta=scan?{...windowMeta,map_shape:scanMeta.map_shape,map_origin:scanMeta.map_origin,map_spacing_mm:scanMeta.map_spacing_mm,whole:true}:windowMeta;
   const ct=Float32Array.from(new Int16Array(ctRaw)),mask=new Uint8Array(maskRaw);
-  if(!renderer){try{renderer=new WholeVolumeRenderer();}catch(error){throw new Error('This browser cannot display the 3D images (WebGL2 is unavailable). Please use a current Chrome, Edge or Firefox with graphics acceleration enabled.');}}
+  if(!renderer)renderer=new WholeVolumeRenderer(RENDERER_MESSAGES);
   // Weak-response cases open at the nodule: their response peak can be anywhere or absent.
   renderer.upload(meta,ct,activity,'spatial');state.meta=meta;state.mask=mask;state.nodule=centre(mask,meta.shape);state.point=entry.group==='low'?[...state.nodule]:[...meta.peak];state.pan={};
   if(state.scaleFeature!==item.key){el('scale').value=Number(meta.scale.toPrecision(4));state.scaleFeature=item.key;}
   for(const axis of [0,1,2])el(`slice-${axis}`).max=meta.shape[axis]-1;
-  showCaseLabel();el('locator').src=`/api/review/locator/${item.source}/${entry.case}`;
+  showCaseLabel();el('locator').src=material.locator(item,entry);
   el('loading').hidden=true;paint();
 }
 function showCaseLabel(){
@@ -173,15 +188,15 @@ el('questions').onsubmit=event=>{event.preventDefault();run(async()=>{
   await saveAnswer({blind:state.answers[current().key].blind,matches:form.get('matches'),relevant:form.get('relevant'),note:el('note').value});fillForm();featureList();
 });};
 el('next').onclick=()=>selectFeature((state.index+1)%state.content.features.length);
-el('reviewer').onchange=()=>run(async()=>{const reviewer=el('reviewer').value.trim();try{localStorage.setItem('nodule-review-name',reviewer);}catch(error){}state.answers=reviewer?(await json(`/api/review/answers?${new URLSearchParams({reviewer})}`)).answers:{};featureList();fillForm();caseTabs();if(state.meta)showCaseLabel();});
+el('reviewer').onchange=()=>run(async()=>{const reviewer=el('reviewer').value.trim();try{localStorage.setItem('nodule-review-name',reviewer);}catch(error){}state.answers=reviewer?await material.answers(reviewer):{};featureList();fillForm();caseTabs();if(state.meta)showCaseLabel();});
 
 run(async()=>{
-  state.content=await json('/api/review/content');
+  state.content=await material.content();
   el('page-title').textContent=state.content.title;document.title=state.content.title;
   el('intro').replaceChildren(...state.content.introduction.map(paragraph=>node('p',paragraph)));
   let saved='';try{saved=localStorage.getItem('nodule-review-name')||'';}catch(error){}
-  if(saved){el('reviewer').value=saved;state.answers=(await json(`/api/review/answers?${new URLSearchParams({reviewer:saved})}`)).answers;}
+  if(saved){el('reviewer').value=saved;state.answers=await material.answers(saved);}
   el('main').hidden=false;
-  const requested=Number(new URLSearchParams(location.search).get('feature'));
+  const requested=material.requested();
   selectFeature(Number.isInteger(requested)&&requested>=1&&requested<=state.content.features.length?requested-1:0);
 });

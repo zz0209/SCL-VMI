@@ -555,7 +555,14 @@
 !/local_tools/viewers/feature_explorer/render_review_sheets.py
 !/local_tools/viewers/feature_explorer/review_whole_maps.py
 !/local_tools/viewers/feature_explorer/render_model_review.py
+!/local_tools/viewers/feature_explorer/export_review_bundle.py
 !/local_tools/viewers/feature_explorer/REVIEW.md
+!/local_tools/viewers/feature_explorer/offline_review/
+/local_tools/viewers/feature_explorer/offline_review/*
+!/local_tools/viewers/feature_explorer/offline_review/offline.js
+!/local_tools/viewers/feature_explorer/offline_review/offline.css
+!/local_tools/viewers/feature_explorer/offline_review/START_HERE.html
+!/local_tools/viewers/feature_explorer/offline_review/README.txt
 !/local_tools/viewers/feature_explorer/static/
 /local_tools/viewers/feature_explorer/static/*
 !/local_tools/viewers/feature_explorer/static/index.html

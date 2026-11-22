@@ -1,9 +1,10 @@
 'use strict';
 class WholeVolumeRenderer {
-  constructor() {
+  constructor(messages={}) {
+    this.messages={webgl:'此浏览器无法创建 WebGL2。请启用浏览器图形加速后重新加载。',lost:'图形加速连接已中断，请重新加载页面。',length:'影像数据长度与空间尺寸不一致。',upload:'影像未能完整传入图形加速器，请重新加载页面。',...messages};
     this.canvas=document.createElement('canvas');
     const gl=this.canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true});
-    if(!gl)throw new Error('此浏览器无法创建 WebGL2。请启用浏览器图形加速后重新加载。');
+    if(!gl)throw new Error(this.messages.webgl);
     this.gl=gl;this.textures=[];
     const vertex=`#version 300 es
     void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.0-1.0,0,1);}`;
@@ -42,11 +43,11 @@ class WholeVolumeRenderer {
     gl.useProgram(program);gl.disable(gl.DITHER);this.program=program;this.locations={};
     for(const name of ['ctData','mapData','indices','axis','position','windowRange','scale','opacity','threshold'])this.locations[name]=gl.getUniformLocation(program,name);
     gl.uniform1i(this.locations.ctData,0);gl.uniform1i(this.locations.mapData,1);gl.uniform1i(this.locations.indices,2);
-    this.canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();report(new Error('图形加速连接已中断，请重新加载页面。'));});
+    this.canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();report(new Error(this.messages.lost));});
   }
   upload(meta,ct,activity,mode){
     const gl=this.gl;
-    if(ct.length!==meta.shape.reduce((a,b)=>a*b)||activity.length!==meta.map_shape.reduce((a,b)=>a*b))throw new Error('影像数据长度与空间尺寸不一致。');
+    if(ct.length!==meta.shape.reduce((a,b)=>a*b)||activity.length!==meta.map_shape.reduce((a,b)=>a*b))throw new Error(this.messages.length);
     this.meta=meta;this.ct=ct;this.activity=activity;
     for(const texture of this.textures)gl.deleteTexture(texture);
     this.textures=[];
@@ -69,7 +70,7 @@ class WholeVolumeRenderer {
     gl.activeTexture(gl.TEXTURE2);const texture=gl.createTexture();this.textures.push(texture);gl.bindTexture(gl.TEXTURE_2D,texture);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.R32I,width,3,0,gl.RED_INTEGER,gl.INT,indices);
-    if(gl.getError()!==gl.NO_ERROR)throw new Error('影像未能完整传入图形加速器，请重新加载页面。');
+    if(gl.getError()!==gl.NO_ERROR)throw new Error(this.messages.upload);
   }
   point(point){
     const shape=this.meta.shape,mapShape=this.meta.map_shape,m=point.map((value,axis)=>this.lookup[axis][value]);
