@@ -5,7 +5,8 @@ SCL-VMI feature review (offline)
    Use a current Chrome, Edge, Firefox or Safari on a desktop or laptop computer.
    Nothing needs to be installed and no internet connection is needed.
 3. Type your name or initials at the top of the review page. Each feature takes about three minutes.
-4. When you have finished, click "Download my answers" and send the downloaded .json file
+   The features are listed in order of priority: with only about ten minutes, do the first two or three.
+4. When you stop, click "Download my answers" and send the downloaded .json file
    to the person who gave you this folder.
 
 The CT scans are public, de-identified LUNA25 challenge data (doi:10.5281/zenodo.14223624, CC BY 4.0;

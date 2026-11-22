@@ -21,6 +21,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,canvas:focus-vis
 .features button[aria-current="true"]{background:var(--accent-soft);border-color:var(--accent)}
 .features .number{font-variant-numeric:tabular-nums;color:var(--muted)}
 .features .done{color:var(--done);font-size:13px}
+.features .where{display:block;font-size:12px;color:var(--muted)}
 .eyebrow{margin:0;color:var(--muted);font-size:13px}
 .feature-head h2{margin:2px 0 8px;font-size:22px;font-weight:600}
 .feature-text{display:grid;grid-template-columns:170px 1fr;gap:4px 16px;margin:0 0 14px;max-width:900px}

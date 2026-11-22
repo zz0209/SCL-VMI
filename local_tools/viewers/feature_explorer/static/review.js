@@ -33,18 +33,21 @@ const revealed=item=>Boolean(state.answers[item.key]?.blind);
 const caseText=(item,entry,number)=>`${entry.group==='high'?'Case':'Weak'} ${number}${revealed(item)?` · ${entry.diagnosis}`:''} · ${entry.diameter_mm} mm`;
 
 function featureList(){
-  const sections=Object.entries(state.content.groups).map(([group,title])=>{
-    const section=node('section',null,'feature-group'),list=node('ol');section.append(node('h3',title),list);
-    state.content.features.forEach((item,index)=>{
-      if(item.group!==group)return;
-      const button=node('button');button.setAttribute('aria-current',String(index===state.index));
-      const saved=state.answers[item.key],status=saved?.matches||saved?.relevant?'✓ saved':saved?.blind?'step 1 saved':'';
-      button.append(node('span',String(index+1),'number'),node('span',revealed(item)?item.name:`Feature ${index+1}`),node('span',status,'done'));
-      button.onclick=()=>selectFeature(index);const entry=node('li');entry.append(button);list.append(entry);
-    });
-    return section;
+  const list=node('ol');
+  state.content.features.forEach((item,index)=>{
+    const button=node('button');button.setAttribute('aria-current',String(index===state.index));
+    const saved=state.answers[item.key],status=saved?.matches||saved?.relevant?'✓ saved':saved?.blind?'step 1 saved':'';
+    const label=node('span');label.append(node('span',revealed(item)?item.name:`Feature ${index+1}`),node('span',state.content.groups[item.group],'where'));
+    button.append(node('span',String(index+1),'number'),label,node('span',status,'done'));
+    button.onclick=()=>selectFeature(index);const entry=node('li');entry.append(button);list.append(entry);
   });
-  el('feature-list').replaceChildren(...sections);
+  el('feature-list').replaceChildren(node('h3','In order of priority'),list);
+}
+// The page shows the features in the priority order of the material; its features array keeps the original order, which other analyses index.
+function prioritised(content){
+  const byKey=new Map(content.features.map(item=>[item.key,item]));
+  if(content.order.length!==byKey.size||new Set(content.order).size!==byKey.size||content.order.some(key=>!byKey.has(key)))throw new Error('The review material lists an invalid feature order.');
+  return {...content,features:content.order.map(key=>byKey.get(key))};
 }
 function caseTabs(){
   const rows={high:[],low:[]};
@@ -191,7 +194,7 @@ el('next').onclick=()=>selectFeature((state.index+1)%state.content.features.leng
 el('reviewer').onchange=()=>run(async()=>{const reviewer=el('reviewer').value.trim();try{localStorage.setItem('nodule-review-name',reviewer);}catch(error){}state.answers=reviewer?await material.answers(reviewer):{};featureList();fillForm();caseTabs();if(state.meta)showCaseLabel();});
 
 run(async()=>{
-  state.content=await material.content();
+  state.content=prioritised(await material.content());
   el('page-title').textContent=state.content.title;document.title=state.content.title;
   el('intro').replaceChildren(...state.content.introduction.map(paragraph=>node('p',paragraph)));
   let saved='';try{saved=localStorage.getItem('nodule-review-name')||'';}catch(error){}

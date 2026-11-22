@@ -139,6 +139,8 @@ def check(bundle, server):
     # Every stored array and metadata record must equal what the running review server returns for the same request.
     content = json.loads(read_text_payload(bundle / "data/content.js", "REVIEW_BUNDLE.setContent("))
     served = json.loads(fetch(f"{server}/api/review/content"))
+    # Title, introduction, groups and the priority order; whole_scan_features is limited to the bundled features in a smoke build.
+    assert {key: value for key, value in content.items() if key not in ("features", "whole_scan_features", "bundle")} == {key: value for key, value in served.items() if key not in ("features", "whole_scan_features")}
     for item, reference in zip(content["features"], served["features"]):
         assert {key: value for key, value in item.items() if key != "cases"} == {key: value for key, value in reference.items() if key != "cases"}, item["key"]
         assert [{key: value for key, value in entry.items() if key != "files"} for entry in item["cases"]] == reference["cases"][:len(item["cases"])], item["key"]
