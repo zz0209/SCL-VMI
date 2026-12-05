@@ -27,6 +27,7 @@ REPOSITORIES = {
     "automsc": "FLARE-MedFM/FLARE-AutoMSC-Val-Baseline",
     "nnfoundation_cnn": "MIC-DKFZ/nnFoundationCNN",
     "nnfoundation_vit": "MIC-DKFZ/nnFoundationViT",
+    "qwen3_embedding": "Qwen/Qwen3-Embedding-0.6B",
 }
 
 
@@ -105,6 +106,7 @@ def main():
                 "automsc": ["automsc_baseline.tar.gz", "README.md", "LICENSE*"],
                 "nnfoundation_cnn": ["checkpoint_final.pth", "adaptation_plan.json", "README.md"],
                 "nnfoundation_vit": ["checkpoint_final.pth", "adaptation_plan.json", "README.md"],
+                "qwen3_embedding": ["*.json", "*.txt", "model.safetensors", "README.md"],
             }[name]
             directory = destination / name / info.sha
             download_directory = Path("\\\\?\\" + str(directory.resolve())) if os.name == "nt" else directory

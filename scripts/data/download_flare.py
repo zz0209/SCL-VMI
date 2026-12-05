@@ -1,4 +1,3 @@
-"""Download the complete pinned Hub snapshot and verify every published file."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -8,7 +7,6 @@ import re
 from pathlib import Path
 import shutil
 import sys
-import time
 from datetime import datetime, timezone
 
 WORKSPACE = Path(__file__).resolve().parents[2]
@@ -56,6 +54,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--preflight-only', action='store_true')
     mode.add_argument('--verify-only', action='store_true')
+    mode.add_argument('--smoke-test', action='store_true')
     args = parser.parse_args()
     storage = json.loads((WORKSPACE/'configs/storage.local.json').read_text(encoding='utf-8'))
     inventory = json.loads((WORKSPACE/'data/manifests/flare_automsc_remote_inventory.json').read_text(encoding='utf-8'))
@@ -75,7 +74,7 @@ def main():
     for env, key in [('HF_HOME','hf_home'),('HF_HUB_CACHE','hf_hub_cache'),('HF_XET_CACHE','hf_xet_cache'),('TEMP','temp_root'),('TMP','temp_root')]:
         os.environ[env] = storage[key]
     os.environ['HF_XET_CHUNK_CACHE_SIZE_BYTES'] = '0'
-    os.environ['HF_HUB_DISABLE_PROGRESS_BARS'] = '1'
+    os.environ['HF_HUB_DISABLE_PROGRESS_BARS'] = '0'
     os.environ['HF_HUB_DOWNLOAD_TIMEOUT'] = '120'
     from huggingface_hub import HfApi, RepoFile, get_hf_file_metadata, hf_hub_url, snapshot_download
     from huggingface_hub.errors import GatedRepoError, HfHubHTTPError, LocalTokenNotFoundError
@@ -111,8 +110,7 @@ def main():
         if args.preflight_only:
             status('access_ready')
             return 0
-        # The anonymous gated-repository tree replaces LFS hashes with '*'.
-        # Fetch authoritative hashes after login, before transferring large files.
+        # The anonymous gated tree hides LFS hashes; fetch them after login and check them against the pinned inventory before transfer.
         manifest_path = status_path.parent/f'flare_authenticated_inventory_{inventory["revision"]}.json'
         if manifest_path.is_file():
             authenticated = json.loads(manifest_path.read_text(encoding='utf-8'))
@@ -132,6 +130,18 @@ def main():
         check_inventory(inventory, authenticated)
         atomic_json(manifest_path, authenticated)
         inventory['files'] = authenticated['files']
+        if args.smoke_test:
+            selected = {}
+            for entry in inventory['files']:
+                path = Path(entry['path'])
+                if path.name.endswith('.nii.gz'):
+                    channel = path.name.removesuffix('.nii.gz').rsplit('_', 1)[-1]
+                    key = (str(path.parent), channel if channel.isdigit() and len(channel) == 4 else 'label')
+                    selected.setdefault(key, entry)
+                elif not any(parent.startswith('images') or parent.startswith('labels') for parent in path.parts):
+                    selected.setdefault((str(path.parent), path.suffix), entry)
+            inventory['files'] = list(selected.values())
+            status('smoke_test', selected_files=len(inventory['files']), selected_bytes=sum(e['size'] for e in inventory['files']))
         already = sum(e['size'] for e in inventory['files'] if safe_file(snapshot,e['path']).is_file() and safe_file(snapshot,e['path']).stat().st_size == e['size'])
         required = max(0,inventory['total_bytes']-already) + 20*2**30
         if not args.verify_only and shutil.disk_usage(storage['storage_root']).free < required:
@@ -139,22 +149,16 @@ def main():
             return 13
         if not args.verify_only:
             status('downloading', previously_present_bytes=already)
-            for attempt in range(1,4):
-                try:
-                    snapshot_download(repo_id=inventory['repo_id'],repo_type='dataset',revision=inventory['revision'],
-                                      local_dir=snapshot,max_workers=config['max_workers'])
-                    break
-                except GatedRepoError:
-                    status('blocked_access',reason='Gated access was rejected during transfer.')
-                    return 10
-                except Exception as exc:
-                    status('download_retry' if attempt<3 else 'download_failed',attempt=attempt,error_type=type(exc).__name__)
-                    if attempt == 3: return 14
-                    time.sleep(10*attempt)
+            # The extended-length path prefix keeps long Hub temporary file names below the Windows path limit.
+            download_dir = Path('\\\\?\\' + str(snapshot.resolve())) if os.name == 'nt' else snapshot
+            snapshot_download(repo_id=inventory['repo_id'],repo_type='dataset',revision=inventory['revision'],
+                              local_dir=download_dir,max_workers=config['max_workers'],
+                              allow_patterns=[e['path'] for e in inventory['files']] if args.smoke_test else None)
         status('verifying',verified_files=0,verified_bytes=0)
         verified_bytes = 0
         errors = []
-        receipt = status_path.parent/f'flare_verification_{inventory["revision"]}.jsonl'
+        run_time = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+        receipt = status_path.parent/f'flare_verification_{inventory["revision"]}_{run_time}.jsonl'
         with receipt.open('w',encoding='utf-8') as stream:
             for i,entry in enumerate(inventory['files'],1):
                 path = safe_file(snapshot,entry['path'])
@@ -168,12 +172,12 @@ def main():
                 if valid: verified_bytes += entry['size']
                 else: errors.append(entry['path'])
                 if i % 250 == 0: status('verifying',verified_files=i-len(errors),verified_bytes=verified_bytes,failed_files=len(errors))
-        status('complete' if not errors else 'verification_failed',verified_files=len(inventory['files'])-len(errors),
+        status(('smoke_passed' if args.smoke_test else 'complete') if not errors else 'verification_failed',verified_files=len(inventory['files'])-len(errors),
                verified_bytes=verified_bytes,failed_files=len(errors),verification_receipt=str(receipt))
         return 0 if not errors else 15
     except Exception as exc:
         status('failed',error_type=type(exc).__name__)
-        return 16
+        raise
     finally:
         lock.release()
 

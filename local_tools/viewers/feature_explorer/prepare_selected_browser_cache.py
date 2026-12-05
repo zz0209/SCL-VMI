@@ -12,7 +12,40 @@ from filelock import FileLock
 from sclvmi.context import ROOT, context, read_json, sha256, timestamp, write_json
 
 
+def retained_consolidated_cache(source, destination, smoke_features):
+    root = source.parents[2]
+    manifest_path = root / 'storage_consolidation.json'
+    if smoke_features or destination.resolve() != (root / 'browser_cache').resolve() or not manifest_path.exists():
+        return None
+    manifest = read_json(manifest_path)
+    assert manifest['state'] in ['linked', 'completed']
+    row = next(row for row in manifest['entries'] if Path(row['source']['path']) == source)
+    target = destination / source.parent.name / source.name
+    assert Path(row['target']['path']) == target
+    for path, expected in [(source, row['link']), (target, row['target'])]:
+        info = path.stat()
+        assert info.st_size == expected['bytes'] and info.st_mtime_ns == expected['mtime_ns']
+    assert sha256(source) == row['link_sha256']
+    assert sha256(source.with_suffix('.json')) == row['source_receipt_sha256']
+    assert sha256(target.with_suffix('.json')) == row['target_receipt_sha256']
+    receipt = read_json(target.with_suffix('.json'))
+    assert receipt['state'] == 'completed' and receipt['identity']['smoke_features'] == 0
+    assert receipt['sha256'] == row['target_sha256']
+    with h5py.File(source, 'r') as linked:
+        assert linked.attrs['status'] == 'completed'
+        for name in ['values', 'maximum']:
+            link = linked.get(name, getlink=True)
+            assert isinstance(link, h5py.ExternalLink)
+            assert (source.parent / link.filename).resolve() == target.resolve()
+            assert link.path == '/' + name
+            assert list(linked[name].shape) == row['layouts'][name]['shape']
+    return receipt
+
+
 def prepare(source, destination, smoke_features):
+    retained = retained_consolidated_cache(source, destination, smoke_features)
+    if retained is not None:
+        return retained
     target = destination / source.parent.name / source.name
     target.parent.mkdir(parents=True, exist_ok=True)
     receipt = target.with_suffix('.json')
@@ -81,6 +114,11 @@ def main():
     assert sources and all(path.with_suffix('.json').exists() for path in sources)
     if args.run is None and args.case is None:
         assert len(sources) == 144
+    if not args.smoke_features and destination.resolve() == (root / 'browser_cache').resolve() and (root / 'storage_consolidation.json').exists():
+        rows = [retained_consolidated_cache(path, destination, 0) for path in sources]
+        assert all(row is not None for row in rows)
+        print({'state': 'completed', 'files': len(rows), 'bytes': sum(row['bytes'] for row in rows), 'storage': 'verified_consolidated_cache'}, flush=True)
+        return
     required = args.workers * (max(path.stat().st_size for path in sources) + 2 * 1024**3)
     assert psutil.virtual_memory().available > required
     identity = {'generator_sha256': sha256(__file__), 'source_request_sha256': sha256(root / 'maps/request.json'), 'precision': 'Exact float16', 'compression': 'lzf', 'chunking': 'One complete feature per chunk', 'smoke_features': args.smoke_features, 'files': [path.relative_to(root).as_posix() for path in sources]}

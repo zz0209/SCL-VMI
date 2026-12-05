@@ -8,5 +8,6 @@
   "fmcib": {"url": "https://zenodo.org/records/10528450/files/model_weights.torch?download=1", "revision": "10528450", "bytes": 738451713, "md5": "b645e4d99c12adbabd198c12f22efaa4", "license": "CC BY 4.0 weights; MIT code"},
   "nnfoundation_cnn": {"repo_id": "MIC-DKFZ/nnFoundationCNN", "revision": "f443c09319988e833b3d9589bf95909e4443d7b2", "license": "CC-BY-SA-4.0 weights; nnssl and nnU-Net Apache-2.0 code", "paper": "arXiv:2609.26924"},
   "nnfoundation_vit": {"repo_id": "MIC-DKFZ/nnFoundationViT", "revision": "c691f2115140458ec64017712eb8ebbc8dde6ae4", "license": "CC-BY-SA-4.0 weights; nnssl and nnU-Net Apache-2.0 code", "paper": "arXiv:2609.26924"},
+  "qwen3_embedding": {"repo_id": "Qwen/Qwen3-Embedding-0.6B", "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3", "license": "Apache-2.0", "use": "text tower architecture and tokenizer of FlexiCT-3D-VLM; the trained text weights and projection come from ct_3d_vlm.pth"},
   "flexict": {"code": "https://github.com/ricklisz/FlexiCT", "revision": "fd74ac06a31813fe02805674e96f811e9b2a5c43", "google_drive": {"ct_3d_teacher.pth": "1Y599UnO4ab-vJCVhn5eOI8fECoHVWRyv", "ct_3d_vlm.pth": "1VXKbaIaViTXq26k8FfcscC5wxh7VxKrm"}, "license": "MIT code; CC-BY-NC-ND-4.0 checkpoints (research use, no redistribution of derived weights)", "paper": "arXiv:2605.21906"}
 }
