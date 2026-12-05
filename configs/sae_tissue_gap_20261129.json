@@ -1,0 +1,15 @@
+{
+  "run_id": "20261129_sae_tissue_gap",
+  "sites": {"fmcib": ["layer2", 3015], "vista": ["stage2", 202], "flexict_3d": ["f32_b10", null]},
+  "population": "One previously designated LUNA25 nodule per patient. Train and development only. The FMCIB and VISTA3D candidates are historical, development-informed. This is an exploratory development experiment.",
+  "tissue": "contact__margin_0_4mm_air_fraction",
+  "groups": "Lower and upper training tertiles of measured air fraction in the 0-4 mm surrounding ring. Drop the middle. These are tissue-composition groups, not anatomically verified pleural-contact classes.",
+  "pairing": "Development, without replacement. Optimal maximum-cardinality bipartite assignment, then minimum squared distance in units of the calipers. Volume ratio <=1.25 and mean nodule attenuation difference <=40 HU. No classifier scores or labels enter matching.",
+  "activation": "Patient mean SAE activation at tokens with signed surface distance <=4 mm. Training prevalence and RMS conditioned on positive activation determine control matching.",
+  "flex_selection": "Among cross-seed recurrent features (>=6 reappearances, no development-live filter), active in >=30 training patients, choose strongest absolute partial rank correlation with the tissue measure, adjusting log-volume and mean nodule HU. Both deterministic training halves must agree in sign and reach abs(r)>=0.20. If none pass, report absent.",
+  "control": "One real feature ablated at a time from the same trained dictionary. Recurrent, >=30 active training patients. Exclude target. Calipers: prevalence difference <=0.15 and conditional RMS ratio in [0.5,2]. Sample without replacement up to 20 from the nearest 30 by squared distance in these caliper units. If none qualify, report no matched comparison. Do not exclude other tissue features.",
+  "seed": 20261129,
+  "bootstrap": 5000,
+  "outcome": "Malignancy logit, mean paired high-air minus low-air gap. Primary shrinkage = abs(original gap)-abs(ablated gap); positive means closer. Compare with median shrinkage over matched controls. Resample patient pairs together across conditions. Conditional intervals for the selected controls. Also report signed gaps, balance, control quality and original-probability agreement.",
+  "verification": "Maximum absolute original probability disagreement with saved predictor <=0.005. Fixed head and dictionary, zero only the chosen feature contribution in all spatial positions, preserve residual. Smoke uses 3 matched pairs; full run reuses the exact train-based rule."
+}

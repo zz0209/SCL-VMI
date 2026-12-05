@@ -1,0 +1,183 @@
+{
+  "lidc_pairs": {
+    "cutoffs": [
+      0.0,
+      0.2266666666666666
+    ],
+    "eligible_high_low": [
+      328,
+      80
+    ],
+    "pairs": 60,
+    "balance": {
+      "contact__margin_0_4mm_outside_lung_fraction": {
+        "high_mean": 0.0,
+        "low_mean": 0.34423638245666177,
+        "max_paired_abs_difference": 0.9084219133278822,
+        "smd": -4.601499474433765
+      },
+      "volume_mm3": {
+        "high_mean": 5.83585157178849,
+        "low_mean": 5.829123973298731,
+        "max_paired_abs_difference": 0.19778064544294827,
+        "smd": 0.004835930133047241
+      },
+      "hu_mean": {
+        "high_mean": -107.1906047185262,
+        "low_mean": -102.04509390195211,
+        "max_paired_abs_difference": 38.68006134033203,
+        "smd": -0.0295540442281662
+      }
+    },
+    "median_malignancy_rating": {
+      "in_lung": 3.2666666666666666,
+      "boundary": 3.1333333333333333
+    },
+    "lidc_halves": {
+      "confirmation": 64,
+      "discovery": 56
+    }
+  },
+  "fmcib_development": {
+    "roi_ordering": {
+      "sae_3015": {
+        "boundary_higher": 0.06557377049180328,
+        "boundary_lower": 0.9344262295081968
+      },
+      "raw": {
+        "boundary_higher": 0.03278688524590164,
+        "boundary_lower": 0.9672131147540983
+      },
+      "dense": {
+        "boundary_higher": 1.0,
+        "boundary_lower": 0.0
+      }
+    },
+    "mean_edit_rms": {
+      "sae_zero_3015": 2.6834593262584483,
+      "raw_zero": 2.4296987408497293,
+      "dense_mean": 3.3713938877230785,
+      "dense_zero": 3.5194011555343376,
+      "decoder_mean": 11.025799411242126
+    }
+  },
+  "fmcib_lidc": {
+    "roi_ordering": {
+      "sae_3015": {
+        "boundary_higher": 0.05,
+        "boundary_lower": 0.95
+      },
+      "raw": {
+        "boundary_higher": 0.03333333333333333,
+        "boundary_lower": 0.9666666666666667
+      },
+      "dense": {
+        "boundary_higher": 1.0,
+        "boundary_lower": 0.0
+      }
+    },
+    "mean_edit_rms": {
+      "sae_zero_3015": 3.417741231371959,
+      "raw_zero": 2.738168763120969,
+      "dense_mean": 3.350337326526642,
+      "dense_zero": 3.553803143898646,
+      "decoder_mean": 11.84301906824112
+    },
+    "rating_context": {
+      "mean_rating_in_lung": 3.2666666666666666,
+      "mean_rating_boundary": 3.1333333333333333,
+      "rating_difference": {
+        "value": 0.13333333333333333,
+        "ci95": [
+          -0.08333333333333333,
+          0.35
+        ]
+      },
+      "spearman_score_vs_rating_difference_baseline": -0.07506355255010556,
+      "spearman_score_vs_rating_difference_after_removal": -0.048893823872735685
+    },
+    "endpoints": {
+      "P1": true,
+      "P2": true,
+      "P3": true,
+      "P4": true
+    },
+    "verdict": "replication_holds"
+  },
+  "vista_development": {
+    "roi_ordering": {
+      "sae_202": {
+        "boundary_higher": 0.1721311475409836,
+        "boundary_lower": 0.8278688524590164
+      },
+      "sae_567": {
+        "boundary_higher": 0.8852459016393442,
+        "boundary_lower": 0.11475409836065574
+      },
+      "raw": {
+        "boundary_higher": 0.11475409836065574,
+        "boundary_lower": 0.8852459016393442
+      },
+      "dense": {
+        "boundary_higher": 1.0,
+        "boundary_lower": 0.0
+      }
+    },
+    "mean_edit_rms": {
+      "sae_zero_202": 2.467303975683744,
+      "sae_zero_567": 3.99548831142363,
+      "raw_zero": 2.581278142381887,
+      "dense_mean": 2.806774158946803,
+      "dense_zero": 2.9629118247110338,
+      "decoder_mean": 4.163371684121304
+    }
+  },
+  "vista_lidc": {
+    "roi_ordering": {
+      "sae_202": {
+        "boundary_higher": 0.08333333333333333,
+        "boundary_lower": 0.9166666666666666
+      },
+      "sae_567": {
+        "boundary_higher": 0.8166666666666667,
+        "boundary_lower": 0.18333333333333332
+      },
+      "raw": {
+        "boundary_higher": 0.08333333333333333,
+        "boundary_lower": 0.9166666666666666
+      },
+      "dense": {
+        "boundary_higher": 0.9833333333333333,
+        "boundary_lower": 0.016666666666666666
+      }
+    },
+    "mean_edit_rms": {
+      "sae_zero_202": 2.6316202441851297,
+      "sae_zero_567": 4.06283189256986,
+      "raw_zero": 2.5518684367338818,
+      "dense_mean": 2.758203464746475,
+      "dense_zero": 2.9455279032389323,
+      "decoder_mean": 4.22291532754898
+    },
+    "rating_context": {
+      "mean_rating_in_lung": 3.2666666666666666,
+      "mean_rating_boundary": 3.1333333333333333,
+      "rating_difference": {
+        "value": 0.13333333333333333,
+        "ci95": [
+          -0.08333333333333333,
+          0.35
+        ]
+      },
+      "spearman_score_vs_rating_difference_baseline": 0.042144938457570655,
+      "spearman_score_vs_rating_difference_after_removal": 0.03673443960153118
+    },
+    "endpoints": {
+      "P1": true,
+      "P2": true,
+      "P3": true,
+      "P4": true
+    },
+    "verdict": "replication_holds"
+  }
+}

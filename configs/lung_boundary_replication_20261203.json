@@ -1,0 +1,66 @@
+{
+  "run_id": "20261203_lung_boundary_replication",
+  "written_before_results": "2026-12-03 04:05 EST, before any LIDC pair, dense direction or edited score of this run was computed. Inputs reused from earlier runs: the LUNA25 members and 61 development pairs of 20261129_sae_tissue_gap_anatomical, the training blocks and selections of 20261129_sae_raw_channel_tissue, the LIDC crops, contact measures, references and cached encoder activations of 20261019_sae_lidc.",
+  "question": "Removing FMCIB layer2 SAE feature 3015 shrank the frozen classifier's score gap between size- and density-matched nodules fully inside the segmented lung and nodules near the lung boundary by 0.455 logit on 61 LUNA25 development pairs, while removing the native channel selected by the same training rule did not. Two open points: (1) the lung-boundary grouping was a secondary rule and the development patients were used before, so the result needs an independent cohort; (2) the comparison used one native channel, and a dense direction over all native channels fitted on training patients is the stronger baseline. This run tests both, on LIDC-IDRI (independent dataset, never used for any score-gap analysis) and on the same 61 LUNA25 development pairs.",
+  "hypotheses": {
+    "replication": "On LIDC-IDRI pairs built with the LUNA25 rule, the fixed LUNA25 FMCIB classifier scores the fully intrapulmonary nodule higher than its boundary partner, removing feature 3015 shrinks this gap, more than removing native channel 445 at equal per-patient edit size, and more than 32 equal-size random dictionary directions.",
+    "dense_baseline": "At equal per-patient edit size, removing feature 3015 shrinks the gap more than removing the training-fitted dense lung-boundary direction over all native channels."
+  },
+  "data": {
+    "luna25": "members.csv of run 20261129_sae_tissue_gap_anatomical: 1,264 training and 422 development patients, one nodule each; the 61 development pairs of that run, in their saved order (pairs.npz of its fmcib folder). The LUNA25 test split is not used.",
+    "lidc": "the 582 member nodules of run 20261019_sae_lidc (one per patient, 3 or 4 readers, both halves). Volume and mean HU: the 'references' block of each case geometry file, computed by sae_context.nodule_references on the target component of the 50 % consensus mask, as for LUNA25. Lung-boundary measure: contact_margin_0_4mm_outside_lung_fraction of the LIDC members table, the same code and settings as the LUNA25 contact__margin_0_4mm_outside_lung_fraction. Encoder activations: the cached FMCIB layer2 and VISTA3D stage2 arrays of that run (trained encoders), with their grid distance maps."
+  },
+  "pairs": {
+    "lidc_rule": "in-lung group: outside-lung fraction of the 0-4 mm shell equal to 0; boundary group: at least the LUNA25 cutoff, the median of the nonzero training fractions (recomputed from the LUNA25 members, 0.2267 in run 20261129). Volume ratio at most 1.25 and mean HU difference at most 40 HU; optimal assignment (scipy linear_sum_assignment) that first maximises the number of valid pairs and then minimises (log volume ratio / log 1.25)^2 + (HU difference / 40)^2; no nodule reused. This is the rule of tissue_gap_20261129.matched_pairs with the training cutoff fixed from LUNA25.",
+    "minimum_pairs": "at least 20 LIDC pairs; with fewer, the LIDC analysis is reported as not testable",
+    "luna25_development": "the saved 61 pairs; baseline paired logit differences must replay the saved values within 5e-4 (FMCIB, VISTA3D)"
+  },
+  "components": {
+    "fmcib": {"site": "layer2", "dictionary": "nodule-interpretation dictionary, seed 2025 (nodule75)", "sae_features": [3015], "raw_channel": 445, "primary_feature": 3015, "source": "training selection of run 20261129_sae_raw_channel_tissue"},
+    "vista": {"site": "stage2", "dictionary": "nodule-interpretation dictionary, seed 2025 (nodule16x)", "sae_features": [202, 567], "raw_channel": 88, "primary_feature": 202, "source": "202 is the prior tissue-gap feature; 567 and 88 are the training selections of run 20261129_sae_raw_channel_tissue"}
+  },
+  "dense_direction": {
+    "inputs": "per training patient, the mean of each native channel over tokens within 4 mm of the nodule (the stored training blocks of run 20261129_sae_raw_channel_tissue, columns after the dictionary width)",
+    "target": "contact__margin_0_4mm_outside_lung_fraction",
+    "fit": "ordinary least squares residualisation of the target and of every channel on [1, log volume, mean HU]; channels with residual standard deviation below 1e-8 are dropped; residual channels divided by their standard deviation; sklearn RidgeCV with alphas = 10^linspace(-2, 5, 71) and 5-fold KFold(shuffle=True, random_state=20261203)",
+    "direction": "u = beta / sigma over the kept channels (zero elsewhere), normalised to unit length; its sign is irrelevant for the edits",
+    "reported": "cross-validated R^2 of the fit; partial Spearman of the projection of the ROI means on u with the target (log volume and mean HU as covariates) on all training patients and on the two fixed training halves of run 20261129; cosine between u and the decoder direction of each SAE feature; development pair ordering by the projection"
+  },
+  "edits": {
+    "scope": "every token of the window; the frozen downstream layers and classifier head are unchanged",
+    "sae_zero": "x_t - z_f(t) d_f, with z_f the dictionary code and d_f = W_dec[f] * scale; the reconstruction residual is kept",
+    "raw_zero": "native channel c set to 0 at every token",
+    "dense_mean": "x_t - ((x_t . u) - m . u) u, with m the all-token training mean vector of the native channels (global sums of the training blocks)",
+    "dense_zero": "x_t - (x_t . u) u",
+    "decoder_mean": "x_t - ((x_t . e) - m . e) e, with e = d_f / |d_f| of the primary feature: the same dense projection along the SAE decoder direction",
+    "equal_norm": "for the comparisons (sae_zero, raw_zero) and (sae_zero, dense_mean): per patient, the edit with the larger root-mean-square token norm is scaled down to the smaller one; realised norms are checked",
+    "random_directions": "32 other stable features of the same dictionary (FMCIB: the ids of run 20261129 dose_control, seed 20261129; VISTA3D: numpy default_rng(20261203) choice from the stable features other than 202 and 567); the primary feature's own code z_f(t) times the other feature's decoder direction rescaled to |d_f|"
+  },
+  "statistics": {
+    "pair_difference": "logit(in-lung nodule) - logit(boundary nodule) for each edit",
+    "gap": "mean pair difference",
+    "shrinkage": "|baseline gap| - |edited gap|; positive means the two groups move closer",
+    "comparisons": "difference of shrinkages between two edits on the same pairs",
+    "random_excess": "shrinkage of the primary feature minus the median shrinkage of the 32 random directions",
+    "intervals": "5,000 bootstrap draws of whole pairs, numpy default_rng(20261203), 95 % percentile intervals; intervals are conditional on the components fixed before this run",
+    "descriptive": "relative shrinkage; mean edit norms; pair ordering agreement of the ROI activations; on LIDC, the median reader malignancy rating of each group and the Spearman correlation of pair score differences with pair rating differences, before and after removing the primary feature"
+  },
+  "endpoints": {
+    "primary_lidc_fmcib": ["P1 baseline gap interval above 0", "P2 sae_zero shrinkage of 3015 interval above 0", "P3 equal-norm shrinkage of 3015 minus 445 interval above 0", "P4 random_excess of 3015 interval above 0"],
+    "dense": ["D1 equal-norm shrinkage of the primary feature minus dense_mean, on LUNA25 development and on LIDC, per model"],
+    "secondary": ["the same quantities for VISTA3D 202 and 567 and native channel 88", "dense_zero and decoder_mean shrinkages", "all quantities on the LUNA25 development pairs"]
+  },
+  "interpretation": {
+    "replication_holds": "P1, P2, P3 and P4 all hold",
+    "not_testable": "fewer than 20 LIDC pairs, or P1 fails (no score gap to explain)",
+    "replication_fails": "P1 holds and P2 or P3 fails",
+    "dense_reading": "D1 above 0 on both cohorts: the SAE feature moves the score gap more than the best supervised dense direction of the same edit size. D1 below 0 on both: a supervised dense direction does at least as well, and the SAE advantage is over single native channels only. Otherwise: no clear difference.",
+    "limits": "VISTA3D lists LIDC-IDRI and NLST among its pretraining sources; FMCIB pretraining used DeepLesion. The edits measure the fixed model's scores, not disease or clinical value."
+  },
+  "smoke": "3 LIDC pairs and 3 LUNA25 development pairs per model through every stage, with all checks, before the full runs",
+  "checks": ["LUNA25 baseline and sae_zero pair differences replay the saved values of run 20261129 within 5e-4; raw_zero within 5e-3", "LUNA25 baseline probabilities equal the stored predictions within 5e-3", "realised equal-norm edit norms equal the target within relative 2e-5", "all logits finite"],
+  "compute": "local RTX 5070 Ti through the resource-manager gpu-0 lease; pipeline environment",
+  "seed": 20261203,
+  "bootstrap": 5000,
+  "test_used": false
+}

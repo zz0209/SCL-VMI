@@ -1,0 +1,542 @@
+{
+  "Low attenuation/fmcib": {
+    "match": {
+      "cutoffs": [
+        0.0034217279726260984,
+        0.04342984409799547
+      ],
+      "eligible_high_low": [
+        148,
+        130
+      ],
+      "pairs": 87,
+      "balance": {
+        "contact__margin_0_4mm_air_fraction": {
+          "high_mean": 0.1419557849729465,
+          "low_mean": 0.0006546724624723816,
+          "max_paired_abs_difference": 0.5898039215686275,
+          "smd": 1.785107293278138
+        },
+        "volume_mm3": {
+          "high_mean": 5.152247618226271,
+          "low_mean": 5.1561347823250765,
+          "max_paired_abs_difference": 0.2194590963935985,
+          "smd": -0.0027852599013709995
+        },
+        "hu_mean": {
+          "high_mean": -301.5600792238082,
+          "low_mean": -300.21861582788927,
+          "max_paired_abs_difference": 36.94189453125,
+          "smd": -0.010848353115132442
+        }
+      }
+    },
+    "selection": {
+      "eligible_controls": 0,
+      "target_prevalence": 0.7658227848101266,
+      "target_conditional_rms": 14.159564536069883,
+      "controls": []
+    },
+    "code_sha256": "ac7beeabc71605d938b56c9971ed1afb3ee7d0745357358aac8b9aa534da02dc",
+    "config_sha256": "19e936a3e7e704183095315fdf618736bb490ef8bc021b2f5c4bdcf7870d0f32",
+    "dictionary_sha256": "eab6e15c7ad595e1580259f77c1045de935cbea72618e57dd861ac4bc56cb1fe",
+    "seconds": 50.32900000002701,
+    "test_used": false,
+    "environment": {
+      "python": "3.12.14",
+      "torch": "2.8.0+cu128",
+      "numpy": "2.2.6",
+      "scipy": "1.16.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
+    }
+  },
+  "Low attenuation/vista": {
+    "match": {
+      "cutoffs": [
+        0.0034217279726260984,
+        0.04342984409799547
+      ],
+      "eligible_high_low": [
+        148,
+        130
+      ],
+      "pairs": 87,
+      "balance": {
+        "contact__margin_0_4mm_air_fraction": {
+          "high_mean": 0.1419557849729465,
+          "low_mean": 0.0006546724624723816,
+          "max_paired_abs_difference": 0.5898039215686275,
+          "smd": 1.785107293278138
+        },
+        "volume_mm3": {
+          "high_mean": 5.152247618226271,
+          "low_mean": 5.1561347823250765,
+          "max_paired_abs_difference": 0.2194590963935985,
+          "smd": -0.0027852599013709995
+        },
+        "hu_mean": {
+          "high_mean": -301.5600792238082,
+          "low_mean": -300.21861582788927,
+          "max_paired_abs_difference": 36.94189453125,
+          "smd": -0.010848353115132442
+        }
+      }
+    },
+    "selection": {
+      "eligible_controls": 1,
+      "target_prevalence": 0.7515822784810127,
+      "target_conditional_rms": 2.9879777721194896,
+      "controls": [
+        {
+          "id": 567,
+          "prevalence": 0.7365506329113924,
+          "rms_ratio": 0.7450531590096956
+        }
+      ]
+    },
+    "code_sha256": "0569c84a91e894120385ad3f912f7938524ea9ee70c26650d53766271f97ecea",
+    "config_sha256": "19e936a3e7e704183095315fdf618736bb490ef8bc021b2f5c4bdcf7870d0f32",
+    "dictionary_sha256": "18f9f5cb2c1823ec2d4f57a90dd6cbda4b7266fcf96e199b06199d4f22d3431f",
+    "seconds": 32.34399999998277,
+    "test_used": false,
+    "environment": {
+      "python": "3.12.14",
+      "torch": "2.8.0+cu128",
+      "numpy": "2.2.6",
+      "scipy": "1.16.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
+    }
+  },
+  "Low attenuation/flexict_3d": {
+    "match": {
+      "cutoffs": [
+        0.0034217279726260984,
+        0.04342984409799547
+      ],
+      "eligible_high_low": [
+        148,
+        130
+      ],
+      "pairs": 87,
+      "balance": {
+        "contact__margin_0_4mm_air_fraction": {
+          "high_mean": 0.1419557849729465,
+          "low_mean": 0.0006546724624723816,
+          "max_paired_abs_difference": 0.5898039215686275,
+          "smd": 1.785107293278138
+        },
+        "volume_mm3": {
+          "high_mean": 5.152247618226271,
+          "low_mean": 5.1561347823250765,
+          "max_paired_abs_difference": 0.2194590963935985,
+          "smd": -0.0027852599013709995
+        },
+        "hu_mean": {
+          "high_mean": -301.5600792238082,
+          "low_mean": -300.21861582788927,
+          "max_paired_abs_difference": 36.94189453125,
+          "smd": -0.010848353115132442
+        }
+      }
+    },
+    "selection": {
+      "training_rho": 0.3843851012727805,
+      "training_half_rhos": [
+        0.4190682821508543,
+        0.35010972812025565
+      ],
+      "eligible_candidates": 6,
+      "eligible_controls": 3,
+      "target_prevalence": 0.8125,
+      "target_conditional_rms": 4.160022561026941,
+      "controls": [
+        {
+          "id": 321,
+          "prevalence": 0.8947784810126582,
+          "rms_ratio": 1.9389041774146343
+        },
+        {
+          "id": 1127,
+          "prevalence": 0.8275316455696202,
+          "rms_ratio": 0.7976301677873715
+        },
+        {
+          "id": 1813,
+          "prevalence": 0.9058544303797469,
+          "rms_ratio": 0.5358200496505626
+        }
+      ]
+    },
+    "code_sha256": "ac7beeabc71605d938b56c9971ed1afb3ee7d0745357358aac8b9aa534da02dc",
+    "config_sha256": "19e936a3e7e704183095315fdf618736bb490ef8bc021b2f5c4bdcf7870d0f32",
+    "dictionary_sha256": "610173e2c01d9130ab997327c8eae21b431c52e761d29a783f17ecf17e4dd801",
+    "seconds": 3.723272632807493,
+    "test_used": false,
+    "environment": {
+      "python": "3.12.15",
+      "torch": "2.8.0+cu128",
+      "numpy": "2.2.6",
+      "scipy": "1.16.2",
+      "gpu": "NVIDIA RTX 6000 Ada Generation"
+    }
+  },
+  "Low attenuation/direction_check": {
+    "code_sha256": "22530a6c8b188952dfc2ae48ac5e00a41d686bc48725c6e01cccde10a650b91f",
+    "dictionary_sha256": "eab6e15c7ad595e1580259f77c1045de935cbea72618e57dd861ac4bc56cb1fe",
+    "control_feature_decoder_ids": [
+      3122,
+      2231,
+      1535,
+      913,
+      1060,
+      2844,
+      258,
+      2218,
+      1207,
+      2099,
+      3872,
+      988,
+      584,
+      952,
+      3771,
+      447,
+      1721,
+      332,
+      670,
+      3072,
+      3985,
+      3447,
+      2354,
+      3594,
+      3190,
+      2522,
+      153,
+      2030,
+      3135,
+      2959,
+      3485,
+      1902
+    ],
+    "original_and_target_paired_logit_max_abs_error": 3.814697265625e-06
+  },
+  "Lung boundary/fmcib": {
+    "match": {
+      "cutoffs": [
+        0.0,
+        0.2266666666666666
+      ],
+      "eligible_high_low": [
+        225,
+        99
+      ],
+      "pairs": 61,
+      "balance": {
+        "contact__margin_0_4mm_outside_lung_fraction": {
+          "high_mean": 0.0,
+          "low_mean": 0.3492314111618112,
+          "max_paired_abs_difference": 0.6409500693481276,
+          "smd": -6.083963321255688
+        },
+        "volume_mm3": {
+          "high_mean": 5.312008067722384,
+          "low_mean": 5.320412380650525,
+          "max_paired_abs_difference": 0.19292678142654385,
+          "smd": -0.006010531664718606
+        },
+        "hu_mean": {
+          "high_mean": -235.91727359959336,
+          "low_mean": -232.22539720378938,
+          "max_paired_abs_difference": 36.193786621093736,
+          "smd": -0.03900812001461738
+        }
+      }
+    },
+    "selection": {
+      "eligible_controls": 0,
+      "target_prevalence": 0.7658227848101266,
+      "target_conditional_rms": 14.159564536069883,
+      "nearest_other": {
+        "id": 2900,
+        "prevalence": 0.09651898734177215,
+        "rms_ratio": 0.3541445244310024
+      },
+      "controls": []
+    },
+    "code_sha256": "0569c84a91e894120385ad3f912f7938524ea9ee70c26650d53766271f97ecea",
+    "config_sha256": "770ba6e13d6ce121df783c04181a6f05795cd99104cd5c15e53c9a93f8525357",
+    "dictionary_sha256": "eab6e15c7ad595e1580259f77c1045de935cbea72618e57dd861ac4bc56cb1fe",
+    "seconds": 15.327999999979511,
+    "test_used": false,
+    "environment": {
+      "python": "3.12.14",
+      "torch": "2.8.0+cu128",
+      "numpy": "2.2.6",
+      "scipy": "1.16.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
+    }
+  },
+  "Lung boundary/vista": {
+    "match": {
+      "cutoffs": [
+        0.0,
+        0.2266666666666666
+      ],
+      "eligible_high_low": [
+        225,
+        99
+      ],
+      "pairs": 61,
+      "balance": {
+        "contact__margin_0_4mm_outside_lung_fraction": {
+          "high_mean": 0.0,
+          "low_mean": 0.3492314111618112,
+          "max_paired_abs_difference": 0.6409500693481276,
+          "smd": -6.083963321255688
+        },
+        "volume_mm3": {
+          "high_mean": 5.312008067722384,
+          "low_mean": 5.320412380650525,
+          "max_paired_abs_difference": 0.19292678142654385,
+          "smd": -0.006010531664718606
+        },
+        "hu_mean": {
+          "high_mean": -235.91727359959336,
+          "low_mean": -232.22539720378938,
+          "max_paired_abs_difference": 36.193786621093736,
+          "smd": -0.03900812001461738
+        }
+      }
+    },
+    "selection": {
+      "eligible_controls": 1,
+      "target_prevalence": 0.7515822784810127,
+      "target_conditional_rms": 2.9879777721194896,
+      "nearest_other": {
+        "id": 567,
+        "prevalence": 0.7365506329113924,
+        "rms_ratio": 0.7450531590096956
+      },
+      "controls": [
+        {
+          "id": 567,
+          "prevalence": 0.7365506329113924,
+          "rms_ratio": 0.7450531590096956
+        }
+      ]
+    },
+    "code_sha256": "0569c84a91e894120385ad3f912f7938524ea9ee70c26650d53766271f97ecea",
+    "config_sha256": "770ba6e13d6ce121df783c04181a6f05795cd99104cd5c15e53c9a93f8525357",
+    "dictionary_sha256": "18f9f5cb2c1823ec2d4f57a90dd6cbda4b7266fcf96e199b06199d4f22d3431f",
+    "seconds": 26.54700000002049,
+    "test_used": false,
+    "environment": {
+      "python": "3.12.14",
+      "torch": "2.8.0+cu128",
+      "numpy": "2.2.6",
+      "scipy": "1.16.2",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti"
+    }
+  },
+  "Lung boundary/flexict_3d": {
+    "match": {
+      "cutoffs": [
+        0.0,
+        0.2266666666666666
+      ],
+      "eligible_high_low": [
+        225,
+        99
+      ],
+      "pairs": 61,
+      "balance": {
+        "contact__margin_0_4mm_outside_lung_fraction": {
+          "high_mean": 0.0,
+          "low_mean": 0.3492314111618112,
+          "max_paired_abs_difference": 0.6409500693481276,
+          "smd": -6.083963321255688
+        },
+        "volume_mm3": {
+          "high_mean": 5.312008067722384,
+          "low_mean": 5.320412380650525,
+          "max_paired_abs_difference": 0.19292678142654385,
+          "smd": -0.006010531664718606
+        },
+        "hu_mean": {
+          "high_mean": -235.91727359959336,
+          "low_mean": -232.22539720378938,
+          "max_paired_abs_difference": 36.193786621093736,
+          "smd": -0.03900812001461738
+        }
+      }
+    },
+    "selection": {
+      "training_rho": 0.6053627113352918,
+      "training_half_rhos": [
+        0.5877347886903307,
+        0.6285793852403767
+      ],
+      "eligible_candidates": 72,
+      "eligible_controls": 164,
+      "target_prevalence": 0.33939873417721517,
+      "target_conditional_rms": 0.49963555071874016,
+      "nearest_other": {
+        "id": 1449,
+        "prevalence": 0.3504746835443038,
+        "rms_ratio": 1.0792288679623276
+      },
+      "controls": [
+        {
+          "id": 119,
+          "prevalence": 0.3045886075949367,
+          "rms_ratio": 1.2571512561058418
+        },
+        {
+          "id": 510,
+          "prevalence": 0.2935126582278481,
+          "rms_ratio": 0.872716464615078
+        },
+        {
+          "id": 623,
+          "prevalence": 0.3037974683544304,
+          "rms_ratio": 1.1615360823512513
+        },
+        {
+          "id": 652,
+          "prevalence": 0.28164556962025317,
+          "rms_ratio": 1.0054409033255531
+        },
+        {
+          "id": 888,
+          "prevalence": 0.35680379746835444,
+          "rms_ratio": 1.133451005839978
+        },
+        {
+          "id": 891,
+          "prevalence": 0.37658227848101267,
+          "rms_ratio": 0.8615567136626272
+        },
+        {
+          "id": 1078,
+          "prevalence": 0.2879746835443038,
+          "rms_ratio": 0.8202349340422659
+        },
+        {
+          "id": 1549,
+          "prevalence": 0.28639240506329117,
+          "rms_ratio": 0.8571419811577566
+        },
+        {
+          "id": 1651,
+          "prevalence": 0.3599683544303797,
+          "rms_ratio": 1.1857088167758216
+        },
+        {
+          "id": 2047,
+          "prevalence": 0.30933544303797467,
+          "rms_ratio": 1.0172896810005327
+        },
+        {
+          "id": 2422,
+          "prevalence": 0.28085443037974683,
+          "rms_ratio": 0.9810381639718714
+        },
+        {
+          "id": 2535,
+          "prevalence": 0.34651898734177217,
+          "rms_ratio": 0.8244482737257292
+        },
+        {
+          "id": 2739,
+          "prevalence": 0.3662974683544304,
+          "rms_ratio": 1.3194054593645501
+        },
+        {
+          "id": 2880,
+          "prevalence": 0.37183544303797467,
+          "rms_ratio": 1.098401019679052
+        },
+        {
+          "id": 2883,
+          "prevalence": 0.3560126582278481,
+          "rms_ratio": 0.946171684164007
+        },
+        {
+          "id": 3102,
+          "prevalence": 0.28718354430379744,
+          "rms_ratio": 1.2090861687599883
+        },
+        {
+          "id": 3148,
+          "prevalence": 0.36313291139240506,
+          "rms_ratio": 1.2995758259466303
+        },
+        {
+          "id": 3226,
+          "prevalence": 0.3037974683544304,
+          "rms_ratio": 0.771189544322265
+        },
+        {
+          "id": 3242,
+          "prevalence": 0.3536392405063291,
+          "rms_ratio": 0.770435883666337
+        },
+        {
+          "id": 3293,
+          "prevalence": 0.35205696202531644,
+          "rms_ratio": 0.9086181241777433
+        }
+      ]
+    },
+    "code_sha256": "0569c84a91e894120385ad3f912f7938524ea9ee70c26650d53766271f97ecea",
+    "config_sha256": "770ba6e13d6ce121df783c04181a6f05795cd99104cd5c15e53c9a93f8525357",
+    "dictionary_sha256": "610173e2c01d9130ab997327c8eae21b431c52e761d29a783f17ecf17e4dd801",
+    "seconds": 3.647638755850494,
+    "test_used": false,
+    "environment": {
+      "python": "3.12.15",
+      "torch": "2.8.0+cu128",
+      "numpy": "2.2.6",
+      "scipy": "1.16.2",
+      "gpu": "NVIDIA RTX 6000 Ada Generation"
+    }
+  },
+  "Lung boundary/direction_check": {
+    "code_sha256": "22530a6c8b188952dfc2ae48ac5e00a41d686bc48725c6e01cccde10a650b91f",
+    "dictionary_sha256": "eab6e15c7ad595e1580259f77c1045de935cbea72618e57dd861ac4bc56cb1fe",
+    "control_feature_decoder_ids": [
+      3122,
+      2231,
+      1535,
+      913,
+      1060,
+      2844,
+      258,
+      2218,
+      1207,
+      2099,
+      3872,
+      988,
+      584,
+      952,
+      3771,
+      447,
+      1721,
+      332,
+      670,
+      3072,
+      3985,
+      3447,
+      2354,
+      3594,
+      3190,
+      2522,
+      153,
+      2030,
+      3135,
+      2959,
+      3485,
+      1902
+    ],
+    "original_and_target_paired_logit_max_abs_error": 2.86102294921875e-06
+  }
+}
