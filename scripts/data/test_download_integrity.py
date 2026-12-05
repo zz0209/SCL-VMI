@@ -1,4 +1,3 @@
-"""Small offline checks for hash semantics and fail-closed manifest handling."""
 import hashlib
 import tempfile
 import unittest

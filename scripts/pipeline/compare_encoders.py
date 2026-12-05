@@ -156,69 +156,17 @@ def main(public=None):
                   "test_used": False, "aggregation": "mean of metrics across the selected configuration's seeds; configuration selection used development data"}
     write_json(output / "provenance.json", provenance)
     if public:
-        publish(output, public, table, provenance)
+        publish(output, public, provenance)
     print(table[["model", "pipeline", "seed_count", "auroc", "auroc_ci_low", "auroc_ci_high", "average_precision"]].to_string(index=False), flush=True)
 
 
-PUBLIC_README = """# nnFoundation and FlexiCT as frozen LUNA25 encoders
-
-Suite `20261017_encoder_pipeline` evaluates nnFoundation (CNN and ViT; arXiv:2609.26924) and FlexiCT (the 3D self-supervised teacher and the image encoder of its 3D vision-language model; arXiv:2605.21906) as frozen encoders under the same procedure as the six existing encoders, and compares them with those encoders and the locally trained official LUNA25 I3D.
-
-![Development comparison](comparison.png)
-
-## Procedure
-
-- **Data:** training uses 3,729 records from 1,264 patients and development uses 1,285 records from 422 patients; the independent test partition is reserved.
-- **Inputs:** nodule-centred physical crops at the provider crop centre.
-  - nnFoundation: z-score without clipping; reference field 64 mm, local field 32 mm.
-  - FlexiCT: HU clipped to [-1000, 1000] then z-scored; reference field 72 mm at the 1.5 mm pretraining spacing, local field 50 mm.
-  - nnFoundation CNN, native crop: the provider crop at native spacing without resampling (128 x 128 x 64 voxels), as recommended for nnFoundation. Its second view uses an earlier encoder stage of the same input in place of a smaller field.
-- **Encoders:** loaded strictly. nnFoundation is built from the checkpoint plan as in the official classification code, FlexiCT with its official loader; outputs were checked against the official forward passes.
-- **Classifiers:**
-  - Reference field: embedding linear, spatial linear, embedding MLP, and mean, max and attention heads.
-  - Local field: four mean+max linear descriptors and a max head.
-  - Neural heads choose the learning rate on seed 2025 and repeat it with seeds 2026 and 2027.
-- **FlexiCT layer and field comparison:** a max head on the patch tokens of blocks 4–16 (of 16) with 32, 40, 50 and 64 mm fields (48^3 tensors), plus the two fields of the standard procedure combined. Each candidate uses seed 2025 at two learning rates; the best is repeated with seeds 2026 and 2027 and replaces the standard selection when its three-seed mean is higher. See [main grid](layers_fields_main.png) and [extension](layers_fields_extension.png).
-- **Selection and comparison:** selection by development AUROC with a log-loss tie break. Intervals use 2,000 paired patient-bootstrap draws. Configuration selection used development data.
-
-## Results
-
-{table}
-
-{differences}
-
-- **FlexiCT:**
-  - Under the standard procedure both FlexiCT encoders matched VISTA3D (50 mm local field, final block: 0.8966 and 0.8945).
-  - Earlier blocks and smaller fields work better. Block 10 of 16 is the peak for both encoders at 32 and 40 mm; blocks 4 and 6 and fields of 50–64 mm are lower.
-  - FlexiCT-3D with a 32 mm field and the vision-language image encoder with a 40 mm field reach three-seed means of 0.919 and 0.913.
-  - The paired differences against VISTA3D are listed above. The development patients that give these intervals also chose among 21 field and layer candidates per encoder (42 fits), so the advantages are optimistic.
-- **nnFoundation ViT:** matches VISTA3D and the official I3D.
-- **nnFoundation CNN:** its frozen features stay far lower with every input and head tried, including the native-resolution crop.
-  - The nnFoundation paper reports that the masked-autoencoding CNN can underperform when encoder features are not adapted to the task; its classification experiments use full fine-tuning.
-  - With 64^3 inputs the last ResEncL stage has 2^3 positions for its instance normalization.
-
-## Files
-
-- `comparison.csv`: selected pipelines with patient-bootstrap intervals.
-- `paired_differences.csv`: paired AUROC differences against VISTA3D and the official I3D.
-- `candidates.csv`: every candidate pipeline of the new encoders, including the FlexiCT field and layer candidates (`view` names the suite and candidate).
-- `layers_fields_main.png`, `layers_fields_extension.png`: seed-2025 development AUROC of the FlexiCT field and layer candidates.
-- `provenance.json`: prediction hashes and settings.
-"""
-
-
-def publish(output, destination, table, provenance):
+def publish(output, destination, provenance):
     destination.mkdir(parents=True, exist_ok=False)
     for name in ["comparison.csv", "paired_differences.csv", "candidates.csv", "comparison.png", "comparison.svg"]:
         shutil.copyfile(output / name, destination / name)
     for suite, label in zip(LAYER_SUITES, ["main", "extension"]):
         for suffix in ["png", "svg"]:
             shutil.copyfile(Path(context()[0]["runs"]) / suite / "report" / f"layers_fields.{suffix}", destination / f"layers_fields_{label}.{suffix}")
-    rows = ["| Encoder | Pipeline | Seeds | AUROC [95% interval] | AP |", "|---|---|---:|---|---:|"]
-    rows += [f"| {row.model} | {row.pipeline} | {row.seed_count} | {row.auroc:.4f} [{row.auroc_ci_low:.3f}, {row.auroc_ci_high:.3f}] | {row.average_precision:.4f} |" for row in table.sort_values("auroc", ascending=False).itertuples()]
-    differences = pd.read_csv(output / "paired_differences.csv")
-    lines = ["| Comparison | AUROC difference [95% interval] |", "|---|---|"] + [f"| {row.comparison} | {row.auroc_difference:+.4f} [{row.ci_low:+.3f}, {row.ci_high:+.3f}] |" for row in differences.itertuples()]
-    (destination / "README.md").write_text(PUBLIC_README.replace("{table}", "\n".join(rows)).replace("{differences}", "\n".join(lines)), encoding="utf-8")
     write_json(destination / "provenance.json", {**{key: value for key, value in provenance.items() if key != "predictions"},
                                                  "prediction_sha256": {name: [item["sha256"] for item in group] for name, group in provenance["predictions"].items()},
                                                  "specification": read_json(ROOT / "configs/encoder_pipeline.json"),

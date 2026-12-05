@@ -139,20 +139,6 @@ def build(validate_existing=False, include_encoders=False):
     write_json(public / "provenance.json", {**{key: value for key, value in provenance.items() if key != "predictions"},
                "prediction_sha256": {name: [item["sha256"] for item in group] for name, group in provenance["predictions"].items()},
                "automsc_checkpoint_sha256": read_json(runs / "20261017_automsc_migration/remote/final_checkpoint_verification.json")["sha256"]})
-    additional_text = ("\nThe four additional encoder configurations are fixed to the saved October 17 selection: nnFoundation CNN uses the native crop, "
-                       "nnFoundation ViT uses the 32 mm field, and FlexiCT uses block 10 with 32 mm (3D) or 40 mm (VLM image encoder) fields. "
-                       "The FlexiCT configurations involved additional development-based field and layer selection. "
-                       "See the [encoder comparison](../20261017_encoder_pipeline/README.md) for the selection procedure.\n") if include_encoders else ""
-    (public / "README.md").write_text(
-        "# AutoMSC and existing LUNA25 development pipelines\n\n"
-        "[Comparison figure](comparison.png) · [Metrics](comparison.csv) · [Paired AUROC differences](paired_differences.csv)\n\n"
-        f"Training uses 3,729 records from 1,264 patients; development uses the same 1,285 records from 422 patients for all {len(rows)} entries. "
-        "The independent test partition remains reserved. AutoMSC uses classification and segmentation supervision. "
-        "The other entries use classification supervision. The six frozen encoder configurations and official I3D predictions are fixed to the existing September 26 results.\n\n"
-        "AutoMSC continues the official 1,000-epoch recipe from the saved epoch-441 state on Mayo; the final checkpoint supplies the development predictions. "
-        "The table preserves the existing mean of three neural-head seeds and single-fit linear results; AutoMSC and I3D each use one seed. "
-        "Intervals use 2,000 paired patient bootstrap draws, retaining all records per sampled patient. Configuration selection used development data.\n" + additional_text,
-        encoding="utf-8")
     print(table.to_string(index=False), flush=True)
 
 

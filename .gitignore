@@ -2,7 +2,6 @@
 /*
 !/.gitignore
 !/.gitattributes
-!/README.md
 !/requirements-data.txt
 !/pyproject.toml
 
@@ -38,6 +37,9 @@
 !/configs/sae_added_value.json
 !/configs/sae_clinician_review.json
 !/configs/sae_model_review.json
+!/configs/sae_tissue_gap_20261129.json
+!/configs/sae_tissue_gap_anatomical_20261129.json
+!/configs/lung_boundary_replication_20261203.json
 !/configs/environments/
 /configs/environments/*
 !/configs/environments/pipeline.json
@@ -94,6 +96,14 @@
 !/scripts/pipeline/export_flexict_text_scoring.py
 !/scripts/pipeline/compare_automsc.py
 !/scripts/pipeline/summarize_sae_interpretation.py
+!/scripts/pipeline/tissue_gap_20261129.py
+!/scripts/pipeline/tissue_gap_direction_control.py
+!/scripts/pipeline/export_sae_tissue_gap.py
+!/scripts/pipeline/compare_tissue_channels.py
+!/scripts/pipeline/tissue_channel_equal_norm.py
+!/scripts/pipeline/export_tissue_channels.py
+!/scripts/pipeline/lung_boundary_replication.py
+!/scripts/pipeline/export_lung_boundary_replication.py
 !/scripts/sae_validation/
 /scripts/sae_validation/*
 !/scripts/sae_validation/feature_screen.py
@@ -195,7 +205,6 @@
 /results/*
 !/results/20260926_frozen_fm_development/
 /results/20260926_frozen_fm_development/*
-!/results/20260926_frozen_fm_development/README.md
 !/results/20260926_frozen_fm_development/selected.csv
 !/results/20260926_frozen_fm_development/ablation.csv
 !/results/20260926_frozen_fm_development/comparison.png
@@ -204,7 +213,6 @@
 !/results/20260926_frozen_fm_development/pooling_diagnostic_result.json
 !/results/20261008_spatial_sae/
 /results/20261008_spatial_sae/*
-!/results/20261008_spatial_sae/README.md
 !/results/20261008_spatial_sae/selected.csv
 !/results/20261008_spatial_sae/candidate_comparison.csv
 !/results/20261008_spatial_sae/diagnostics.json
@@ -214,7 +222,6 @@
 !/results/20261008_spatial_sae/candidate_quality.svg
 !/results/20261008_sae_feature_validation/
 /results/20261008_sae_feature_validation/*
-!/results/20261008_sae_feature_validation/README.md
 !/results/20261008_sae_feature_validation/reviewed_features.csv
 !/results/20261008_sae_feature_validation/all_feature_checks.csv
 !/results/20261008_sae_feature_validation/summary.json
@@ -222,7 +229,6 @@
 !/results/20261008_sae_feature_validation/qualification.svg
 !/results/20261009_sae_selected_materials/
 /results/20261009_sae_selected_materials/*
-!/results/20261009_sae_selected_materials/README.md
 !/results/20261009_sae_selected_materials/selected.csv
 !/results/20261009_sae_selected_materials/candidates.csv
 !/results/20261009_sae_selected_materials/seed_consistency.csv
@@ -234,7 +240,6 @@
 !/results/20261009_sae_selected_materials/candidate_quality.svg
 !/results/20261014_sae_interpretation_materials/
 /results/20261014_sae_interpretation_materials/*
-!/results/20261014_sae_interpretation_materials/README.md
 !/results/20261014_sae_interpretation_materials/configurations.csv
 !/results/20261014_sae_interpretation_materials/training_length.csv
 !/results/20261014_sae_interpretation_materials/selected_configurations.csv
@@ -247,7 +252,6 @@
 !/results/20261014_sae_interpretation_materials/selection.svg
 !/results/20261015_feature_candidates/
 /results/20261015_feature_candidates/*
-!/results/20261015_feature_candidates/README.md
 !/results/20261015_feature_candidates/site_summary.csv
 !/results/20261015_feature_candidates/confirmed_trained.csv
 !/results/20261015_feature_candidates/confirmed_random.csv
@@ -258,7 +262,6 @@
 !/results/20261015_feature_candidates/candidates.svg
 !/results/20261015_feature_candidates_nodule/
 /results/20261015_feature_candidates_nodule/*
-!/results/20261015_feature_candidates_nodule/README.md
 !/results/20261015_feature_candidates_nodule/site_summary.csv
 !/results/20261015_feature_candidates_nodule/confirmed_trained.csv
 !/results/20261015_feature_candidates_nodule/confirmed_random.csv
@@ -269,7 +272,6 @@
 !/results/20261015_feature_candidates_nodule/candidates.svg
 !/results/20261016_autointerp_matched/
 /results/20261016_autointerp_matched/*
-!/results/20261016_autointerp_matched/README.md
 !/results/20261016_autointerp_matched/validation.csv
 !/results/20261016_autointerp_matched/summary_by_role.csv
 !/results/20261016_autointerp_matched/specificity.csv
@@ -280,7 +282,6 @@
 !/results/20261016_autointerp_matched/specificity.svg
 !/results/20261015_autointerp_pilot/
 /results/20261015_autointerp_pilot/*
-!/results/20261015_autointerp_pilot/README.md
 !/results/20261015_autointerp_pilot/validation.csv
 !/results/20261015_autointerp_pilot/summary_by_role.csv
 !/results/20261015_autointerp_pilot/specificity.csv
@@ -291,7 +292,6 @@
 !/results/20261015_autointerp_pilot/specificity.svg
 !/results/20261015_sae_nodule_coverage/
 /results/20261015_sae_nodule_coverage/*
-!/results/20261015_sae_nodule_coverage/README.md
 !/results/20261015_sae_nodule_coverage/comparison.csv
 !/results/20261015_sae_nodule_coverage/production.csv
 !/results/20261015_sae_nodule_coverage/provenance.json
@@ -299,7 +299,6 @@
 !/results/20261015_sae_nodule_coverage/coverage.svg
 !/results/20261017_sae_radiomics/
 /results/20261017_sae_radiomics/*
-!/results/20261017_sae_radiomics/README.md
 !/results/20261017_sae_radiomics/categories.csv
 !/results/20261017_sae_radiomics/explanations.csv
 !/results/20261017_sae_radiomics/trained_features.csv
@@ -312,7 +311,6 @@
 !/results/20261017_sae_radiomics/review.svg
 !/results/20261017_encoder_pipeline/
 /results/20261017_encoder_pipeline/*
-!/results/20261017_encoder_pipeline/README.md
 !/results/20261017_encoder_pipeline/comparison.csv
 !/results/20261017_encoder_pipeline/paired_differences.csv
 !/results/20261017_encoder_pipeline/candidates.csv
@@ -325,7 +323,6 @@
 !/results/20261017_encoder_pipeline/layers_fields_extension.svg
 !/results/20261017_automsc_development/
 /results/20261017_automsc_development/*
-!/results/20261017_automsc_development/README.md
 !/results/20261017_automsc_development/comparison.csv
 !/results/20261017_automsc_development/paired_differences.csv
 !/results/20261017_automsc_development/provenance.json
@@ -333,7 +330,6 @@
 !/results/20261017_automsc_development/comparison.svg
 !/results/20261018_all_pipeline_development/
 /results/20261018_all_pipeline_development/*
-!/results/20261018_all_pipeline_development/README.md
 !/results/20261018_all_pipeline_development/comparison.csv
 !/results/20261018_all_pipeline_development/paired_differences.csv
 !/results/20261018_all_pipeline_development/provenance.json
@@ -341,7 +337,6 @@
 !/results/20261018_all_pipeline_development/comparison.svg
 !/results/20261019_sae_lidc/
 /results/20261019_sae_lidc/*
-!/results/20261019_sae_lidc/README.md
 !/results/20261019_sae_lidc/site_summary.csv
 !/results/20261019_sae_lidc/rating_summary.csv
 !/results/20261019_sae_lidc/associations.csv
@@ -356,7 +351,6 @@
 !/results/20261019_sae_lidc/prespecified.svg
 !/results/20261020_sae_lidc_followup/
 /results/20261020_sae_lidc_followup/*
-!/results/20261020_sae_lidc_followup/README.md
 !/results/20261020_sae_lidc_followup/consistency.csv
 !/results/20261020_sae_lidc_followup/reader_decisions.csv
 !/results/20261020_sae_lidc_followup/resolution.csv
@@ -369,7 +363,6 @@
 !/results/20261020_sae_lidc_followup/probe.svg
 !/results/20261019_flexict_luna25/
 /results/20261019_flexict_luna25/*
-!/results/20261019_flexict_luna25/README.md
 !/results/20261019_flexict_luna25/comparison.csv
 !/results/20261019_flexict_luna25/paired_differences.csv
 !/results/20261019_flexict_luna25/candidates.csv
@@ -381,7 +374,6 @@
 !/results/20261019_flexict_luna25/views_blocks.svg
 !/results/20261021_flexict_sae/
 /results/20261021_flexict_sae/*
-!/results/20261021_flexict_sae/README.md
 !/results/20261021_flexict_sae/runs.csv
 !/results/20261021_flexict_sae/groups.csv
 !/results/20261021_flexict_sae/summary.json
@@ -392,7 +384,6 @@
 !/results/20261021_flexict_sae/sae_quality.svg
 !/results/20261023_flexict_text/
 /results/20261023_flexict_text/*
-!/results/20261023_flexict_text/README.md
 !/results/20261023_flexict_text/summary.json
 !/results/20261023_flexict_text/provenance.json
 !/results/20261023_flexict_text/text_tests.csv
@@ -415,14 +406,12 @@
 !/results/20261023_flexict_text/token_tests_specific.svg
 !/results/20261112_flexict_modality_gap/
 /results/20261112_flexict_modality_gap/*
-!/results/20261112_flexict_modality_gap/README.md
 !/results/20261112_flexict_modality_gap/provenance.json
 !/results/20261112_flexict_modality_gap/*.csv
 !/results/20261112_flexict_modality_gap/*.png
 !/results/20261112_flexict_modality_gap/*.svg
 !/results/20261112_flexict_text_scoring/
 /results/20261112_flexict_text_scoring/*
-!/results/20261112_flexict_text_scoring/README.md
 !/results/20261112_flexict_text_scoring/summary.json
 !/results/20261112_flexict_text_scoring/provenance.json
 !/results/20261112_flexict_text_scoring/*.csv
@@ -430,7 +419,6 @@
 !/results/20261112_flexict_text_scoring/*.svg
 !/results/20261120_flexict_sentence_naming/
 /results/20261120_flexict_sentence_naming/*
-!/results/20261120_flexict_sentence_naming/README.md
 !/results/20261120_flexict_sentence_naming/summary.json
 !/results/20261120_flexict_sentence_naming/provenance.json
 !/results/20261120_flexict_sentence_naming/f40_input_forms.json
@@ -439,7 +427,6 @@
 !/results/20261120_flexict_sentence_naming/*.svg
 !/results/20261029_sae_label_location/
 /results/20261029_sae_label_location/*
-!/results/20261029_sae_label_location/README.md
 !/results/20261029_sae_label_location/provenance.json
 !/results/20261029_sae_label_location/label_summary.csv
 !/results/20261029_sae_label_location/label_ranking.csv
@@ -462,7 +449,6 @@
 !/results/20261029_sae_label_location/tsne.svg
 !/results/20261029_sae_nodule_only/
 /results/20261029_sae_nodule_only/*
-!/results/20261029_sae_nodule_only/README.md
 !/results/20261029_sae_nodule_only/provenance.json
 !/results/20261029_sae_nodule_only/summary.json
 !/results/20261029_sae_nodule_only/comparison.csv
@@ -497,7 +483,6 @@
 !/results/20261029_sae_nodule_only/label_location/models.svg
 !/results/20261105_sae_added_value/
 /results/20261105_sae_added_value/*
-!/results/20261105_sae_added_value/README.md
 !/results/20261105_sae_added_value/provenance.json
 !/results/20261105_sae_added_value/site_summary.csv
 !/results/20261105_sae_added_value/reference_models.csv
@@ -506,16 +491,28 @@
 !/results/20261105_sae_added_value/added_value_distribution.svg
 !/results/20261105_sae_added_value/added_value_features.png
 !/results/20261105_sae_added_value/added_value_features.svg
+!/results/20261129_sae_tissue_gap/
+/results/20261129_sae_tissue_gap/*
+!/results/20261129_sae_tissue_gap/*.csv
+!/results/20261129_sae_tissue_gap/diagnostics.json
+!/results/20261129_sae_tissue_gap/gap_reduction.png
+!/results/20261129_sae_raw_channel_tissue/
+/results/20261129_sae_raw_channel_tissue/*
+!/results/20261129_sae_raw_channel_tissue/*.csv
+!/results/20261129_sae_raw_channel_tissue/development.png
+!/results/20261203_lung_boundary_replication/
+/results/20261203_lung_boundary_replication/*
+!/results/20261203_lung_boundary_replication/*.csv
+!/results/20261203_lung_boundary_replication/details.json
+!/results/20261203_lung_boundary_replication/provenance.json
+!/results/20261203_lung_boundary_replication/*.png
+!/results/20261203_lung_boundary_replication/*.svg
 
 !/local_tools/
 /local_tools/*
 !/local_tools/network.example.json
-!/local_tools/sae_preparation/
-/local_tools/sae_preparation/*
-!/local_tools/sae_preparation/check_campaign_viewer.py
 !/local_tools/viewers/
 /local_tools/viewers/*
-!/local_tools/viewers/viewer.md
 !/local_tools/viewers/shared/
 /local_tools/viewers/shared/*
 !/local_tools/viewers/shared/language.js
@@ -536,19 +533,16 @@
 /local_tools/viewers/feature_explorer/*
 !/local_tools/viewers/feature_explorer/server.py
 !/local_tools/viewers/feature_explorer/whole_api.py
-!/local_tools/viewers/feature_explorer/campaign_api.py
 !/local_tools/viewers/feature_explorer/heatmap_api.py
 !/local_tools/viewers/feature_explorer/whole.py
 !/local_tools/viewers/feature_explorer/selected_whole.py
 !/local_tools/viewers/feature_explorer/selected_whole_fast.py
 !/local_tools/viewers/feature_explorer/prepare_selected_browser_cache.py
 !/local_tools/viewers/feature_explorer/check_selected_whole.py
-!/local_tools/viewers/feature_explorer/check_heatmap_api.py
 !/local_tools/viewers/feature_explorer/interpretation_api.py
 !/local_tools/viewers/feature_explorer/check_interpretation_api.py
 !/local_tools/viewers/feature_explorer/interpretation_whole.py
 !/local_tools/viewers/feature_explorer/check_interpretation_whole.py
-!/local_tools/viewers/feature_explorer/content_language.py
 !/local_tools/viewers/feature_explorer/start.ps1
 !/local_tools/viewers/feature_explorer/requirements.txt
 !/local_tools/viewers/feature_explorer/review_api.py
@@ -556,7 +550,6 @@
 !/local_tools/viewers/feature_explorer/review_whole_maps.py
 !/local_tools/viewers/feature_explorer/render_model_review.py
 !/local_tools/viewers/feature_explorer/export_review_bundle.py
-!/local_tools/viewers/feature_explorer/REVIEW.md
 !/local_tools/viewers/feature_explorer/offline_review/
 /local_tools/viewers/feature_explorer/offline_review/*
 !/local_tools/viewers/feature_explorer/offline_review/offline.js
@@ -565,9 +558,6 @@
 !/local_tools/viewers/feature_explorer/offline_review/README.txt
 !/local_tools/viewers/feature_explorer/static/
 /local_tools/viewers/feature_explorer/static/*
-!/local_tools/viewers/feature_explorer/static/index.html
-!/local_tools/viewers/feature_explorer/static/app.js
-!/local_tools/viewers/feature_explorer/static/crop-i18n.js
 !/local_tools/viewers/feature_explorer/static/style.css
 !/local_tools/viewers/feature_explorer/static/whole.html
 !/local_tools/viewers/feature_explorer/static/whole.js
@@ -578,9 +568,11 @@
 !/local_tools/viewers/feature_explorer/static/review.js
 !/local_tools/viewers/feature_explorer/static/review.css
 
-# Generated files remain excluded even under reviewed source directories.
+# Generated files, local settings and written documents stay out of the repository.
 __pycache__/
 *.py[cod]
 .env
 .env.*
 *.local.json
+*.md
+*.pdf

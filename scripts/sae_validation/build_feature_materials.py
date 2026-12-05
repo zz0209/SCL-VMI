@@ -79,7 +79,7 @@ def main():
                 'confirmation_review_sha256': sha256(root / 'qualified_confirmation_review.json'),
                 'source_files': {path.name: sha256(path) for path in sorted(Path(__file__).parent.glob('feature_*.py'))}}
     write_json(root / 'research_materials.json', manifest)
-    write_json(root / 'original_confirmation_review.json', {'features': original, 'reviewer': 'Codex descriptive image inspection', 'completed_at': timestamp()})
+    write_json(root / 'original_confirmation_review.json', {'features': original, 'reviewer': 'AI image reviewer, descriptive inspection', 'completed_at': timestamp()})
     print({'status': 'completed', 'content_starter_features': starters, 'manifest': str(root / 'research_materials.json')}, flush=True)
 
 

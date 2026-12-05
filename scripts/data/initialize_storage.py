@@ -1,4 +1,3 @@
-"""Create external storage and local path configuration without moving data."""
 from __future__ import annotations
 import argparse
 import json
@@ -30,7 +29,7 @@ def build_config(root: Path, storage_id: str) -> dict:
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser()
     parser.add_argument('--storage-root', required=True, type=Path)
     parser.add_argument('--storage-id', default='SCL-VMI')
     args = parser.parse_args()

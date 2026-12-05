@@ -1,7 +1,7 @@
-"""Read public Hub metadata and test one file without downloading the dataset."""
 import json
 import urllib.request
 import urllib.error
+from collections import defaultdict
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -40,7 +40,6 @@ record = {'checked_utc': datetime.now(timezone.utc).isoformat(), 'repo_id':REPO,
           'anonymous_file_probe':{'path':probe['path'],'http_status':status}}
 (OUT/'flare_automsc_remote_inventory.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({k:v for k,v in record.items() if k != 'files'},ensure_ascii=False,indent=2))
-from collections import defaultdict
 groups = defaultdict(lambda: {'files': 0, 'bytes': 0})
 for entry in files:
     parts = entry['path'].split('/')

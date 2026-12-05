@@ -7,7 +7,7 @@ import pandas as pd
 import torch
 from tqdm import tqdm
 
-from sclvmi.context import ROOT, context, read_json, sha256, timestamp, write_json
+from sclvmi.context import context, read_json, sha256, timestamp, write_json
 from sclvmi.sae import SpatialDictionary
 
 
@@ -25,7 +25,7 @@ def main():
     parser.add_argument('--model', choices=['vista', 'fmcib'], default='fmcib')
     parser.add_argument('--name', default='20261008_feature_validation')
     parser.add_argument('--smoke', action='store_true')
-    parser.add_argument('--protocol', type=Path, default=ROOT / 'results/20261008_sae_feature_validation/README.md')
+    parser.add_argument('--protocol', type=Path, required=True)
     args = parser.parse_args()
     torch.set_num_threads(3)
     torch.backends.cuda.matmul.allow_tf32 = False
